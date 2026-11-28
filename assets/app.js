@@ -15,6 +15,7 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({"&":"&a
 const safeUrl = value => { try { const url = new URL(value); return url.protocol === "https:" ? escape(url.href) : "#"; } catch { return "#"; } };
 let monthlyMotionCleanup = () => {};
 let editorialMotionCleanup = () => {};
+let activeRecapIssue;
 function renderGallery(list, sectionIndex, startIndex = 0) {
   return `<div class="scene-gallery count-${Math.min(list.length,3)}">${list.map((media,mediaIndex)=>`<figure class="story-media"><a class="story-media-open" href="${escape(media.src)}" data-media="${sectionIndex}-${startIndex + mediaIndex}" target="_blank" rel="noopener" aria-label="${escape(media.alt)} · 크게 보기"><img src="${escape(media.src)}" width="${media.width}" height="${media.height}" alt="${escape(media.alt)}" loading="${sectionIndex<2 ? "eager" : "lazy"}" decoding="async"><span class="story-zoom-hint" aria-hidden="true">크게 보기 ↗</span></a><figcaption>${escape(media.caption)}</figcaption></figure>`).join("")}</div>`;
 }
@@ -22,7 +23,7 @@ function renderMedia(section, sectionIndex) {
   const list = section.media || [];
   if (!list.length) return "";
   if (section.conceptIllustration && list.length > 1) {
-    return `<div class="concept-gallery">${renderGallery(list.slice(0, 1), sectionIndex)}<details class="scene-notes study-figures"><summary>AI-S 실습 자료 보기 · ${list.length - 1}장</summary>${renderGallery(list.slice(1), sectionIndex, 1)}</details></div>`;
+    return `<div class="concept-gallery">${renderGallery(list.slice(0, 1), sectionIndex)}<details class="scene-notes study-figures"><summary>실습 그림 보기 · ${list.length - 1}장</summary>${renderGallery(list.slice(1), sectionIndex, 1)}</details></div>`;
   }
   const gallery = renderGallery(list, sectionIndex);
   return list.some(media => media.src === "assets/dental/p2-poster.webp") ? `<details class="original-poster"><summary>원문 패러디 포스터 보기</summary>${gallery}</details>` : gallery;
@@ -134,7 +135,7 @@ function renderCoursePath(courses) {
     <ul class="course-path-keywords">${keywords.map(keyword => `<li>${escape(keyword)}</li>`).join("")}</ul>
   </li>`).join("")}</ol>`;
 }
-function renderSeminarSlide(section, index, sections) {
+function renderSeminarSlide(section, index, issue) {
   const media = section.media || [];
   const mainFigure = media.length > 0 && !section.stats;
   const notebooks = section.figureLayout === "notebooks";
@@ -173,6 +174,7 @@ function renderSeminarSlide(section, index, sections) {
     <div class="slide-stage${stageLayout}">
       <div class="slide-copy"><p class="scene-label">${escape(section.label)}</p><h2 id="slide-title-${index}">${escape(section.heading)}</h2>
         ${section.body && !section.schedule ? `<p class="slide-body">${escape(section.body)}</p>` : ""}
+        ${section.recapLink ? `<a class="slide-resource" data-recap-link href="${illustratedRecapLink(issue)}">${escape(section.recapLink)} →</a>` : ""}
         ${section.linkLabel ? `<a class="slide-resource" href="${safeUrl(section.url)}" target="_blank" rel="noopener">${escape(section.linkLabel)} ↗</a>` : ""}
         ${quote ? `<figure class="instructor-quote"><blockquote>“${escape(quote.text)}”</blockquote><figcaption>${escape(quote.attribution)}</figcaption></figure>` : ""}
         ${section.takeaway && !section.schedule ? `<p class="slide-takeaway">${escape(section.takeaway)}</p>` : ""}
@@ -186,7 +188,7 @@ function renderSeminarSlide(section, index, sections) {
       ${examples}
       ${summary}
     </div>
-    <div class="slide-foot">${slideNav(index+1, sections.length+1)}</div></section>`;
+    <div class="slide-foot">${slideNav(index+1, issue.sections.length+1)}</div></section>`;
 }
 function monthlyIssueLink(issue) {
   const month = issue.date.slice(0, 7);
@@ -213,7 +215,7 @@ function renderMonthlySources(issue) {
     const { label, detail } = section.courseSource;
     return `<li><button class="course-source-jump" data-jump="${index}" type="button" aria-label="${escape(label)} 장면으로 이동">${escape(label)}</button><p>${escape(detail)}</p></li>`;
   }).join("");
-  return `<section class="story-sources"><h2>${courseList ? "발표에 사용한 AI-S 수업·복습 자료" : "출처"}</h2>${issue.sourceNote ? `<p>${escape(issue.sourceNote)}</p>` : ""}${courseList ? `<ol class="course-source-list">${courseList}</ol>` : ""}${issue.sources.length ? `<ul>${issue.sources.map(source=>`<li><a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escape(source.title)} ↗</a></li>`).join("")}</ul>` : ""}</section>`;
+  return `<section class="story-sources"><h2>${courseList ? "발표에 사용한 수업·복습 자료" : "출처"}</h2>${issue.sourceNote ? `<p>${escape(issue.sourceNote)}</p>` : ""}${courseList ? `<ol class="course-source-list">${courseList}</ol>` : ""}${issue.sources.length ? `<ul>${issue.sources.map(source=>`<li><a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escape(source.title)} ↗</a></li>`).join("")}</ul>` : ""}</section>`;
 }
 function renderNewsRecap(recap) {
   if (!recap) return "";
@@ -229,6 +231,37 @@ function renderNewsRecap(recap) {
   return entries ? `<details class="news-recap"><summary>${escape(recap.title)}</summary>
     <div class="recap-entries">${entries}</div>
     <p>${escape(recap.prompt)}</p></details>` : "";
+}
+function renderStoryViewer() {
+  return `<dialog class="story-viewer" aria-labelledby="screen-viewer-title"><div class="story-viewer-bar"><h2 id="screen-viewer-title">화면 크게 보기</h2><button type="button" data-viewer-close autofocus>닫기 ×</button></div><img class="story-viewer-image" alt=""></dialog>`;
+}
+function illustratedRecapLink(issue) {
+  return `#monthly/${issue.date.slice(0,7)}/illustrated-recaps`;
+}
+function renderIllustratedRecaps(issue) {
+  const groups = issue.illustratedRecaps;
+  const back = monthlyIssueLink(issue);
+  document.title = "그림으로 보는 AI 실습 — AI 라운지";
+  main.innerHTML = `<article class="illustrated-recaps">
+    <header class="recap-page-heading">
+      <a class="recap-page-back" href="${back}">← 발표 자료로 돌아가기</a>
+      <h1>그림으로 보는 AI 실습</h1>
+      <p>어텐션부터 RAG까지, 실습에서 막혔던 부분을 그림으로 정리했습니다.</p>
+    </header>
+    <nav class="recap-page-topics" aria-label="복습 과목">${groups.map(({id, label}) => `<button type="button" data-scroll="visual-recap-${escape(id)}">${escape(label)}</button>`).join("")}</nav>
+    ${groups.map(({id, label, media}, groupIndex) => `<section class="recap-page-group" id="visual-recap-${escape(id)}" tabindex="-1" aria-labelledby="recap-topic-${escape(id)}">
+      <h2 id="recap-topic-${escape(id)}">${escape(label)}</h2>
+      ${media.map((item, index) => `<div class="recap-page-entry">
+        <div class="recap-page-copy"><h3>${escape(item.caption)}</h3><p>${escape(item.description)}</p></div>
+        <figure><a href="${escape(item.src)}" data-media="${groupIndex}-${index}" target="_blank" rel="noopener" aria-label="${escape(item.caption)} 그림 크게 보기">
+          <img src="${escape(item.src)}" alt="${escape(item.alt)}" width="${item.width}" height="${item.height}" loading="${groupIndex === 0 && index === 0 ? "eager" : "lazy"}" decoding="async">
+          <span class="recap-page-zoom" aria-hidden="true">크게 보기 ↗</span>
+        </a></figure>
+      </div>`).join("")}
+    </section>`).join("")}
+    <p class="recap-page-end"><a class="recap-page-back" href="${back}">← 발표 자료로 돌아가기</a></p>
+  </article>${renderStoryViewer()}`;
+  monthlyMotionCleanup = window.MonthlyMedia?.mount(main, groups) || (() => {});
 }
 function renderIssue(issue) {
   document.title = `${issue.title} — AI 라운지`;
@@ -246,10 +279,10 @@ function renderIssue(issue) {
   ${chapters.length ? `<ol class="story-chapters">${chapters.map(({section,index})=>`<li><span class="chapter-part">${escape(section.part)}</span><strong>${escape(section.heading)}</strong><span class="chapter-actions"><button type="button" class="story-jump" data-jump="${index}">바로 가기</button><a href="${safeUrl(section.url)}" target="_blank" rel="noopener">${section.part === "다음 소개" ? "홈페이지" : "원문"} ↗</a></span></li>`).join("")}</ol>` : ""}
   ${slides ? slideNav(0, issue.sections.length+1) : `<p class="story-hint">발표할 때는 <kbd>→</kbd> <kbd>←</kbd> 키로 장면을 넘기고, 화면을 누르면 크게 봅니다.</p>`}</section>
   <div class="story-progress" aria-hidden="true"><span></span></div>
-  ${issue.sections.map(slides ? renderSeminarSlide : renderScene).join("")}
+  ${issue.sections.map((section, index) => slides ? renderSeminarSlide(section, index, issue) : renderScene(section, index)).join("")}
   ${renderNewsRecap(issue.newsRecap)}
   ${renderMonthlySources(issue)}
-  <dialog class="story-viewer" aria-labelledby="screen-viewer-title"><div class="story-viewer-bar"><h2 id="screen-viewer-title">화면 크게 보기</h2><button type="button" data-viewer-close autofocus>닫기 ×</button></div><img class="story-viewer-image" alt=""></dialog>
+  ${renderStoryViewer()}
   ${issues.length > 1 ? `<section class="monthly-archive"><h2>다른 달의 자료</h2>${issues.filter(item=>item.id!==issue.id).map(item=>`<p><a href="${monthlyIssueLink(item)}">${escape(item.title)} →</a></p>`).join("")}</section>` : ""}</div>`;
   const disposeMotion = window.MonthlyMotion?.mount(main) || (() => {});
   // 실시간 3D는 해당 카드가 있는 발표에서만 불러오며, 실패하면 정지 그림이 그대로 남습니다.
@@ -431,11 +464,6 @@ function renderDaily(report, context = dailyContext(), missing = false) {
   const dateStrip = main.querySelector(".daily-dates ol");
   const currentDate = dateStrip?.querySelector('[aria-current="page"]');
   if (dateStrip && currentDate) dateStrip.scrollLeft = currentDate.offsetLeft - (dateStrip.clientWidth - currentDate.offsetWidth) / 2;
-  main.querySelectorAll("[data-scroll]").forEach(button=>button.addEventListener("click",()=>{
-    const target = document.getElementById(button.dataset.scroll);
-    target?.focus({preventScroll:true});
-    target?.scrollIntoView({block:"start"});
-  }));
   main.querySelector(".copy-prompt")?.addEventListener("click",async()=>{
     const status = main.querySelector(".copy-status");
     try {
@@ -499,6 +527,13 @@ function renderGuide(guide) {
     <section class="guide-sources"><h2>출처와 읽는 기준</h2>${guide.sourceNote ? `<p>${escape(guide.sourceNote)}</p>` : ""}<ul>${guide.sources.map(source=>`<li><a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escape(source.title)} ↗</a></li>`).join("")}</ul></section></article>`;
   bindGuideNoteErrors();
 }
+main.addEventListener("click", event => {
+  const button = event.target.closest?.("[data-scroll]");
+  if (!button) return;
+  const target = document.getElementById(button.dataset.scroll);
+  target?.focus({preventScroll: true});
+  target?.scrollIntoView({block: "start"});
+});
 function route() {
   monthlyMotionCleanup();
   monthlyMotionCleanup = () => {};
@@ -511,8 +546,13 @@ function route() {
     try { const id=decodeURIComponent(hash.slice(5)); selected=issues.find(item=>item.id===id)||dailyReports.find(item=>item.id===id)||guides.find(item=>item.id===id); } catch {}
   }
   const monthPath = hash.startsWith("monthly/");
-  const month = monthPath ? hash.slice("monthly/".length) : "";
-  const issue = selected?.type === "monthly" ? selected : /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? issues.find(item=>item.date.startsWith(month)) : undefined;
+  const monthMatch = /^monthly\/(\d{4}-(?:0[1-9]|1[0-2]))(?:\/(illustrated-recaps))?$/.exec(hash);
+  const wantsRecaps = Boolean(monthMatch?.[2]);
+  const issue = selected?.type === "monthly" ? selected : monthMatch
+    ? issues.find(item => item.date.startsWith(monthMatch[1]) && (!wantsRecaps || item.illustratedRecaps))
+    : undefined;
+  const returnToSlide = !wantsRecaps && issue && issue === activeRecapIssue;
+  activeRecapIssue = wantsRecaps ? issue : undefined;
   const dailyPath = hash.startsWith("daily/");
   const dailyMatch = dailyPath ? /^daily\/(\d{4}-(?:0[1-9]|1[0-2]))(?:\/(0[1-9]|[12]\d|3[01]))?$/.exec(hash) : null;
   const recent = recentDailyRange();
@@ -521,15 +561,17 @@ function route() {
   const daily = dailyPath ? dailyMatch ? dailyMatch[2] ? context.reports.find(item => item.date === `${dailyMatch[1]}-${dailyMatch[2]}`) : context.reports[0] : undefined : selected || context.reports[0];
   const monthly = hash === "monthly" || monthPath || selected?.type === "monthly";
   const view = monthly ? "monthly" : hash === "library" || selected?.type === "guide" ? "library" : hash === "daily" || dailyPath || selected?.type === "daily" ? "daily" : "home";
-  setView(view, Boolean(issue));
+  setView(view, Boolean(issue) && !wantsRecaps);
   if (view === "home") renderHome();
   else if (hash === "library") renderLibrary();
   else if (selected?.type === "guide") renderGuide(selected);
   else if (hash === "monthly") renderMonthlyArchive();
+  else if (activeRecapIssue) renderIllustratedRecaps(activeRecapIssue);
   else if (issue) renderIssue(issue);
   else if (monthly) renderMissingMonth();
   else renderDaily(daily, context, dailyPath && !daily);
   if (!issue) editorialMotionCleanup = mountEditorialMotion();
+  if (returnToSlide) return main.querySelector("[data-recap-link]")?.closest("[data-scene]");
 }
 fetch("data/posts.json", { cache: "no-cache" }).then(response=>{if(!response.ok) throw new Error("Content unavailable");return response.json();}).then(data=>{
   // Daily reading and monthly presentations are independent views, sharing one content source.
@@ -537,7 +579,16 @@ fetch("data/posts.json", { cache: "no-cache" }).then(response=>{if(!response.ok)
   dailyReports = data.posts.filter(post=>post.type==="daily" && post.published !== false && post.date <= koreanToday()).sort((a,b)=>b.date.localeCompare(a.date));
   guides = data.posts.filter(post=>post.type==="guide" && post.published === true).sort((a,b)=>(b.sourceMonth || b.date.slice(0,7)).localeCompare(a.sourceMonth || a.date.slice(0,7)) || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   route();
-  window.addEventListener("hashchange",()=>{route();main.focus();window.scrollTo(0,0);});
+  window.addEventListener("hashchange", () => {
+    const slide = route();
+    if (slide) {
+      slide.focus({preventScroll: true});
+      slide.scrollIntoView({behavior: "instant", block: "start"});
+    } else {
+      main.focus({preventScroll: true});
+      window.scrollTo({top: 0, behavior: "instant"});
+    }
+  });
 }).catch(()=>{
   main.innerHTML='<section class="page-heading"><h1>기록을 불러오지 못했어요.</h1><p>연결을 확인하고 페이지를 새로고침해 주세요.</p><button class="button" id="retry">다시 불러오기</button></section>';
   document.querySelector("#retry").addEventListener("click",()=>location.reload());

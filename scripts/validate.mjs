@@ -102,6 +102,25 @@ for (const post of data.posts) {
     assert.equal(post.type, "monthly");
     assert.equal(post.presentation, "slides");
   }
+  if (post.illustratedRecaps !== undefined) {
+    assert.equal(post.presentation, "slides", `${post.id}: 복습 그림은 월간 발표 전용`);
+    assert.ok(Array.isArray(post.illustratedRecaps) && post.illustratedRecaps.length, `${post.id}: 복습 과목 필요`);
+    assert.equal(post.sections.filter(section => section.recapLink).length, 1, `${post.id}: 복습 그림 링크는 한 장에 표시`);
+    const recapIds = new Set();
+    for (const {id, label, media} of post.illustratedRecaps) {
+      assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      assert.ok(!recapIds.has(id), `${post.id}: 중복 복습 과목 ID`);
+      recapIds.add(id);
+      requiredText(label, `${post.id}: 복습 과목 이름`);
+      assert.ok(Array.isArray(media) && media.length, `${post.id}: 복습 그림 필요`);
+      for (const item of media) {
+        assert.match(item.src, /^assets\/ai-specialist\/[a-z0-9-]+\.webp$/);
+        for (const key of ["alt", "caption", "description"]) requiredText(item[key], `${post.id}: 복습 그림 ${key}`);
+        for (const key of ["width", "height"]) assert.ok(Number.isInteger(item[key]) && item[key] > 0, `${post.id}: 복습 그림 ${key} 필요`);
+        assert.ok((await readFile(new URL(`../${item.src}`, import.meta.url))).length > 0, `${post.id}: 빈 복습 그림`);
+      }
+    }
+  }
   if (post.coverBenefits !== undefined) {
     assert.equal(post.presentation, "slides", `${post.id}: 인증 혜택은 슬라이드 표지 전용`);
     const {title, items, note} = post.coverBenefits;
@@ -218,6 +237,10 @@ for (const post of data.posts) {
       if (section.codeCaption !== undefined) {
         requiredText(section.codeCaption, `${post.id}: 코드 요약 이름`);
         assert.ok(section.code?.length, `${post.id}: 코드 예시 필요`);
+      }
+      if (section.recapLink !== undefined) {
+        requiredText(section.recapLink, `${post.id}: 복습 그림 링크 이름`);
+        assert.ok(post.illustratedRecaps?.length, `${post.id}: 복습 그림 링크의 자료 필요`);
       }
       if (section.linkLabel !== undefined) {
         requiredText(section.linkLabel, `${post.id}: 자료 링크 이름`);
