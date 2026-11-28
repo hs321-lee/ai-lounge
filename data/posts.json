@@ -6438,8 +6438,6 @@
           "label": "수업 중 개인 AI 활용",
           "heading": "막힌 실습을 그림으로 풀었습니다",
           "body": "외부망에서 개인 ChatGPT·Claude로 실습의 핵심 흐름을 그림으로 정리했습니다.",
-          "url": "https://ai-s.pages.dev/practice/illustrated-recaps",
-          "linkLabel": "개인 복습 그림 모아보기",
           "figureLayout": "recap",
           "media": [
             {
@@ -6610,9 +6608,10 @@
             }
           ],
           "courseSource": {
-            "label": "비전 교안 Course overview p.3 · AI-S 그림 모아보기",
-            "detail": "Day1 오리엔테이션 08:35–10:12와 기존 AI-S 복습 자료를 사용했습니다. 생성형 AI 활용 안내는 비전 교안 Course overview 3쪽입니다."
-          }
+            "label": "비전 교안 Course overview p.3 · 개인 복습 그림",
+            "detail": "Day1 오리엔테이션 08:35–10:12와 직접 만든 복습 그림을 사용했습니다. 생성형 AI 활용 안내는 비전 교안 Course overview 3쪽입니다."
+          },
+          "recapLink": "개인 복습 그림 모아보기"
         },
         {
           "label": "개발 과정 인증평가",
@@ -6638,7 +6637,7 @@
           "heading": "틀린 줄부터\n다시 썼습니다",
           "body": "틀린 줄 표시 → 이유 한 줄 → 다시 쓰기",
           "courseSource": {
-            "label": "AI-S 오답노트 · Attention 축 흐름",
+            "label": "개인 오답노트 · Attention 축 흐름",
             "detail": "첨부한 오답노트의 MHA 코드 중 head_dim, view, mask, softmax 네 줄을 화면에 읽기 좋은 텍스트로 옮기고, 복습할 이유를 짧게 붙였습니다."
           },
           "takeaway": "직접 만든 모의고사는 시간을 재고 풀었습니다. 시험 직전 30분에는 표시한 줄만 훑었습니다.",
@@ -6676,7 +6675,7 @@
           "statsCaption": "수업에서 해 본 예측"
         },
         {
-          "label": "AI-S 한 장 정리",
+          "label": "개발 과정 한 장 정리",
           "heading": "흩어진 개념이\n코드로 이어졌습니다",
           "body": "2년 전엔 전체 흐름을 훑었고, 이번엔 핵심 개념을 코드로 다시 봤습니다.",
           "summaryAreas": [
@@ -6753,22 +6752,6 @@
       ],
       "sources": [
         {
-          "title": "AI-S 이론·실습 그림 모아보기",
-          "url": "https://ai-s.pages.dev/practice/illustrated-recaps"
-        },
-        {
-          "title": "비전 교안 Course overview p.3",
-          "url": "https://ai-s.pages.dev/slides/course-intro.html#s3"
-        },
-        {
-          "title": "LLM 강의 원본 p.120 · Multi-head Attention",
-          "url": "https://ai-s.pages.dev/slides/day1.html#s120"
-        },
-        {
-          "title": "시계열 심화 강의",
-          "url": "https://ai-s.pages.dev/slides/day8-ts-advanced.html#page-1"
-        },
-        {
           "title": "유재민 교수 · 서울대학교 컴퓨터공학부",
           "url": "https://cse.snu.ac.kr/people/faculty/233"
         },
@@ -6810,7 +6793,103 @@
         "note": "2026년 13차 안내 기준",
         "condition": "3시간 코딩 실기와 현업 과제 심사를 모두 통과해 최종 인증을 받으면 적용됩니다.",
         "exception": "기존 자격수당을 월 30만 원 이상 받고 있다면 일시 대체금 100만 원을 지급합니다."
-      }
+      },
+      "illustratedRecaps": [
+        {
+          "id": "llm",
+          "label": "LLM",
+          "media": [
+            {
+              "src": "assets/ai-specialist/attention-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "단어별 Q·K·V에서 관련도 점수와 문맥 표현을 계산하는 과정",
+              "caption": "어텐션으로 문맥 읽기",
+              "description": "문장 안에서 다른 단어를 얼마나 참고할지 정합니다. Q와 K로 관련도를 계산하고, 그 비중으로 V의 정보를 섞습니다."
+            },
+            {
+              "src": "assets/ai-specialist/lora-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "LoRA로 일부 가중치 변화만 학습하고 GPT의 동작을 조정하는 과정",
+              "caption": "LoRA로 모델 조정하기",
+              "description": "기존 가중치를 고정한 채 작은 행렬을 학습해, 모델을 원하는 작업에 맞춥니다."
+            }
+          ]
+        },
+        {
+          "id": "vision",
+          "label": "비전",
+          "media": [
+            {
+              "src": "assets/ai-specialist/object-detection-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "DETR이 이미지에서 여러 물체의 위치와 종류를 예측하는 과정",
+              "caption": "DETR로 객체 찾기",
+              "description": "이미지에 무엇이 있는지와 어디에 있는지를 함께 맞힙니다. 모델이 내놓은 박스와 실제 객체를 서로 짝지어 학습합니다."
+            }
+          ]
+        },
+        {
+          "id": "on-device",
+          "label": "온디바이스",
+          "media": [
+            {
+              "src": "assets/ai-specialist/quantization-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "실수 값을 스케일과 영점으로 정수에 대응시킨 뒤 정수 연산을 하는 과정",
+              "caption": "양자화로 정수 계산하기",
+              "description": "값을 작은 정수 범위로 바꿔 모델의 저장 공간과 계산 부담을 줄입니다. 스케일과 영점을 써서 원래 값에 가깝게 해석합니다."
+            },
+            {
+              "src": "assets/ai-specialist/distillation-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "교사 모델의 예측 분포를 학생 모델의 예측 분포와 비교해 학습하는 과정",
+              "caption": "지식 증류로 작은 모델 만들기",
+              "description": "큰 모델의 예측 분포를 작은 모델이 따라 배우게 합니다. 비슷한 후보를 큰 모델이 어떻게 구분했는지도 학습에 활용합니다."
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "데이터",
+          "media": [
+            {
+              "src": "assets/ai-specialist/time-series-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "시계열에서 과거 구간과 다음 시점을 나누어 입력과 정답으로 만드는 과정",
+              "caption": "시계열로 다음 값 예측하기",
+              "description": "과거의 연속된 구간을 입력으로, 그다음 시점의 값을 정답으로 묶어 학습 예시를 만듭니다."
+            },
+            {
+              "src": "assets/ai-specialist/ngcf-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "사용자와 항목이 연결된 그래프에서 이웃의 정보를 모아 추천하는 과정",
+              "caption": "이웃 정보로 추천하기",
+              "description": "사용자와 항목의 상호작용을 그래프로 연결합니다. 연결된 이웃의 정보를 모아 아직 고르지 않은 항목의 점수를 계산합니다."
+            }
+          ]
+        },
+        {
+          "id": "rag",
+          "label": "RAG",
+          "media": [
+            {
+              "src": "assets/ai-specialist/rag-study.webp",
+              "width": 1024,
+              "height": 1536,
+              "alt": "질문으로 관련 문서를 찾고 프롬프트에 포함해 답변을 생성하는 과정",
+              "caption": "관련 문서를 찾아 답변 만들기",
+              "description": "질문과 관련된 문서를 검색한 뒤 찾은 내용을 모델에 함께 전달합니다. 답변이 어느 자료에 근거하는지 확인할 수 있습니다."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

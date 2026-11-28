@@ -215,7 +215,7 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(environment, />÷ 0\.5 ↓</);
   assert.match(environment, /data-anchor="shelf"[^>]*>문서 검색</);
   assert.match(environment, /문맥에서 관련 있는 단어에 더 큰 비중을 줍니다\./);
-  assert.match(december.main.innerHTML, /https:\/\/ai-s\.pages\.dev\/slides\/course-intro\.html#s3/);
+  assert.match(environment, /data-recap-link href="#monthly\/2026-12\/illustrated-recaps">개인 복습 그림 모아보기/);
   assert.doesNotMatch(december.main.innerHTML, /어텐션을 코드 흐름으로|영화 추천을 듣다가|개발 과정 핵심 개념/);
   assert.match(series, /과거 50거래일/);
   assert.match(series, /다음 날 시가/);
@@ -226,7 +226,7 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(series, /<figcaption>수업에서 해 본 예측<\/figcaption>/);
   assert.doesNotMatch(series, /<blockquote>/);
   assert.match(december.main.innerHTML, /ts_solution\.ipynb/);
-  assert.match(closing, /AI-S 한 장 정리/);
+  assert.match(closing, /개발 과정 한 장 정리/);
   assert.match(closing, /2년 전엔 전체 흐름을 훑었고, 이번엔 핵심 개념을 코드로 다시 봤습니다/);
   assert.deepEqual([...closing.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, label]) => label), ["LLM", "Vision", "온디바이스", "Data", "RAG"]);
   for (const term of ["Transformer", "ViT", "지식 증류", "NGCF", "GraphRAG"]) assert.ok(closing.includes(`<li>${term}</li>`), term);
@@ -238,11 +238,36 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.doesNotMatch(december.main.innerHTML, /data-next-token/);
   assert.doesNotMatch(december.main.innerHTML, /발표 메모|class="slide-notes"/);
   assert.equal(december.main.innerHTML.match(/class="slide-nav"/g).length, scenes.length+1);
-  assert.match(december.main.innerHTML, /발표에 사용한 AI-S 수업·복습 자료/);
+  assert.match(december.main.innerHTML, /발표에 사용한 수업·복습 자료/);
   assert.equal(december.main.innerHTML.match(/class="course-source-jump"/g).length, scenes.length);
-  assert.match(december.main.innerHTML, /https:\/\/ai-s\.pages\.dev\/practice\/illustrated-recaps/);
   assert.doesNotMatch(december.main.innerHTML, /arxiv\.org|jalammar\.github\.io/);
   assert.doesNotMatch(december.main.innerHTML, /PUBLIC CASE STUDY|제보|기출|복원/);
+});
+
+test("실습 복습 그림은 라운지 내부 페이지에서 과목별로 읽을 수 있다", async () => {
+  const route = "#monthly/2026-12/illustrated-recaps";
+  const base = "#monthly/2026-12";
+  const gallery = await open(route);
+  assert.match(gallery.main.innerHTML, /<h1>그림으로 보는 AI 실습<\/h1>/);
+  assert.match(gallery.main.innerHTML, /href="#monthly\/2026-12">← 발표 자료로 돌아가기/);
+  assert.match(gallery.nav.innerHTML, /href="#monthly" aria-current="page"/);
+  assert(!gallery.classes.has("monthly-view"));
+  assert.equal(gallery.stats.mounts, 0);
+  assert.equal(gallery.stats.mediaMounts, 1);
+  assert.deepEqual([...gallery.main.innerHTML.matchAll(/id="recap-topic-[^"]+">([^<]+)<\/h2>/g)].map(([, label]) => label), ["LLM", "비전", "온디바이스", "데이터", "RAG"]);
+  assert.equal([...gallery.main.innerHTML.matchAll(/<img src="assets\/ai-specialist\/[^"]+\.webp"/g)].length, 8);
+  assert.equal([...gallery.main.innerHTML.matchAll(/loading="lazy"/g)].length, 7);
+  assert.doesNotMatch(gallery.main.innerHTML, /data-slide-to|href="https?:/);
+  const privateName = new RegExp(["\\bAI", "S\\b"].join("-"), "i");
+  assert.doesNotMatch(gallery.main.innerHTML, privateName);
+  const monthly = data.posts.find(post => post.id === "monthly-2026-12");
+  assert.doesNotMatch(JSON.stringify(monthly), privateName);
+  gallery.go(base);
+  assert.equal(gallery.stats.mediaCleanups, 1);
+  assert.match(gallery.main.innerHTML, /막힌 실습을 그림으로 풀었습니다/);
+  assert.doesNotMatch(gallery.main.innerHTML, privateName);
+  const missing = await open("#monthly/2026-10/illustrated-recaps");
+  assert.match(missing.main.innerHTML, /해당 월의 자료가 없습니다/);
 });
 
 test("4편은 후속 소개 한 장에서 기존 인사이트와 원문으로 연결한다", async () => {

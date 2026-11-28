@@ -333,3 +333,104 @@ body.lounge-theme.monthly-view{--story-paper:var(--l-bg);--story-display:var(--l
 @media(max-width:599px){.daily-archive-label{flex-basis:100%;margin-top:.25rem}.daily-period{font-size:.8rem}.daily-practice-summary{padding:var(--lounge-space-md)}}
 
 .lounge-theme .practice-note .daily-feature{grid-template-columns:minmax(0,1fr)}
+
+/* Monthly recap: read the diagrams in sequence without slide controls. */
+.illustrated-recaps{
+  max-width:66rem;
+  margin-inline:auto;
+  padding-block:var(--lounge-space-lg) var(--lounge-space-xl);
+}
+.recap-page-heading{padding-block:var(--lounge-space-sm) var(--lounge-space-lg)}
+.recap-page-back{
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  color:var(--l-orange-text);
+  font-weight:700;
+  text-decoration:none;
+}
+.recap-page-back:hover{text-decoration:underline}
+.recap-page-heading h1{
+  margin:var(--lounge-space-md) 0 var(--lounge-space-xs);
+  font-size:clamp(2rem,4.7vw,4rem);
+  line-height:1.16;
+  letter-spacing:-.045em;
+  font-weight:800;
+}
+.recap-page-heading p,.recap-page-copy p{
+  margin:0;
+  color:var(--l-muted);
+  line-height:1.65;
+  text-wrap:pretty;
+}
+.recap-page-heading p{font-size:clamp(1rem,1.7vw,1.2rem)}
+.recap-page-topics{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 var(--lounge-space-md);
+  border-block:1px solid var(--l-line);
+}
+.recap-page-topics button{
+  min-height:44px;
+  padding:0 .25rem;
+  border:0;
+  background:none;
+  color:var(--l-orange-text);
+  font-weight:750;
+  cursor:pointer;
+}
+.recap-page-topics button:hover{text-decoration:underline;text-underline-offset:.2em}
+.recap-page-group{
+  padding-top:var(--lounge-space-xl);
+  scroll-margin-top:5.5rem;
+}
+.recap-page-group:focus{outline:0}
+.recap-page-group h2{
+  margin:0 0 var(--lounge-space-md);
+  color:var(--l-orange-text);
+  font-size:.95rem;
+  font-weight:800;
+}
+.recap-page-entry{
+  display:grid;
+  grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr);
+  gap:var(--lounge-space-xl);
+  align-items:start;
+  border-top:1px solid var(--l-line);
+  padding-block:var(--lounge-space-lg);
+}
+.recap-page-copy h3{
+  margin:0 0 var(--lounge-space-sm);
+  font-size:clamp(1.5rem,3.2vw,2.55rem);
+  line-height:1.2;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.recap-page-entry figure{margin:0;min-width:0}
+.recap-page-entry figure a{
+  display:block;
+  border-radius:var(--l-radius);
+  text-decoration:none;
+}
+.recap-page-entry img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:var(--l-radius);
+  border:1px solid var(--l-line);
+  background:var(--l-card);
+}
+.recap-page-zoom{
+  display:block;
+  margin-top:.4rem;
+  color:var(--l-orange-text);
+  font-size:.85rem;
+  font-weight:700;
+  text-align:right;
+}
+.recap-page-entry a:hover .recap-page-zoom{text-decoration:underline}
+.recap-page-end{margin:0;padding-top:var(--lounge-space-md);border-top:1px solid var(--l-line)}
+@media(max-width:760px){
+  .recap-page-group{scroll-margin-top:7rem}
+  .recap-page-entry{grid-template-columns:minmax(0,1fr);gap:var(--lounge-space-md)}
+}
