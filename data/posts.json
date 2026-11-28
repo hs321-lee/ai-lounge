@@ -2,6 +2,156 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "daily-2026-11-29",
+      "type": "daily",
+      "date": "2026-11-29",
+      "published": true,
+      "title": "Gemini 가격 인상 앞두고, 코딩·음성 모델의 조건을 확인하세요",
+      "summary": "Gemini 4 Carbon·Argon의 12월 1일 요금 변경, SWE-2.1 발표, 한국어 배치 전사 프리뷰와 GPT-6.2 한도 보도를 구분해 봅니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "AI 비용",
+        "코딩 모델",
+        "음성 AI"
+      ],
+      "highlights": [
+        "Gemini Carbon·Argon Standard: 12월 1일 입력 $4·출력 $20",
+        "SWE-2.1 발표와 Ultrafast 제공 주장",
+        "Transcribe Turbo 한국어는 배치 프리뷰"
+      ],
+      "sections": [
+        {
+          "heading": "Gemini 4 Carbon·Argon, 12월 1일 Standard 요금 두 배",
+          "summary": "공식 가격표는 두 모델의 Standard 입력을 100만 토큰당 $2→$4, 출력을 $10→$20로 표시합니다. 11월 30일까지와 12월 1일부터의 가격을 구분합니다.",
+          "relevance": "자동화·자료 분석·코딩 작업의 월간 API 예산을 다시 계산할 시점입니다.",
+          "body": "11월 29일 확인한 공식 확정 일정입니다. 문서 최초 게시일은 확인되지 않아 오늘 새 발표로 세지 않습니다. Standard 유료 API의 USD/100만 토큰 기준이며 출력에는 thinking tokens가 포함됩니다. 암시적 캐싱은 $0.10→$0.20이고 명시적 캐싱은 지원하지 않습니다. 무료 티어는 없습니다. Batch·Flex·Priority는 별도 표이며 구독형 Gemini 앱 요금 인상으로 확대하지 않습니다. 실제 전환 시각·시간대는 이 표에서 확인되지 않아 해당일의 실제 청구를 후속 확인해야 합니다. 기존 데일리의 단순 재게시 없이 적용일이 가까운 공식 일정을 선정했습니다.",
+          "takeaway": "해석: 자동화·자료 분석·코딩 작업의 월간 API 예산을 다시 계산할 시점입니다.",
+          "action": "공개 가능한 토큰 사용량에서 입력·출력·캐시·검색을 분리하고 아래 가상 비용 표를 먼저 만들어 보세요.",
+          "url": "https://aistudio.google.com/docs/pricing",
+          "date": "2026-11-29",
+          "label": "공식 확정 일정 · 문서 확인일"
+        },
+        {
+          "heading": "SWE-2.1, 장기 코딩 작업과 Ultrafast 발표",
+          "summary": "Cognition이 11월 24일 SWE-2.1과 Ultrafast를 발표했습니다. Kimi K3 기반 강화학습 모델로, 장시간 작업 성능 개선을 보고했습니다.",
+          "relevance": "도구 이름보다 작업 성공률과 실행 시간을 함께 비교하려는 사용자에게 중요한 모델 후보입니다.",
+          "body": "최근 24시간의 중요한 미소개 발표가 충분하지 않아 7일까지 확대했습니다. FrontierCode 2.0 41.3% 등은 Cognition 보고이며 평가 harness·문맥·시간 예산이 달라 일반 업무 성과로 그대로 옮길 수 없습니다. Ultrafast는 Cerebras 협력으로 동일 모델 10배 속도를 제공한다는 제작사 주장입니다. 실제 작업 전체가 10배 빨라진다는 독립 검증은 아닙니다. 일반 제공 계정·요금·무료 기간의 상세 조건은 이번 원문에서 충분히 확인하지 못해 단정하지 않습니다. SWE-2.1 Cyber는 별도 방어용 배포 흐름으로 일반 모델과 구분합니다. 설치·추론·벤치마크는 미실행입니다.",
+          "takeaway": "해석: 도구 이름보다 작업 성공률과 실행 시간을 함께 비교하려는 사용자에게 중요한 모델 후보입니다.",
+          "action": "이미 Devin을 쓰는 경우 모델 선택 화면과 요금 조건을 확인한 뒤 같은 공개 과제·시간 제한으로 기존 모델과 비교하세요.",
+          "url": "https://cognition.com/blog/swe-2-1",
+          "date": "2026-11-24",
+          "label": "공식 발표"
+        },
+        {
+          "heading": "Transcribe Turbo, 한국어 배치 전사 프리뷰",
+          "summary": "AWS는 11월 25일 한국어를 포함한 배치 전사 프리뷰를 발표했습니다. 스트리밍의 초기 지원 언어에는 한국어가 포함되지 않습니다.",
+          "relevance": "파일 전사와 실시간 음성 에이전트의 제공 범위를 나눠 도구를 선택할 수 있습니다.",
+          "body": "프리뷰는 US East(Ohio)에서 제공됩니다. 영어 배치 Turbo는 대부분 리전에서 정식 제공이고, 한국어·일본어 등 추가 언어 배치는 프리뷰입니다. 스트리밍 초기 지원은 영어·포르투갈어·프랑스어·이탈리아어·독일어·스페인어입니다. 의미 기반 발화 종료 감지와 실행 중 ASR hints는 처음에는 영어 대상이며 다른 언어는 12월 말까지라는 공식 예고입니다. 이를 한국어 실시간 기능 확정으로 확대하지 않습니다. WER 개선 수치는 AWS 자체 비교이며 한국어 개별 성능과 독립 재현은 확인하지 않았습니다. 계정·리전·과금 조건 확인이 필요하며 실제 API 호출은 하지 않았습니다.",
+          "takeaway": "해석: 파일 전사와 실시간 음성 에이전트의 제공 범위를 나눠 도구를 선택할 수 있습니다.",
+          "action": "공개 음성 파일을 쓸 경우 먼저 한국어 배치와 영어 스트리밍 중 필요한 흐름을 구분하고 정확도·지연·비용을 별도 항목으로 평가하세요.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/",
+          "date": "2026-11-25",
+          "label": "공식 발표"
+        },
+        {
+          "heading": "GPT-6.2 한도 소진 빨라져…측정 오류 수정 보도",
+          "summary": "11월 26일 보도는 OpenAI 담당자의 발표를 인용해 Astra는 40%, Sol은 25% 더 빨리 한도에 도달한다고 전했습니다. 구독 가격 인상률이나 처리 가능한 작업량의 동일 비율 감소로 바꿔 읽지 않습니다.",
+          "relevance": "같은 반복 작업의 모델 선택과 사용량 예산에 영향을 줄 수 있습니다.",
+          "body": "BleepingComputer 보도와 원 게시물 링크를 대조했습니다. 발표 주체는 OpenAI의 Codex·ChatGPT 담당 Tibo Sottiaux이며, X 원 게시물은 403으로 직접 열지 못했습니다. 따라서 수치는 담당자 발언을 인용한 보도 범위로 표시하며 공식 문서·실제 계정에 의한 재검증은 미완료입니다. 과거 차액을 청구하지 않고 Go·Plus·Pro·Business에 banked reset 1회를 제공한다는 보도가 있습니다. 실제 지급·만료·사용 조건은 계정에서 확인해야 합니다. 12월 ChatGPT·Codex 사용량 통합 주장은 이 원문으로 확정하지 않았습니다. 어제의 OpenCode·Crush·Qwen 릴리스는 오늘 반복하지 않았습니다.",
+          "takeaway": "해석: 같은 반복 작업의 모델 선택과 사용량 예산에 영향을 줄 수 있습니다.",
+          "action": "모델별 실제 사용량과 reset 표시를 확인하세요. 40% 더 빠른 소진을 40% 적은 작업량으로 단순 환산하지 마세요.",
+          "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
+          "date": "2026-11-26",
+          "label": "담당자 발언 인용 보도 · X 직접 미검증"
+        },
+        {
+          "heading": "조사 범위와 제외한 후보",
+          "summary": "최근 24시간을 먼저 보고 7일로 확대했습니다. X·Threads 직접 확인에는 제한이 있었습니다.",
+          "relevance": "발굴 채널과 확인 근거를 구분합니다.",
+          "body": "Trendar 전체와 AI 에이전트 관련 목록, GeekNews 새 소식, 공식 모델·도구 발표를 조사했습니다. 소셜은 X 담당자 원 게시물과 Threads 계정 접근을 시도했지만 403·접근 오류로 직접 검증하지 못했습니다. deslop-please와 WearView 원본 README·최근 커밋·MIT·설치 범위를 비교했고, 공용 코드 리뷰에 연결되는 deslop을 공개 레이더에 선정했습니다. 전일 100x·OpenCode·Crush·Qwen을 재소개하지 않았습니다. 주말의 부족한 발표를 사소한 수정이나 일반 팁으로 채우지 않았습니다."
+        }
+      ],
+      "radar": [
+        {
+          "label": "주목할 저장소",
+          "repo": "deterministic-machines/deslop-please",
+          "headline": "AI 코드의 모듈 얽힘을 린터로 찾기",
+          "url": "https://github.com/deterministic-machines/deslop-please",
+          "sourceUrl": "https://trendar.org/ko/trending",
+          "description": "깊은 모듈·좁은 인터페이스 관점에서 순환 의존·필드 노출·얕은 모듈을 찾는 린터입니다.",
+          "signal": "Trendar 11월 28일 갱신 목록에서 발굴하고 11월 29일 KST 원본 README·MIT·main 6b1dee9(11월 28일 23:08 UTC)와 설치 조건을 확인했습니다. 급등·품질 보증으로 표현하지 않습니다.",
+          "checkedAt": "2026-11-29",
+          "why": "에이전트가 만든 코드의 구조적 복잡성을 리뷰할 때 비교 후보입니다.",
+          "limitation": "초기 프로젝트·MIT. Rust/TypeScript/JavaScript/Go/Python 대상이며 다른 언어 지원을 가정하지 않습니다. Rust 기본 경로는 rust-analyzer를 사용하고 tree-sitter 경로는 빌드 스크립트·매크로 등 컴파일러 정보가 빠집니다. 로컬 소스·매니페스트 읽기와 외부 분석기 실행 범위를 검토해야 합니다. 린트 결과가 정확성 증명이나 자동 수정 승인은 아닙니다.",
+          "try": "10분 읽기: README의 module-cycle·field-leak 사례를 보고 자신의 공개 코드 한 모듈에 적용할 기준을 적어 보세요. 원문 설치 명령은 cargo install deslop-please이며 이번에는 설치·실행하지 않았습니다."
+        }
+      ],
+      "recipe": {
+        "heading": "Gemini 변경 전후 비용을 같은 토큰으로 계산하기",
+        "description": "공식 Standard 단가를 가상 사용량에 적용하는 계산 제안입니다.",
+        "steps": [
+          "공식 가격표와 가상 토큰 사용량을 입력하세요.",
+          "입력·출력 단가로 변경 전후 비용과 차액을 계산하세요.",
+          "캐시·검색·세금·할인과 실제 청구는 별도 확인하세요."
+        ],
+        "prompt": "입력: Gemini 4 Carbon·Argon 공식 가격표. 가상 사용량은 모델별 입력 1,000,000토큰·출력 200,000토큰이며 캐시·검색 사용은 없다. 목표: Standard 유료 API의 2026-11-30까지와 12-01부터 비용을 비교해 줘. 결과는 모델/입력비/출력비/합계/차액/근거 표와 계산식으로 써 줘. 출력의 thinking tokens 포함 조건을 적고, 구독 요금·무료 티어·다른 처리 티어와 혼동하지 마. 캐시나 검색이 있으면 달라지는 반례와 필요한 입력도 적어 줘. 실제 계정 사용량·청구액·전환 시간대는 추정하지 마.",
+        "limitation": "가상 예시의 모델별 합계는 $4→$8입니다. 기대 결과는 계산식과 적용 범위가 있는 표이며 실제 청구를 검증한 결과가 아닙니다."
+      },
+      "monthlyCandidates": [
+        {
+          "title": "모델 가격과 사용 한도 측정의 차이",
+          "reason": "API 단가와 구독 사용량을 구분하는 사례로 후속 실제 조건을 확인할 후보입니다.",
+          "url": "https://aistudio.google.com/docs/pricing"
+        },
+        {
+          "title": "파일 전사와 음성 에이전트의 언어 제공 조건",
+          "reason": "한국어 배치 프리뷰와 실시간 제공 차이를 실제 공개 음성으로 검증할 후보입니다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Gemini API 공식 가격표",
+          "url": "https://aistudio.google.com/docs/pricing"
+        },
+        {
+          "title": "Cognition SWE-2.1 · 11월 24일",
+          "url": "https://cognition.com/blog/swe-2-1"
+        },
+        {
+          "title": "AWS Transcribe Turbo · 11월 25일",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+        },
+        {
+          "title": "GPT-6.2 한도 변경 보도 · 11월 26일",
+          "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/"
+        },
+        {
+          "title": "담당자 X 원문 · 직접 접근 미완료",
+          "url": "https://x.com/thsottiaux/status/2125784147889393806"
+        },
+        {
+          "title": "deslop-please 원본",
+          "url": "https://github.com/deterministic-machines/deslop-please"
+        },
+        {
+          "title": "Trendar 발굴 목록",
+          "url": "https://trendar.org/ko/trending"
+        },
+        {
+          "title": "GeekNews 발굴 목록",
+          "url": "https://news.hada.io/new"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-11-29.webp",
+        "date": "2026-11-29",
+        "width": 1024,
+        "height": 1536,
+        "alt": "AI 생성 요약 삽화: Gemini 12월 1일 Standard 가격, SWE-2.1 발표, 한국어 배치 전사 프리뷰와 가상 비용 비교"
+      }
+    },
+    {
       "id": "daily-2026-11-28",
       "type": "daily",
       "date": "2026-11-28",
