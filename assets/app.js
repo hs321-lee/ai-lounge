@@ -329,7 +329,7 @@ function renderIssue(issue) {
     ${benefits.exception ? `<p class="seminar-benefit-exception">${escape(benefits.exception)}</p>` : ""}
     <p>${escape(benefits.note)}</p></section></div>` : ""}
   ${chapters.length ? `<ol class="story-chapters">${chapters.map(({section,index})=>`<li><span class="chapter-part">${escape(section.part)}</span><strong>${escape(section.heading)}</strong><span class="chapter-actions"><button type="button" class="story-jump" data-jump="${index}">바로 가기</button><a href="${safeUrl(section.url)}" target="_blank" rel="noopener">${section.part === "다음 소개" ? "홈페이지" : "원문"} ↗</a></span></li>`).join("")}</ol>` : ""}
-  ${slides ? slideNav(0, issue.sections.length+1) : `<p class="story-hint">발표할 때는 <kbd>→</kbd> <kbd>←</kbd> 키로 장면을 넘기고, 화면을 누르면 크게 봅니다.</p>`}</section>
+  ${slides ? `<div class="slide-foot">${slideNav(0, issue.sections.length+1)}</div>` : `<p class="story-hint">발표할 때는 <kbd>→</kbd> <kbd>←</kbd> 키로 장면을 넘기고, 화면을 누르면 크게 봅니다.</p>`}</section>
   <div class="story-progress" aria-hidden="true"><span></span></div>
   ${issue.sections.map((section, index) => slides ? renderSeminarSlide(section, index, issue) : renderScene(section, index)).join("")}
   ${renderNewsRecap(issue.newsRecap)}

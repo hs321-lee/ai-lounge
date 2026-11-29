@@ -234,7 +234,10 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .seminar-deck .story-cover{min-height:calc(var(--scene-h) - 45px - var(--lounge-space-sm,1rem) - var(--lounge-space-sm,1rem))}
 .seminar-deck .story-cover h1{font-size:clamp(2.8rem,6vw,6.5rem);line-height:1.13;max-width:15em}
 .seminar-deck .story-cover .story-deck{max-width:39em;font-size:clamp(1.1rem,1.8vw,1.7rem)}
-.seminar-deck .story-cover .slide-nav{justify-self:end;margin-top:1.5rem}
+/* 표지도 다른 장처럼 이동 버튼을 장 맨 아래 구분선 위 오른쪽에 둡니다. */
+.seminar-deck .story-cover{display:flex;flex-direction:column}
+.seminar-deck .story-cover>.seminar-cover-lead{margin-block:auto}
+.seminar-deck .story-cover>.slide-foot{margin-top:auto;padding-top:.6rem}
 .seminar-deck .story-cover .scene-stats li{border:0;border-radius:0;border-top:2px solid var(--story-accent);background:none;padding:.7rem 0}
 .seminar-deck .story-cover .scene-stats strong{background:none;color:var(--story-ink);font-size:clamp(1.3rem,2.7vw,3rem)}
 .seminar-cover-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4.5rem)}
@@ -248,6 +251,8 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .seminar-cover-benefits p{margin:1rem 0 0;font-size:.9rem;color:#eadaca}
 .seminar-cover-benefits .seminar-benefit-condition{font-weight:700;color:var(--story-paper);line-height:1.5;word-break:keep-all}
 .seminar-cover-benefits .seminar-benefit-exception{margin-top:.5rem;line-height:1.5;word-break:keep-all}
+/* 세로가 짧은 노트북 화면(예: 1366×768)에서도 표지 버튼이 다른 장과 같은 위치에 오도록 표지를 조금 줄입니다. */
+@media(min-width:1101px) and (max-height:820px){.seminar-cover-benefits{padding:1.1rem 1.5rem}.seminar-cover-benefits dl{margin-top:.6rem;gap:.5rem}.seminar-cover-benefits dd{font-size:clamp(1.9rem,3.4vw,3.2rem)}.seminar-cover-benefits p{margin-top:.5rem;font-size:.82rem;line-height:1.4}.seminar-deck .seminar-cover-lead h1{font-size:clamp(2.4rem,4.3vw,4.9rem)}.seminar-deck .story-cover .story-deck{margin-block:.6rem}}
 .seminar-deck .seminar-slide{display:grid;align-content:stretch;grid-template-rows:1fr auto;row-gap:1rem}
 .slide-stage{align-self:center;min-width:0;padding-block:1rem}
 .slide-split{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:center;gap:clamp(1.5rem,3.5vw,4.25rem)}

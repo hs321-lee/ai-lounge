@@ -247,6 +247,8 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.doesNotMatch(december.main.innerHTML, /data-next-token/);
   assert.doesNotMatch(december.main.innerHTML, /발표 메모|class="slide-notes"/);
   assert.equal(december.main.innerHTML.match(/class="slide-nav"/g).length, scenes.length+1);
+  // 표지를 포함한 모든 장의 이동 버튼은 같은 하단 영역에 있습니다.
+  assert.equal(december.main.innerHTML.match(/<div class="slide-foot"><nav class="slide-nav"/g).length, scenes.length+1);
   assert.match(december.main.innerHTML, /발표에 사용한 수업·복습 자료/);
   assert.equal(december.main.innerHTML.match(/class="course-source-jump"/g).length, scenes.length);
   assert.doesNotMatch(december.main.innerHTML, /arxiv\.org|jalammar\.github\.io/);
