@@ -442,7 +442,7 @@ function renderRadar(repo, index, offset) {
 function renderDailyCover(report) {
   const cover = report.coverImage;
   if (!cover || cover.date !== report.date || cover.src !== `assets/daily/${report.date}.webp`) return "";
-  return `<figure class="daily-cover"><a href="${escape(cover.src)}" target="_blank" rel="noopener" aria-label="${escape(report.date)} AI 데일리 요약 이미지 크게 보기"><img src="${escape(cover.src)}" alt="${escape(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="eager" fetchpriority="high" decoding="async"></a><figcaption>AI로 만든 ${escape(report.date)} 요약 이미지 · <a href="${escape(cover.src)}" target="_blank" rel="noopener">크게 보기 ↗</a><span>이미지 속 표현과 작은 글씨는 아래 본문·원문 링크로 확인하세요.</span></figcaption></figure>`;
+  return `<a class="daily-cover-link" href="${escape(cover.src)}" target="_blank" rel="noopener" aria-label="${escape(report.date)} 한 장 요약 · 원본 크기로 보기 (새 탭)"><figure class="daily-cover"><img src="${escape(cover.src)}" alt="${escape(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy" decoding="async"><figcaption><strong>한 장 요약</strong><span>핵심 소식과 활용 프롬프트를 담은 AI 생성 삽화</span><span class="daily-cover-action">원본 크기로 보기 <span aria-hidden="true">↗</span></span></figcaption></figure></a>`;
 }
 const weekdays = Object.freeze(["일", "월", "화", "수", "목", "금", "토"]);
 function dailyDateParts(date) {
@@ -498,10 +498,10 @@ function renderDaily(report, context = dailyContext(), missing = false) {
   const history = renderDailyDates(report, context);
   const practiceNote = report?.editionKind === "practice-note";
   const contents = report ? [...report.sections.map((section,index)=>({id:`daily-insight-${index}`,title:section.heading,type:"AI"})),...(report.radar || []).map((repo,index)=>({id:`daily-repo-${index}`,title:repo.headline || repo.repo,type:"GitHub"})),...(report.recipe ? [{id:"daily-recipe",title:report.recipe.heading,type:"실전"}] : [])] : [];
-  main.innerHTML = `<header class="editorial-masthead daily-page-head"><h1>${escape(navigationLabels.daily)}</h1><div class="daily-page-side"><p>매일 아침 AI 소식을 그림 한 장과 글로 정리합니다. <br>최근 10일은 바로 읽고, 지난 소식은 월별 보관함에서 찾아보세요.</p></div></header>${renderDailyArchiveNavigation(context)}${history}
-    ${report ? `<article class="daily-edition${practiceNote ? " practice-note" : ""}"><div class="daily-feature"><header class="daily-lead"><div class="daily-edition-meta"><time datetime="${escape(report.date)}">${escape(report.date.replaceAll("-","."))}</time><span>${practiceNote ? "활용 노트" : "이날의 핵심"}</span></div><h2>${escape(report.title)}</h2><p class="daily-lead-summary">${escape(report.summary)}</p></header>
+  main.innerHTML = `<header class="editorial-masthead daily-page-head"><h1>${escape(navigationLabels.daily)}</h1><p>매일의 AI 소식과 바로 써볼 방법을 정리합니다.</p></header>${renderDailyArchiveNavigation(context)}${history}
+    ${report ? `<article class="daily-edition${practiceNote ? " practice-note" : ""}"><div class="daily-feature"><div class="daily-feature-text"><header class="daily-lead"><div class="daily-edition-meta"><time datetime="${escape(report.date)}">${escape(report.date.replaceAll("-","."))}</time><span>${practiceNote ? "활용 노트" : "이날의 핵심"}</span></div><h2>${escape(report.title)}</h2><p class="daily-lead-summary">${escape(report.summary)}</p></header>
+    <nav class="daily-headlines" aria-label="선택한 날짜의 목차"><p class="eyebrow">이날의 목차</p><ol>${contents.map((item,index)=>`<li><button type="button" data-scroll="${item.id}"><span class="toc-number">${String(index+1).padStart(2,"0")}</span><strong>${escape(item.title)}</strong><span class="toc-type">${item.type}</span></button></li>`).join("")}</ol></nav></div>
     ${renderDailyCover(report)}</div>
-    <nav class="daily-headlines" aria-label="선택한 날짜의 목차"><p class="eyebrow">함께 읽을 ${contents.length}가지</p><ol>${contents.map((item,index)=>`<li><button type="button" data-scroll="${item.id}"><span class="toc-number">${String(index+1).padStart(2,"0")}</span><strong>${escape(item.title)}</strong><span class="toc-type">${item.type}</span></button></li>`).join("")}</ol></nav>
     ${report.highlights?.length ? practiceNote ? `<aside class="daily-practice-summary" aria-label="활용 노트 핵심 요약"><h3>핵심 세 줄</h3><ul>${report.highlights.map(item=>`<li>${escape(item)}</li>`).join("")}</ul></aside>` : `<details class="daily-details edition-overview"><summary>오늘의 브리핑 요점</summary><ul>${report.highlights.map(item=>`<li>${escape(item)}</li>`).join("")}</ul></details>` : ""}
     <div class="daily-columns${report.radar?.length ? " has-radar" : ""}"><section class="daily-insights" id="daily-insights"><div class="daily-section-title"><p class="eyebrow">${practiceNote ? "PRACTICE NOTES" : "WHAT CHANGED"}</p><h2>${practiceNote ? "AI 활용 노트" : "AI 인사이트"}</h2></div>${report.sections.map(renderInsight).join("")}</section>
     ${report.radar?.length ? `<aside class="daily-radar" id="daily-radar"><div class="daily-section-title"><p class="eyebrow">WORTH A LOOK</p><h2>GitHub · 스킬 발견</h2></div>${report.radar.map((repo,index)=>renderRadar(repo,index,report.sections.length)).join("")}</aside>` : ""}</div>
@@ -509,7 +509,7 @@ function renderDaily(report, context = dailyContext(), missing = false) {
     <details class="daily-sources daily-details" id="daily-sources"><summary>원문과 참고 자료 · ${report.sources.length}개</summary><ul>${report.sources.map(source=>`<li><a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escape(source.title)} ↗</a></li>`).join("")}</ul></details>${renderDailyPager(report, context)}</article>` : `<section class="empty"><h2>${missing ? "해당 날짜의 AI 소식이 없습니다." : "최근 10일 동안 발행한 AI 소식이 없습니다."}</h2><p>위의 월별 보관함에서 발행한 소식을 골라 주세요.</p></section>`}`;
   const coverImage = main.querySelector(".daily-cover img");
   if (coverImage) {
-    const hideBrokenCover = () => { coverImage.closest("figure").hidden = true; };
+    const hideBrokenCover = () => { coverImage.closest(".daily-cover-link").hidden = true; };
     coverImage.addEventListener("error", hideBrokenCover, { once: true });
     if (coverImage.complete && !coverImage.naturalWidth) hideBrokenCover();
   }
