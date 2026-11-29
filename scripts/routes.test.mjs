@@ -250,7 +250,7 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.doesNotMatch(december.main.innerHTML, /PUBLIC CASE STUDY|제보|기출|복원/);
 });
 
-test("실습 복습 그림은 라운지 내부 페이지에서 과목별로 읽을 수 있다", async () => {
+test("실습 복습 그림은 라운지 내부 페이지에서 날짜 순 바둑판으로 본다", async () => {
   const route = "#monthly/2026-12/illustrated-recaps";
   const base = "#monthly/2026-12";
   const gallery = await open(route);
@@ -260,9 +260,18 @@ test("실습 복습 그림은 라운지 내부 페이지에서 과목별로 읽�
   assert(!gallery.classes.has("monthly-view"));
   assert.equal(gallery.stats.mounts, 0);
   assert.equal(gallery.stats.mediaMounts, 1);
-  assert.deepEqual([...gallery.main.innerHTML.matchAll(/id="recap-topic-[^"]+">([^<]+)<\/h2>/g)].map(([, label]) => label), ["LLM", "비전", "온디바이스", "데이터", "RAG"]);
-  assert.equal([...gallery.main.innerHTML.matchAll(/<img src="assets\/ai-specialist\/[^"]+\.webp"/g)].length, 8);
-  assert.equal([...gallery.main.innerHTML.matchAll(/loading="lazy"/g)].length, 7);
+  // 그림만 날짜 순 바둑판으로: 14장, 화면에 보이는 설명·과목 제목 없음
+  assert.match(gallery.main.innerHTML, /<ol class="recap-grid">/);
+  const images = [...gallery.main.innerHTML.matchAll(/<img src="(assets\/ai-specialist\/[^"]+\.webp)"/g)].map(([, src]) => src);
+  assert.equal(images.length, 14);
+  assert.equal(new Set(images).size, 14);
+  for (const name of ["attention-study", "next-token", "image-classification", "model-pruning", "recommendation", "document-search", "rag-evaluation"]) assert.ok(images.includes(`assets/ai-specialist/${name}.webp`), name);
+  assert.equal(images[0], "assets/ai-specialist/attention-study.webp");
+  assert.equal(images.at(-1), "assets/ai-specialist/rag-evaluation.webp");
+  const article = gallery.main.innerHTML.split("<dialog")[0];
+  assert.doesNotMatch(article, /<h2|<h3|<figcaption|recap-page-copy|recap-page-topics/);
+  assert.doesNotMatch(gallery.main.innerHTML, /실습에서 막혔던 부분을 그림으로 정리했습니다/);
+  assert.equal([...gallery.main.innerHTML.matchAll(/loading="lazy"/g)].length, 10);
   assert.doesNotMatch(gallery.main.innerHTML, /data-slide-to|href="https?:/);
   const privateName = new RegExp(["\\bAI", "S\\b"].join("-"), "i");
   assert.doesNotMatch(gallery.main.innerHTML, privateName);

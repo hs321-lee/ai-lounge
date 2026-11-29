@@ -249,30 +249,65 @@ function renderStoryViewer() {
 function illustratedRecapLink(issue) {
   return `#monthly/${issue.date.slice(0,7)}/illustrated-recaps`;
 }
+// 실습 그림 바둑판: 그림만 날짜 순으로 보여 줍니다(설명 문구 없음, alt는 읽기 프로그램용).
+// 들어오면 대각선 물결로 떠오르고, 아래 그림은 스크롤해 보일 때 나타나며, 마우스를 올리면 살짝 기울어집니다.
+function mountRecapGrid(grid) {
+  if (!grid || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return () => {};
+  const cards = [...grid.querySelectorAll(".recap-grid-card")];
+  const columns = () => getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
+  const placeWave = () => {
+    const count = columns();
+    cards.forEach((card, index) => card.style.setProperty("--wave", (index % count) + Math.floor(index / count)));
+  };
+  placeWave();
+  grid.classList.add("motion-ready");
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  cards.forEach(card => observer.observe(card));
+  const tilt = event => {
+    const link = event.target.closest?.(".recap-grid-card a");
+    if (!link) return;
+    const box = link.getBoundingClientRect();
+    link.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - .5) * 8}deg`);
+    link.style.setProperty("--rx", `${(.5 - (event.clientY - box.top) / box.height) * 8}deg`);
+  };
+  const untilt = event => {
+    const link = event.target.closest?.(".recap-grid-card a");
+    if (link && !link.contains(event.relatedTarget)) { link.style.removeProperty("--rx"); link.style.removeProperty("--ry"); }
+  };
+  grid.addEventListener("pointermove", tilt);
+  grid.addEventListener("pointerout", untilt);
+  window.addEventListener("resize", placeWave, { passive: true });
+  return () => {
+    observer.disconnect();
+    grid.removeEventListener("pointermove", tilt);
+    grid.removeEventListener("pointerout", untilt);
+    window.removeEventListener("resize", placeWave);
+  };
+}
 function renderIllustratedRecaps(issue) {
-  const groups = issue.illustratedRecaps;
+  const items = issue.illustratedRecaps;
   const back = monthlyIssueLink(issue);
   document.title = "그림으로 보는 AI 실습 — AI 라운지";
   main.innerHTML = `<article class="illustrated-recaps">
     <header class="recap-page-heading">
       <a class="recap-page-back" href="${back}">← 발표 자료로 돌아가기</a>
       <h1>그림으로 보는 AI 실습</h1>
-      <p>어텐션부터 RAG까지, 실습에서 막혔던 부분을 그림으로 정리했습니다.</p>
     </header>
-    <nav class="recap-page-topics" aria-label="복습 과목">${groups.map(({id, label}) => `<button type="button" data-scroll="visual-recap-${escape(id)}">${escape(label)}</button>`).join("")}</nav>
-    ${groups.map(({id, label, media}, groupIndex) => `<section class="recap-page-group" id="visual-recap-${escape(id)}" tabindex="-1" aria-labelledby="recap-topic-${escape(id)}">
-      <h2 id="recap-topic-${escape(id)}">${escape(label)}</h2>
-      ${media.map((item, index) => `<div class="recap-page-entry">
-        <div class="recap-page-copy"><h3>${escape(item.caption)}</h3><p>${escape(item.description)}</p></div>
-        <figure><a href="${escape(item.src)}" data-media="${groupIndex}-${index}" target="_blank" rel="noopener" aria-label="${escape(item.caption)} 그림 크게 보기">
-          <img src="${escape(item.src)}" alt="${escape(item.alt)}" width="${item.width}" height="${item.height}" loading="${groupIndex === 0 && index === 0 ? "eager" : "lazy"}" decoding="async">
-          <span class="recap-page-zoom" aria-hidden="true">크게 보기 ↗</span>
-        </a></figure>
-      </div>`).join("")}
-    </section>`).join("")}
+    <ol class="recap-grid">${items.map((item, index) => `<li class="recap-grid-card" style="--i:${index}">
+      <a href="${escape(item.src)}" data-media="0-${index}" target="_blank" rel="noopener" aria-label="${escape(item.alt)} · 크게 보기">
+        <img src="${escape(item.src)}" alt="${escape(item.alt)}" width="${item.width}" height="${item.height}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async">
+      </a></li>`).join("")}</ol>
     <p class="recap-page-end"><a class="recap-page-back" href="${back}">← 발표 자료로 돌아가기</a></p>
   </article>${renderStoryViewer()}`;
-  monthlyMotionCleanup = window.MonthlyMedia?.mount(main, groups) || (() => {});
+  const disposeMedia = window.MonthlyMedia?.mount(main, [{ media: items }]) || (() => {});
+  const disposeGrid = mountRecapGrid(main.querySelector(".recap-grid"));
+  monthlyMotionCleanup = () => { disposeGrid(); disposeMedia(); };
 }
 function renderIssue(issue) {
   document.title = `${issue.title} — AI 라운지`;
