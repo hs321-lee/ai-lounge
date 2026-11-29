@@ -288,17 +288,11 @@ html:has(.seminar-deck){scroll-behavior:auto}
 /* 마무리 장 개념 연결선 */
 .slide-summary{position:relative}
 .summary-links{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.summary-areas,.summary-takeaways{position:relative;z-index:1}
+.summary-areas,.summary-apply{position:relative;z-index:1}
 .summary-areas h3,.summary-areas p{text-shadow:0 0 2px var(--l-bg),0 0 4px var(--l-bg),0 0 7px var(--l-bg),0 0 10px var(--l-bg)}
 .summary-link-line{fill:none;stroke:var(--l-orange);stroke-width:2.5;stroke-linecap:round}
 .summary-areas ul li.is-linked{background:var(--l-orange);color:#fffaf3}
 .summary-link-dot{position:absolute;z-index:2;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#fff6ea;box-shadow:0 0 0 3px var(--l-orange),0 0 16px 5px oklch(78% 0.15 72 / .85);offset-anchor:50% 50%;offset-rotate:0deg;opacity:0;pointer-events:none}
-.summary-takeaways .has-link{padding-left:.85rem;box-shadow:inset 3px 0 0 var(--l-orange)}
-.summary-areas ul li.is-folded{background:transparent;color:var(--story-muted);box-shadow:inset 0 0 0 1px var(--story-rule)}
-.summary-takeaways [data-effect]{border-radius:.5rem;cursor:pointer;transition:background-color .25s ease,filter .3s ease}
-.summary-takeaways [data-effect]:hover{background-color:oklch(100% 0 0 / .05)}
-.summary-takeaways [data-effect]:focus-visible{outline:2px solid #ffb17c;outline-offset:4px}
-.slide-summary.is-spotting .summary-takeaways>div:not(.is-spot){filter:opacity(.4)}
 .slide-steps{margin:0;padding:0;display:grid;gap:.65rem;list-style-position:inside}
 .slide-steps li{border-top:1px solid var(--story-rule);padding:.55rem 0;font-size:clamp(1.1rem,2.2vw,2.3rem);font-weight:700;word-break:keep-all}
 .slide-steps li::marker{color:var(--story-accent)}
@@ -347,12 +341,17 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .summary-areas h3{margin:0;color:var(--story-accent);font-size:clamp(1.1rem,1.6vw,1.6rem);font-weight:850;line-height:1.2}
 .summary-areas p{margin:.25rem 0 .55rem;color:var(--story-muted);font-size:clamp(.85rem,1.05vw,1.05rem);line-height:1.35}
 .summary-areas ul{display:flex;flex-wrap:wrap;gap:.3rem .35rem;margin:0;padding:0;list-style:none;perspective:420px}
+.summary-apply{display:grid;gap:.55rem;margin:0;padding:clamp(.95rem,2vw,1.6rem) clamp(1rem,2.2vw,1.8rem);border-radius:.8rem;background:var(--story-ink);color:#fffaf3;cursor:pointer}
+.summary-apply:focus-visible{outline:2px solid var(--story-accent);outline-offset:4px}
+.apply-before{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#eadaca;font-size:clamp(1.5rem,2.6vw,2.6rem);font-weight:800;letter-spacing:-.03em;opacity:0;pointer-events:none}
+.apply-title{color:#ffb17c;font-size:clamp(.95rem,1.2vw,1.2rem);font-weight:800;letter-spacing:.02em}
+.apply-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .2rem;margin:0;padding:0;list-style:none;font-size:clamp(.95rem,1.28vw,1.3rem);font-weight:700;word-break:keep-all}
+.apply-flow li{display:flex;align-items:center;gap:.45rem;padding:.3rem .5rem;border-radius:.5rem}
+.apply-flow li+li::before{content:"→";margin-right:.2rem;color:#ffb17c;font-weight:600}
+.apply-slot{padding:.14em .6em;border-radius:999px;background:var(--l-orange);color:#fffaf3;font-weight:850;white-space:nowrap}
+.apply-conclusion{margin:.35rem 0 0;font-size:clamp(1.2rem,1.95vw,2rem);font-weight:850;line-height:1.35;letter-spacing:-.03em;word-break:keep-all}
+.apply-conclusion mark{padding:0 .1em;background:linear-gradient(transparent 58%,oklch(66% 0.19 45 / .6) 58%) 0 0/100% 100% no-repeat;color:#fffaf3;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .summary-areas ul li{padding:.18em .55em;border-radius:999px;background:var(--l-orange-soft);color:var(--story-ink);font-size:clamp(.82rem,1.05vw,1.08rem);font-weight:750;line-height:1.3}
-.summary-takeaways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.6rem);margin:0;padding:clamp(.9rem,2vw,1.6rem);border-radius:.8rem;background:var(--story-ink);color:#fffaf3;counter-reset:takeaway}
-.summary-takeaways>div{min-width:0;word-break:keep-all;counter-increment:takeaway}
-.summary-takeaways dt{font-size:clamp(1.15rem,1.75vw,1.8rem);font-weight:850;line-height:1.25;letter-spacing:-.03em}
-.summary-takeaways dt::before{content:counter(takeaway,decimal-leading-zero);display:block;margin-bottom:.2rem;color:#ffb17c;font-size:.62em;letter-spacing:.08em}
-.summary-takeaways dd{margin:.45rem 0 0;color:#eadaca;font-size:clamp(.92rem,1.18vw,1.2rem);line-height:1.5;text-wrap:pretty}
 .slide-figure-pair .scene-gallery.count-2{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(.7rem,2vw,2rem)}
 .seminar-deck .slide-stage .slide-figure-pair .story-media-open{width:auto}
 .seminar-deck .slide-stage .slide-figure-pair .story-media img{width:auto;max-height:min(47svh,28rem)}
@@ -441,7 +440,6 @@ html:has(.seminar-deck){scroll-behavior:auto}
   .slide-calendar .calendar-dates td,.slide-calendar-later .slide-calendar .calendar-dates td{height:1.25rem}
   .seminar-deck .slide-stage .slide-feature-figure .story-media img{max-height:39svh}
   .summary-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .summary-takeaways{grid-template-columns:minmax(0,1fr)}
   .template-block{grid-template-columns:minmax(0,1fr)}
   .template-block h3{grid-row:auto;margin-bottom:.2rem}
   .template-block li{grid-template-columns:minmax(0,1fr)}
@@ -505,12 +503,10 @@ html:has(.seminar-deck){scroll-behavior:auto}
 }
 @keyframes m-fill{from{transform:scaleY(0)}}
 @keyframes m-col-glow{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px var(--l-orange),0 0 30px 6px oklch(78% 0.15 72 / .5)}}
-@keyframes m-line-pulse{0%,100%{stroke-width:2.5}40%{stroke-width:6;filter:drop-shadow(0 0 6px oklch(78% 0.15 72))}}
+@keyframes m-before{0%{opacity:0;filter:blur(8px);scale:.96}25%,62%{opacity:1;filter:blur(1px);scale:1}100%{opacity:0;filter:blur(10px);scale:1.05}}
+@keyframes m-drop{0%{transform:translate(var(--fx),var(--fy));box-shadow:0 0 0 0 oklch(78% 0.15 72 / 0)}35%{box-shadow:0 0 22px 7px oklch(78% 0.15 72 / .7)}82%{transform:none;scale:1.16}100%{transform:none;scale:1;box-shadow:none}}
+@keyframes m-flow-light{40%{background:oklch(66% 0.19 45 / .32)}}
 @keyframes m-chip-pop{0%,100%{scale:1}40%{scale:1.18;box-shadow:0 0 18px 5px oklch(78% 0.15 72 / .6)}}
-@keyframes m-fold{0%{rotate:x 0deg;background:var(--l-orange-soft);color:var(--story-ink);box-shadow:none}45%,55%{rotate:x 88deg}56%,100%{background:transparent;color:var(--story-muted);box-shadow:inset 0 0 0 1px var(--story-rule)}100%{rotate:x 0deg}}
-@keyframes m-take-0{0%{opacity:0;translate:0 18px}8%,31%{opacity:1;translate:0 0;filter:none}36%,92%{filter:opacity(.4)}100%{opacity:1;filter:none}}
-@keyframes m-take-1{0%,30%{opacity:0;translate:0 18px}37%,62%{opacity:1;translate:0 0;filter:none}67%,92%{filter:opacity(.4)}100%{opacity:1;filter:none}}
-@keyframes m-take-2{0%,61%{opacity:0;translate:0 18px}68%,100%{opacity:1;translate:0 0}}
 @keyframes m-draw-line{from{stroke-dashoffset:var(--len)}}
 @keyframes m-light{from{background:var(--l-orange-soft);color:var(--story-ink)}}
 @keyframes m-travel{0%{offset-distance:0%;opacity:0}8%{opacity:1}55%{offset-distance:100%;opacity:1}65%,100%{offset-distance:100%;opacity:0}}
@@ -524,7 +520,6 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .m-word{white-space:nowrap}
 .motion-ready .m-line{display:block}
 /* 들어오기 전 상태 */
-.motion-ready [data-scene]:not(.is-current) :is(.slide-copy>:not(h2:has(.m-char,.m-line),.slide-body:has(.m-step)),.m-char,.m-line,.m-step,.m-arrow,.slide-schedule,.schedule-note,.slide-code-example,.template-block,.slide-feature-figure,.slide-numbers-figure,.slide-stage>.slide-numbers>div,.slide-course-path>li>*,.course-path-keywords li,.recap-figure,.summary-areas>li,.summary-areas ul li,.summary-takeaways,.story-edition,.story-deck,.monthly-public-note,.seminar-cover-benefits,.cover-shapes i){opacity:0}
 /* 공통: 라벨 → 제목 → 본문·링크 */
 .motion-ready .is-current .slide-copy>.scene-label{animation:m-rise .5s var(--m-ease) both}
 .motion-ready .is-current .slide-copy>h2:not(:has(.m-char,.m-line)){animation:m-rise .6s var(--m-ease) .08s both}
@@ -594,25 +589,22 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .summary-areas>li{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both}
 .motion-ready .is-current .summary-areas>li::before{animation:m-fill .9s var(--m-ease) calc(1.25s + var(--g) * .12s) both}
 .motion-ready .is-current .summary-areas ul li{animation:m-fly 2s linear var(--land) both}
-.motion-ready .is-current .summary-areas ul li.is-linked{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.15s both,m-chip-pop .7s ease 3.35s}
-.motion-ready .is-current .summary-areas ul li.is-link-end{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.85s both,m-chip-pop .7s ease 3.35s}
-.motion-ready .is-current .summary-areas>li.is-link-col{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow 1s ease 2.85s}
-.motion-ready .is-current .summary-areas ul li.is-folded{animation:m-fly 2s linear var(--land) both,m-fold 1s ease 4.25s both}
+.motion-ready .is-current .summary-areas ul li.is-linked{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.15s both}
+.motion-ready .is-current .summary-areas ul li.is-link-end{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.85s both}
 .motion-ready .summary-link-line{stroke-dasharray:var(--len)}
 .motion-ready [data-scene]:not(.is-current) .summary-link-line{opacity:0}
-.motion-ready .is-current .summary-link-line{animation:m-draw-line .7s var(--m-line) 2.2s both,m-line-pulse .9s ease 3.35s}
-.motion-ready .is-current .summary-link-dot{animation:m-travel 3.4s ease-in-out calc(2.35s + var(--k) * .4s) infinite}
-.motion-ready .is-current .summary-takeaways{animation:m-rise .6s var(--m-ease) 3.1s both}
-.motion-ready .is-current .summary-takeaways>div:nth-child(1){animation:m-take-0 2.9s linear 3.3s both}
-.motion-ready .is-current .summary-takeaways>div:nth-child(2){animation:m-take-1 2.9s linear 3.3s both}
-.motion-ready .is-current .summary-takeaways>div:nth-child(3){animation:m-take-2 2.9s linear 3.3s both}
-/* 03 훑기: 빛이 다섯 칸을 왼쪽부터 차례로 지나감 */
-.motion-ready .is-current .summary-areas>li:not(.is-link-col){animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow .8s ease calc(5.15s + var(--g) * .15s)}
-.motion-ready .is-current .summary-areas>li.is-link-col{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow 1s ease 2.85s,m-col-glow .8s ease calc(5.15s + var(--g) * .15s)}
-/* 느낀 점을 누르면 짝이 되는 장면만 다시 */
-.motion-ready .is-current .slide-summary.replay-link .summary-link-line{animation:m-line-pulse .9s ease}
-.motion-ready .is-current .slide-summary.replay-link .summary-areas ul li.is-linked{animation:m-chip-pop .7s ease}
-.motion-ready .is-current .slide-summary.replay-link .summary-areas>li.is-link-col{animation:m-col-glow 1s ease .3s}
-.motion-ready .is-current .slide-summary.replay-fold .summary-areas ul li.is-folded{animation:m-fold 1s ease both}
-.motion-ready .is-current .slide-summary.replay-sweep .summary-areas>li{animation:m-col-glow .8s ease calc(var(--g) * .15s)}
-.motion-ready .is-current .slide-summary.replay-sweep .summary-areas ul li{animation:m-chip-pop .6s ease calc(var(--g) * .15s + var(--t) * 40ms)}
+.motion-ready .is-current .summary-link-line{animation:m-draw-line .7s var(--m-line) 2.2s both}
+.motion-ready .is-current .summary-areas>li.is-link-col{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow 1s ease 2.85s}
+.motion-ready .is-current .summary-link-dot{animation:m-travel 3.4s ease-in-out 2.35s infinite}
+/* 아래 카드: 「모델은 막연했습니다」가 흐려지고 → 위 칸의 CNN·추천 시스템·양자화 칩이 내려와 과제 흐름의 빈칸에 끼워지고
+ * → 빛이 흐름을 따라 지나간 뒤 → 마지막 문장에 형광펜. 카드를 누르면 카드만 새로 만들어 처음부터(--t0: 0s) 다시 재생 */
+.motion-ready .is-current .slide-summary{--t0:3.1s}
+.motion-ready .is-current .slide-summary.is-replaying{--t0:0s}
+.motion-ready .is-current .summary-apply{animation:m-rise .6s var(--m-ease) var(--t0) both}
+.motion-ready .is-current .apply-before{animation:m-before 1.5s ease calc(var(--t0) + .1s) both}
+.motion-ready .is-current :is(.apply-title,.apply-flow li){animation:m-rise .5s var(--m-ease) calc(var(--t0) + .9s + var(--s,0) * .1s) both}
+.motion-ready .is-current .apply-slot{animation:m-drop 1s cubic-bezier(.3,.7,.2,1) calc(var(--t0) + 1.5s + var(--o,0) * .25s) both}
+.motion-ready .is-current .summary-areas ul li.is-source{animation:m-fly 2s linear var(--land) both,m-chip-pop .6s ease calc(3.1s + 1.5s + var(--o,0) * .25s)}
+.motion-ready .is-current .apply-flow li{animation:m-rise .5s var(--m-ease) calc(var(--t0) + .9s + var(--s,0) * .1s) both,m-flow-light .7s ease calc(var(--t0) + 2.6s + var(--s,0) * .22s)}
+.motion-ready .is-current .apply-conclusion{animation:m-rise .5s var(--m-ease) calc(var(--t0) + 3.2s) both}
+.motion-ready .is-current .apply-conclusion mark{animation:m-underline .8s var(--m-line) calc(var(--t0) + 3.5s) both}

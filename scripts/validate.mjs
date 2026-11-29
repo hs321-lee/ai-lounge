@@ -222,20 +222,23 @@ for (const post of data.posts) {
           assert.ok(Array.isArray(terms) && terms.length, `${post.id}: 정리 영역 핵심 개념 필요`);
           for (const term of terms) requiredText(term, `${post.id}: 핵심 개념`);
         }
-        assert.ok(Array.isArray(section.takeaways) && section.takeaways.length, `${post.id}: 정리 장 느낀 점 필요`);
         const allTerms = section.summaryAreas.flatMap(area => area.terms);
-        for (const {label, detail, link, fold, sweep} of section.takeaways) {
-          if (fold !== undefined) assert.ok(allTerms.includes(fold), `${post.id}: 접을 개념 ${fold} 없음`);
-          if (sweep !== undefined) assert.equal(sweep, true, `${post.id}: sweep 값 오류`);
-          assert.ok([link, fold, sweep].filter(value => value !== undefined).length <= 1, `${post.id}: 느낀 점 장면은 하나`);
-          requiredText(label, `${post.id}: 느낀 점 제목`);
-          requiredText(detail, `${post.id}: 느낀 점 설명`);
-          if (link !== undefined) {
-            // 연결선은 화면에 실제로 있는 서로 다른 두 개념 칩 사이에만 그립니다.
-            for (const end of [link.from, link.to]) assert.ok(allTerms.includes(end), `${post.id}: 연결할 개념 ${end} 없음`);
-            assert.notEqual(link.from, link.to, `${post.id}: 같은 개념끼리 연결`);
-          }
+        if (section.link !== undefined) {
+          // 연결선은 화면에 실제로 있는 서로 다른 두 개념 칩 사이에만 그립니다.
+          for (const end of [section.link.from, section.link.to]) assert.ok(allTerms.includes(end), `${post.id}: 연결할 개념 ${end} 없음`);
+          assert.notEqual(section.link.from, section.link.to, `${post.id}: 같은 개념끼리 연결`);
         }
+        // 아래 카드: 위 칸의 개념 칩이 실제 과제 흐름의 칸으로 내려와 끼워집니다.
+        const apply = section.application;
+        assert.ok(apply && typeof apply === "object", `${post.id}: 정리 장 적용 카드 필요`);
+        for (const key of ["before", "title", "conclusion"]) requiredText(apply[key], `${post.id}: 적용 카드 ${key}`);
+        assert.ok(Array.isArray(apply.steps) && apply.steps.length >= 2, `${post.id}: 적용 흐름 필요`);
+        for (const step of apply.steps) {
+          requiredText(step.text, `${post.id}: 적용 흐름 설명`);
+          if (step.term !== undefined) assert.ok(allTerms.includes(step.term), `${post.id}: 적용 흐름의 개념 ${step.term}이 위 칸에 없음`);
+        }
+        assert.ok(apply.steps.some(step => step.term), `${post.id}: 위에서 내려올 개념 필요`);
+        assert.equal(section.takeaways, undefined, `${post.id}: 느낀 점 목록은 적용 카드로 대체`);
       }
       if (section.emphasis !== undefined) requiredText(section.emphasis, `${post.id}: 강조 문장`);
       if (section.codeTemplate !== undefined) {
