@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { validateDailyImages } from "./daily-images.mjs";
 const data = JSON.parse(await readFile(new URL("../data/posts.json", import.meta.url), "utf8"));
 assert.equal(data.schemaVersion, 1, "지원하는 schemaVersion은 1입니다.");
@@ -104,21 +105,27 @@ for (const post of data.posts) {
   }
   if (post.illustratedRecaps !== undefined) {
     assert.equal(post.presentation, "slides", `${post.id}: 복습 그림은 월간 발표 전용`);
-    assert.ok(Array.isArray(post.illustratedRecaps) && post.illustratedRecaps.length, `${post.id}: 복습 과목 필요`);
+    // 실습 그림 바둑판: 그림만 날짜(Day) 순으로. 화면에 보이는 설명은 두지 않고 대체 텍스트(alt)만 둡니다.
+    assert.ok(Array.isArray(post.illustratedRecaps) && post.illustratedRecaps.length, `${post.id}: 복습 그림 필요`);
     assert.equal(post.sections.filter(section => section.recapLink).length, 1, `${post.id}: 복습 그림 링크는 한 장에 표시`);
-    const recapIds = new Set();
-    for (const {id, label, media} of post.illustratedRecaps) {
-      assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-      assert.ok(!recapIds.has(id), `${post.id}: 중복 복습 과목 ID`);
-      recapIds.add(id);
-      requiredText(label, `${post.id}: 복습 과목 이름`);
-      assert.ok(Array.isArray(media) && media.length, `${post.id}: 복습 그림 필요`);
-      for (const item of media) {
-        assert.match(item.src, /^assets\/ai-specialist\/[a-z0-9-]+\.webp$/);
-        for (const key of ["alt", "caption", "description"]) requiredText(item[key], `${post.id}: 복습 그림 ${key}`);
-        for (const key of ["width", "height"]) assert.ok(Number.isInteger(item[key]) && item[key] > 0, `${post.id}: 복습 그림 ${key} 필요`);
-        assert.ok((await readFile(new URL(`../${item.src}`, import.meta.url))).length > 0, `${post.id}: 빈 복습 그림`);
-      }
+    const recapFiles = new Set();
+    const recapHashes = new Map();
+    let previousDay = 0;
+    for (const item of post.illustratedRecaps) {
+      assert.match(item.src, /^assets\/ai-specialist\/[a-z0-9-]+\.webp$/);
+      assert.ok(!recapFiles.has(item.src), `${post.id}: 중복 복습 그림 ${item.src}`);
+      recapFiles.add(item.src);
+      requiredText(item.alt, `${post.id}: 복습 그림 alt`);
+      for (const key of ["caption", "description"]) assert.equal(item[key], undefined, `${post.id}: 복습 그림에 화면 설명(${key}) 금지`);
+      for (const key of ["width", "height"]) assert.ok(Number.isInteger(item[key]) && item[key] > 0, `${post.id}: 복습 그림 ${key} 필요`);
+      assert.ok(Number.isInteger(item.day) && item.day >= previousDay, `${post.id}: 복습 그림은 Day 순서`);
+      previousDay = item.day;
+      const bytes = await readFile(new URL(`../${item.src}`, import.meta.url));
+      assert.ok(bytes.length > 0, `${post.id}: 빈 복습 그림`);
+      // 이름만 다른 같은 그림이 두 번 들어가지 않게 합니다.
+      const hash = createHash("sha256").update(bytes).digest("hex");
+      assert.ok(!recapHashes.has(hash), `${post.id}: ${item.src}는 ${recapHashes.get(hash)}와 같은 그림`);
+      recapHashes.set(hash, item.src);
     }
   }
   if (post.coverBenefits !== undefined) {

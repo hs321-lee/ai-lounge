@@ -21,7 +21,7 @@ window.MonthlyMedia = {
       image.height = media.height;
       image.src = media.src;
       image.alt = media.alt;
-      title.textContent = media.caption;
+      title.textContent = media.caption || "화면 크게 보기";
       viewer.showModal();
     };
     const onBackdrop = event => { if (event.target === viewer || event.target === image) close(); };
