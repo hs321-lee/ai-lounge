@@ -73,42 +73,50 @@ function scatterSummary(summary) {
     chip.style.setProperty("--land", `${(unit(i + 211) * 0.45).toFixed(2)}s`);
   });
 }
+// 칩 찾기: 위 다섯 칸에서 개념 이름으로
+const chipOf = (summary, term) => [...summary.querySelectorAll(".summary-areas li[data-term]")].find(chip => chip.dataset.term === term);
+// 아래 카드의 빈칸(CNN·추천 시스템·양자화)이 위 칸의 같은 칩 자리에서 출발해 내려오도록 거리를 잽니다.
+function aimApplySlots(summary) {
+  summary.querySelectorAll(".summary-apply .apply-slot[data-term]").forEach((slot, index) => {
+    const chip = chipOf(summary, slot.dataset.term);
+    if (!chip) return;
+    chip.classList.add("is-source");
+    chip.style.setProperty("--o", index);
+    const from = offsetWithin(chip, summary), to = offsetWithin(slot, summary);
+    slot.style.setProperty("--fx", `${Math.round(from.x + from.w / 2 - (to.x + to.w / 2))}px`);
+    slot.style.setProperty("--fy", `${Math.round(from.y - to.y)}px`);
+    slot.style.setProperty("--o", index);
+  });
+}
 function drawSummaryLinks(summary) {
   scatterSummary(summary);
-  // 접히는 개념(느낀 점 02)과 빛을 받는 칸(어텐션 → ViT의 도착 칸)을 표시합니다.
-  summary.querySelectorAll(".summary-takeaways [data-fold]").forEach(takeaway => {
-    summary.querySelectorAll(".summary-areas li[data-term]").forEach(chip => chip.classList.toggle("is-folded", chip.dataset.term === takeaway.dataset.fold));
-  });
+  aimApplySlots(summary);
   const svg = summary.querySelector(".summary-links");
   if (!svg) return;
   const { offsetWidth: width, offsetHeight: height } = summary;
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.replaceChildren();
   summary.querySelectorAll(".summary-link-dot").forEach(dot => dot.remove());
-  summary.querySelectorAll(".summary-takeaways .has-link").forEach((takeaway, index) => {
-    const find = term => [...summary.querySelectorAll(".summary-areas li[data-term]")].find(chip => chip.dataset.term === term);
-    const from = find(takeaway.dataset.from), to = find(takeaway.dataset.to);
-    if (!from || !to) return;
-    from.classList.add("is-linked");
-    to.classList.add("is-linked", "is-link-end");
-    to.closest(".summary-areas>li")?.classList.add("is-link-col");
-    const a = offsetWithin(from, summary), b = offsetWithin(to, summary);
-    const x1 = a.x + a.w / 2, y1 = a.y, x2 = b.x + b.w / 2, y2 = b.y;
-    const lift = Math.max(36, Math.abs(x2 - x1) * 0.35);
-    const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${(y1 - lift).toFixed(1)} ${x2.toFixed(1)} ${(y2 - lift).toFixed(1)} ${x2.toFixed(1)} ${(y2 - 3).toFixed(1)}`;
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", d);
-    path.setAttribute("class", "summary-link-line");
-    svg.append(path);
-    path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
-    // 선을 따라 흐르는 빛 점 (CSS offset-path)
-    const dot = document.createElement("span");
-    dot.className = "summary-link-dot";
-    dot.setAttribute("aria-hidden", "true");
-    dot.style.offsetPath = `path("${d}")`;
-    dot.style.setProperty("--k", index);
-    summary.append(dot);
-  });
+  const from = chipOf(summary, svg.dataset.from), to = chipOf(summary, svg.dataset.to);
+  if (!from || !to) return;
+  from.classList.add("is-linked");
+  to.classList.add("is-linked", "is-link-end");
+  to.closest(".summary-areas>li")?.classList.add("is-link-col");
+  const a = offsetWithin(from, summary), b = offsetWithin(to, summary);
+  const x1 = a.x + a.w / 2, y1 = a.y, x2 = b.x + b.w / 2, y2 = b.y;
+  const lift = Math.max(36, Math.abs(x2 - x1) * 0.35);
+  const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${(y1 - lift).toFixed(1)} ${x2.toFixed(1)} ${(y2 - lift).toFixed(1)} ${x2.toFixed(1)} ${(y2 - 3).toFixed(1)}`;
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  path.setAttribute("class", "summary-link-line");
+  svg.append(path);
+  path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
+  // 선을 따라 흐르는 빛 점 (CSS offset-path)
+  const dot = document.createElement("span");
+  dot.className = "summary-link-dot";
+  dot.setAttribute("aria-hidden", "true");
+  dot.style.offsetPath = `path("${d}")`;
+  summary.append(dot);
 }
 function prepareSlides(story) {
   story.querySelectorAll(".story-cover h1, .slide-recap-stage h2").forEach(splitChars);
@@ -135,7 +143,6 @@ function prepareSlides(story) {
   story.querySelectorAll(".slide-course-path>li").forEach((course, i) => { course.style.setProperty("--c", i); index(".course-path-keywords li", course); });
   story.querySelectorAll(".recap-figure").forEach((figure, i) => figure.style.setProperty("--i", i));
   story.querySelectorAll(".summary-areas>li").forEach((area, i) => { area.style.setProperty("--g", i); index("li", area, "--t"); });
-  index(".summary-takeaways>div");
   index(".slide-stage>.slide-numbers>div");
   story.querySelectorAll(".seminar-cover-benefits").forEach(benefits => {
     const shapes = document.createElement("span");
@@ -174,6 +181,7 @@ window.MonthlyMotion = {
       if (!animated || !scene || scene === current) return;
       current?.classList.remove("is-current");
       scene.classList.remove("is-current");
+      scene.querySelectorAll(".slide-summary.is-replaying").forEach(summary => summary.classList.remove("is-replaying"));
       void scene.offsetWidth;
       scene.classList.add("is-current");
       current = scene;
@@ -217,26 +225,19 @@ window.MonthlyMotion = {
     const summaries = [...root.querySelectorAll(".slide-summary")];
     const linkObserver = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(entry => drawSummaryLinks(entry.target))) : undefined;
     summaries.forEach(summary => { drawSummaryLinks(summary); linkObserver?.observe(summary); });
-    // 느낀 점을 누르면(또는 Enter·Space) 짝이 되는 장면만 다시 재생하고, 그 느낀 점에 잠시 조명을 줍니다.
-    let spotTimer = 0;
-    const replay = takeaway => {
-      const summary = takeaway.closest(".slide-summary");
-      const effect = takeaway.dataset.effect;
-      summary.classList.remove("replay-link", "replay-fold", "replay-sweep", "is-spotting");
-      summary.querySelectorAll(".summary-takeaways>div").forEach(item => item.classList.toggle("is-spot", item === takeaway));
-      void summary.offsetWidth;
-      summary.classList.add(`replay-${effect}`, "is-spotting");
-      clearTimeout(spotTimer);
-      spotTimer = setTimeout(() => summary.classList.remove("is-spotting"), 1800);
-    };
+    // 카드를 누르면(또는 Enter·Space) 카드를 새로 만들어 끼워 '막연함 → 개념이 내려와 과제가 됨'을 처음부터 다시 재생합니다.
     const onReplay = event => {
-      const takeaway = event.target.closest?.(".summary-takeaways [data-effect]");
-      if (!takeaway || !root.contains(takeaway)) return;
+      const card = event.target.closest?.(".summary-apply");
+      if (!card || !root.contains(card)) return;
       if (event.type === "keydown") {
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
       }
-      replay(takeaway);
+      const summary = card.closest(".slide-summary");
+      const fresh = card.cloneNode(true);
+      summary.classList.add("is-replaying");
+      card.replaceWith(fresh);
+      fresh.focus({ preventScroll: true });
     };
     root.addEventListener("click", onReplay);
     root.addEventListener("keydown", onReplay);
@@ -271,7 +272,6 @@ window.MonthlyMotion = {
       observer?.disconnect();
       slideObserver?.disconnect();
       linkObserver?.disconnect();
-      clearTimeout(spotTimer);
       root.removeEventListener("click", onReplay);
       root.removeEventListener("keydown", onReplay);
       window.removeEventListener("scroll", onScroll);

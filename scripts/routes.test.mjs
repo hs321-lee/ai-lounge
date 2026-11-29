@@ -234,14 +234,16 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(closing, /2년 전엔 전체 흐름을 훑었고, 이번엔 핵심 개념을 코드로 다시 봤습니다/);
   assert.deepEqual([...closing.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, label]) => label), ["LLM", "Vision", "온디바이스", "Data", "RAG"]);
   for (const term of ["Transformer", "ViT", "지식 증류", "NGCF", "GraphRAG"]) assert.ok(closing.includes(`<li data-term="${term}">${term}</li>`), term);
-  assert.equal([...closing.matchAll(/<dt>/g)].length, 3);
-  assert.match(closing, /어텐션이 이미지\(ViT\)에도 쓰이는 걸 코드로 봤습니다/);
-  assert.match(closing, /만들려던 예측기를 접었습니다/);
-  assert.match(closing, /문제 정의 → 데이터셋 → 모델 선택 → 검증/);
-  assert.match(closing, /class="has-link" data-from="어텐션" data-to="ViT" data-effect="link" role="button" tabindex="0"/);
-  assert.match(closing, /data-fold="시계열" data-effect="fold" role="button"/);
-  assert.match(closing, /data-effect="sweep" role="button"/);
-  assert.match(closing, /id="summary-replay-hint">느낀 점을 누르면 위 장면을 다시 보여 줍니다/);
+  // 아래 카드: 위 칸의 개념(CNN·추천 시스템·양자화)이 워치페이스 추천 과제의 칸으로 내려옵니다.
+  assert.doesNotMatch(closing, /<dt>|summary-takeaways|data-effect|예측기를 접었습니다|NGCF[^<]*<\/span>/);
+  assert.match(closing, /<div class="summary-apply" role="button" tabindex="0" aria-describedby="summary-replay-hint">/);
+  assert.match(closing, /<p class="apply-before">모델은 막연했습니다<\/p>/);
+  assert.match(closing, /<strong class="apply-title">워치페이스 추천<\/strong>/);
+  assert.deepEqual([...closing.matchAll(/class="apply-slot" data-term="([^"]+)"/g)].map(([, term]) => term), ["CNN", "추천 시스템", "양자화"]);
+  assert.match(closing, /즐겨찾기 프리뷰\(서드파티 포함\)/);
+  assert.match(closing, /<mark>막연했던 모델이 무엇인지 알게 되니, 이제 AI로 쉽게 만들 수 있습니다\.<\/mark>/);
+  assert.match(closing, /<svg class="summary-links" aria-hidden="true" data-from="어텐션" data-to="ViT">/);
+  assert.doesNotMatch(closing, /Watch Face Picker|사내/);
   assert.match(closing, /<svg class="summary-links"/);
   assert.doesNotMatch(closing, /병재님|Qwen/);
   assert.doesNotMatch(december.main.innerHTML, /data-next-token/);
