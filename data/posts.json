@@ -6896,9 +6896,9 @@
               "label": "Vision",
               "focus": "분류, 검출, 분할",
               "terms": [
+                "ViT",
                 "CNN",
                 "ResNet",
-                "ViT",
                 "DETR",
                 "U-Net"
               ]
