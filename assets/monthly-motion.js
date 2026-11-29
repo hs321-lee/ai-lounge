@@ -52,7 +52,33 @@ function offsetWithin(node, container) {
   for (let el = node; el && el !== container; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
   return { x, y, w: node.offsetWidth, h: node.offsetHeight };
 }
+// 흩어진 자리: 칩마다 정해진(매번 같은) 무작위 지점을 장 전체에서 골라, 거기서 제자리까지 곡선으로 날아오게 합니다.
+const unit = seed => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };
+function scatterSummary(summary) {
+  const { offsetWidth: width, offsetHeight: height } = summary;
+  summary.querySelectorAll(".summary-areas li[data-term]").forEach((chip, i) => {
+    const at = offsetWithin(chip, summary);
+    const tx = unit(i + 1) * width * 1.05 - width * 0.025;
+    const ty = -height * 0.95 + unit(i + 31) * height * 1.75;
+    const sx = tx - at.x, sy = ty - at.y;
+    const bend = (unit(i + 61) - 0.5) * 0.6;   // 곡선: 이동 방향에 수직으로 휘는 정도
+    chip.style.setProperty("--sx", `${Math.round(sx)}px`);
+    chip.style.setProperty("--sy", `${Math.round(sy)}px`);
+    chip.style.setProperty("--cx", `${Math.round(sx * 0.35 - sy * bend)}px`);
+    chip.style.setProperty("--cy", `${Math.round(sy * 0.35 + sx * bend)}px`);
+    chip.style.setProperty("--dx", `${Math.round((unit(i + 91) - 0.5) * 50)}px`);
+    chip.style.setProperty("--dy", `${Math.round((unit(i + 121) - 0.5) * 40)}px`);
+    chip.style.setProperty("--sr", `${Math.round((unit(i + 151) - 0.5) * 80)}deg`);
+    chip.style.setProperty("--ss", (0.85 + unit(i + 181) * 0.55).toFixed(2));
+    chip.style.setProperty("--land", `${(unit(i + 211) * 0.45).toFixed(2)}s`);
+  });
+}
 function drawSummaryLinks(summary) {
+  scatterSummary(summary);
+  // 접히는 개념(느낀 점 02)과 빛을 받는 칸(어텐션 → ViT의 도착 칸)을 표시합니다.
+  summary.querySelectorAll(".summary-takeaways [data-fold]").forEach(takeaway => {
+    summary.querySelectorAll(".summary-areas li[data-term]").forEach(chip => chip.classList.toggle("is-folded", chip.dataset.term === takeaway.dataset.fold));
+  });
   const svg = summary.querySelector(".summary-links");
   if (!svg) return;
   const { offsetWidth: width, offsetHeight: height } = summary;
@@ -65,6 +91,7 @@ function drawSummaryLinks(summary) {
     if (!from || !to) return;
     from.classList.add("is-linked");
     to.classList.add("is-linked", "is-link-end");
+    to.closest(".summary-areas>li")?.classList.add("is-link-col");
     const a = offsetWithin(from, summary), b = offsetWithin(to, summary);
     const x1 = a.x + a.w / 2, y1 = a.y, x2 = b.x + b.w / 2, y2 = b.y;
     const lift = Math.max(36, Math.abs(x2 - x1) * 0.35);
@@ -108,13 +135,6 @@ function prepareSlides(story) {
   story.querySelectorAll(".slide-course-path>li").forEach((course, i) => { course.style.setProperty("--c", i); index(".course-path-keywords li", course); });
   story.querySelectorAll(".recap-figure").forEach((figure, i) => figure.style.setProperty("--i", i));
   story.querySelectorAll(".summary-areas>li").forEach((area, i) => { area.style.setProperty("--g", i); index("li", area, "--t"); });
-  // 흩어진 자리: 칩마다 정해진(매번 같은) 방향·거리·기울기에서 제자리로 모입니다.
-  story.querySelectorAll(".summary-areas li[data-term]").forEach((chip, i) => {
-    const angle = i * 2.399963, radius = 70 + (i * 37) % 90;
-    chip.style.setProperty("--sx", `${Math.round(Math.cos(angle) * radius)}px`);
-    chip.style.setProperty("--sy", `${Math.round(Math.sin(angle) * radius * 0.7)}px`);
-    chip.style.setProperty("--sr", `${(i * 53) % 25 - 12}deg`);
-  });
   index(".summary-takeaways>div");
   index(".slide-stage>.slide-numbers>div");
   story.querySelectorAll(".seminar-cover-benefits").forEach(benefits => {
@@ -197,6 +217,29 @@ window.MonthlyMotion = {
     const summaries = [...root.querySelectorAll(".slide-summary")];
     const linkObserver = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(entry => drawSummaryLinks(entry.target))) : undefined;
     summaries.forEach(summary => { drawSummaryLinks(summary); linkObserver?.observe(summary); });
+    // 느낀 점을 누르면(또는 Enter·Space) 짝이 되는 장면만 다시 재생하고, 그 느낀 점에 잠시 조명을 줍니다.
+    let spotTimer = 0;
+    const replay = takeaway => {
+      const summary = takeaway.closest(".slide-summary");
+      const effect = takeaway.dataset.effect;
+      summary.classList.remove("replay-link", "replay-fold", "replay-sweep", "is-spotting");
+      summary.querySelectorAll(".summary-takeaways>div").forEach(item => item.classList.toggle("is-spot", item === takeaway));
+      void summary.offsetWidth;
+      summary.classList.add(`replay-${effect}`, "is-spotting");
+      clearTimeout(spotTimer);
+      spotTimer = setTimeout(() => summary.classList.remove("is-spotting"), 1800);
+    };
+    const onReplay = event => {
+      const takeaway = event.target.closest?.(".summary-takeaways [data-effect]");
+      if (!takeaway || !root.contains(takeaway)) return;
+      if (event.type === "keydown") {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+      }
+      replay(takeaway);
+    };
+    root.addEventListener("click", onReplay);
+    root.addEventListener("keydown", onReplay);
     document.fonts?.ready.then(() => summaries.forEach(drawSummaryLinks));
     if (animated) {
       prepareSlides(story);
@@ -228,6 +271,9 @@ window.MonthlyMotion = {
       observer?.disconnect();
       slideObserver?.disconnect();
       linkObserver?.disconnect();
+      clearTimeout(spotTimer);
+      root.removeEventListener("click", onReplay);
+      root.removeEventListener("keydown", onReplay);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("keydown", onKey);

@@ -289,6 +289,11 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .summary-areas ul li.is-linked{background:var(--l-orange);color:#fffaf3}
 .summary-link-dot{position:absolute;z-index:2;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#fff6ea;box-shadow:0 0 0 3px var(--l-orange),0 0 16px 5px oklch(78% 0.15 72 / .85);offset-anchor:50% 50%;offset-rotate:0deg;opacity:0;pointer-events:none}
 .summary-takeaways .has-link{padding-left:.85rem;box-shadow:inset 3px 0 0 var(--l-orange)}
+.summary-areas ul li.is-folded{background:transparent;color:var(--story-muted);box-shadow:inset 0 0 0 1px var(--story-rule)}
+.summary-takeaways [data-effect]{border-radius:.5rem;cursor:pointer;transition:background-color .25s ease,filter .3s ease}
+.summary-takeaways [data-effect]:hover{background-color:oklch(100% 0 0 / .05)}
+.summary-takeaways [data-effect]:focus-visible{outline:2px solid #ffb17c;outline-offset:4px}
+.slide-summary.is-spotting .summary-takeaways>div:not(.is-spot){filter:opacity(.4)}
 .slide-steps{margin:0;padding:0;display:grid;gap:.65rem;list-style-position:inside}
 .slide-steps li{border-top:1px solid var(--story-rule);padding:.55rem 0;font-size:clamp(1.1rem,2.2vw,2.3rem);font-weight:700;word-break:keep-all}
 .slide-steps li::marker{color:var(--story-accent)}
@@ -331,10 +336,12 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .schedule-note{margin:.25rem 0 0;font-size:clamp(.96rem,1.35vw,1.45rem);font-weight:700}
 .slide-summary{display:grid;gap:clamp(.9rem,2.6vh,1.8rem);margin-top:clamp(.3rem,1.2vh,.9rem)}
 .summary-areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.6rem);margin:0;padding:0;list-style:none}
-.summary-areas>li{min-width:0;padding-top:.75rem;border-top:2px solid var(--story-rule);word-break:keep-all}
+.summary-areas>li{position:relative;isolation:isolate;min-width:0;padding:.75rem .7rem .85rem;border:1px solid var(--story-rule);border-radius:.8rem;word-break:keep-all}
+/* 칸을 병처럼: 바닥부터 따뜻한 빛이 차 있음(들어올 때 차오름) */
+.summary-areas>li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(to top,oklch(66% 0.19 45 / .2),oklch(78% 0.15 72 / .1) 55%,transparent 88%);transform-origin:50% 100%}
 .summary-areas h3{margin:0;color:var(--story-accent);font-size:clamp(1.1rem,1.6vw,1.6rem);font-weight:850;line-height:1.2}
 .summary-areas p{margin:.25rem 0 .55rem;color:var(--story-muted);font-size:clamp(.85rem,1.05vw,1.05rem);line-height:1.35}
-.summary-areas ul{display:flex;flex-wrap:wrap;gap:.3rem .35rem;margin:0;padding:0;list-style:none}
+.summary-areas ul{display:flex;flex-wrap:wrap;gap:.3rem .35rem;margin:0;padding:0;list-style:none;perspective:420px}
 .summary-areas ul li{padding:.18em .55em;border-radius:999px;background:var(--l-orange-soft);color:var(--story-ink);font-size:clamp(.82rem,1.05vw,1.08rem);font-weight:750;line-height:1.3}
 .summary-takeaways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.6rem);margin:0;padding:clamp(.9rem,2vw,1.6rem);border-radius:.8rem;background:var(--story-ink);color:#fffaf3;counter-reset:takeaway}
 .summary-takeaways>div{min-width:0;word-break:keep-all;counter-increment:takeaway}
@@ -483,7 +490,22 @@ html:has(.seminar-deck){scroll-behavior:auto}
 @keyframes m-mark{from{background-size:0% 100%;color:#f7f4eb}}
 @keyframes m-zoom{from{opacity:0;transform:translateY(14px) scale(.965)}}
 @keyframes m-dark{from{background-color:var(--l-bg);box-shadow:0 0 0 100vmax var(--l-bg);color:var(--l-ink)}}
-@keyframes m-gather{from{opacity:.15;transform:translate(var(--sx),var(--sy)) rotate(var(--sr)) scale(.92)}}
+@keyframes m-fly{
+  0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--sr)) scale(var(--ss));filter:blur(3px)}
+  14%{opacity:.9;filter:blur(1px)}
+  36%{opacity:.95;transform:translate(calc(var(--sx) + var(--dx)),calc(var(--sy) + var(--dy))) rotate(calc(var(--sr) * .7)) scale(var(--ss));filter:blur(.5px);animation-timing-function:cubic-bezier(.55,0,.35,1)}
+  70%{transform:translate(var(--cx),var(--cy)) rotate(calc(var(--sr) * .2)) scale(1.06);box-shadow:0 0 20px 7px oklch(78% 0.15 72 / .55);filter:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  88%{transform:none;scale:1.12;box-shadow:0 0 10px 3px oklch(78% 0.15 72 / .35)}
+  100%{opacity:1;transform:none;scale:1;box-shadow:none}
+}
+@keyframes m-fill{from{transform:scaleY(0)}}
+@keyframes m-col-glow{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px var(--l-orange),0 0 30px 6px oklch(78% 0.15 72 / .5)}}
+@keyframes m-line-pulse{0%,100%{stroke-width:2.5}40%{stroke-width:6;filter:drop-shadow(0 0 6px oklch(78% 0.15 72))}}
+@keyframes m-chip-pop{0%,100%{scale:1}40%{scale:1.18;box-shadow:0 0 18px 5px oklch(78% 0.15 72 / .6)}}
+@keyframes m-fold{0%{rotate:x 0deg;background:var(--l-orange-soft);color:var(--story-ink);box-shadow:none}45%,55%{rotate:x 88deg}56%,100%{background:transparent;color:var(--story-muted);box-shadow:inset 0 0 0 1px var(--story-rule)}100%{rotate:x 0deg}}
+@keyframes m-take-0{0%{opacity:0;translate:0 18px}8%,31%{opacity:1;translate:0 0;filter:none}36%,92%{filter:opacity(.4)}100%{opacity:1;filter:none}}
+@keyframes m-take-1{0%,30%{opacity:0;translate:0 18px}37%,62%{opacity:1;translate:0 0;filter:none}67%,92%{filter:opacity(.4)}100%{opacity:1;filter:none}}
+@keyframes m-take-2{0%,61%{opacity:0;translate:0 18px}68%,100%{opacity:1;translate:0 0}}
 @keyframes m-draw-line{from{stroke-dashoffset:var(--len)}}
 @keyframes m-light{from{background:var(--l-orange-soft);color:var(--story-ink)}}
 @keyframes m-travel{0%{offset-distance:0%;opacity:0}8%{opacity:1}55%{offset-distance:100%;opacity:1}65%,100%{offset-distance:100%;opacity:0}}
@@ -562,13 +584,30 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .slide-numbers-figure{animation:m-rise .6s var(--m-ease) 1s both}
 /* 마무리 한 장 정리: 다섯 영역이 왼쪽부터, 개념 칩이 이어서, 마지막에 느낀 점 세 가지 */
 .motion-ready .is-current .summary-areas>li{animation:m-rise .5s var(--m-ease) calc(.3s + var(--g) * .1s) both}
-/* 흩어져 있던 칩이 제자리로 모이고 → 어텐션에서 ViT로 선이 이어지며 두 칩에 불이 들어옴 → 느낀 점. 선 위 빛 점은 계속 흐름 */
-.motion-ready .is-current .summary-areas ul li{animation:m-gather 1s var(--m-ease) calc(.2s + var(--g) * .05s + var(--t) * 40ms) both}
-.motion-ready .is-current .summary-areas ul li.is-linked{animation:m-gather 1s var(--m-ease) calc(.2s + var(--g) * .05s + var(--t) * 40ms) both,m-light .45s ease 1.45s both}
-.motion-ready .is-current .summary-areas ul li.is-link-end{animation:m-gather 1s var(--m-ease) calc(.2s + var(--g) * .05s + var(--t) * 40ms) both,m-light .45s ease 2.1s both}
+/* 마무리 장: ① 장 전체에 흩어져 떠다니던 칩이 ② 곡선을 그리며 제자리로 날아와 착지하고, 병처럼 칸에 빛이 차오름
+ * ③ 어텐션 칸의 빛이 선을 타고 ViT 칸으로 흘러감 ④ 느낀 점이 하나씩 위 장면과 맞물려 등장(01 이어짐 · 02 접힘 · 03 훑기) */
+.motion-ready .is-current .summary-areas>li{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both}
+.motion-ready .is-current .summary-areas>li::before{animation:m-fill .9s var(--m-ease) calc(1.25s + var(--g) * .12s) both}
+.motion-ready .is-current .summary-areas ul li{animation:m-fly 2s linear var(--land) both}
+.motion-ready .is-current .summary-areas ul li.is-linked{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.15s both,m-chip-pop .7s ease 3.35s}
+.motion-ready .is-current .summary-areas ul li.is-link-end{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.85s both,m-chip-pop .7s ease 3.35s}
+.motion-ready .is-current .summary-areas>li.is-link-col{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow 1s ease 2.85s}
+.motion-ready .is-current .summary-areas ul li.is-folded{animation:m-fly 2s linear var(--land) both,m-fold 1s ease 4.25s both}
 .motion-ready .summary-link-line{stroke-dasharray:var(--len)}
 .motion-ready [data-scene]:not(.is-current) .summary-link-line{opacity:0}
-.motion-ready .is-current .summary-link-line{animation:m-draw-line .7s var(--m-line) 1.5s both}
-.motion-ready .is-current .summary-link-dot{animation:m-travel 3.4s ease-in-out calc(2.3s + var(--k) * .4s) infinite}
-.motion-ready .is-current .summary-takeaways{animation:m-rise .6s var(--m-ease) 1.9s both}
-.motion-ready .is-current .summary-takeaways>div{animation:m-rise .6s var(--m-ease) calc(2.05s + var(--i) * .16s) both}
+.motion-ready .is-current .summary-link-line{animation:m-draw-line .7s var(--m-line) 2.2s both,m-line-pulse .9s ease 3.35s}
+.motion-ready .is-current .summary-link-dot{animation:m-travel 3.4s ease-in-out calc(2.35s + var(--k) * .4s) infinite}
+.motion-ready .is-current .summary-takeaways{animation:m-rise .6s var(--m-ease) 3.1s both}
+.motion-ready .is-current .summary-takeaways>div:nth-child(1){animation:m-take-0 2.9s linear 3.3s both}
+.motion-ready .is-current .summary-takeaways>div:nth-child(2){animation:m-take-1 2.9s linear 3.3s both}
+.motion-ready .is-current .summary-takeaways>div:nth-child(3){animation:m-take-2 2.9s linear 3.3s both}
+/* 03 훑기: 빛이 다섯 칸을 왼쪽부터 차례로 지나감 */
+.motion-ready .is-current .summary-areas>li:not(.is-link-col){animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow .8s ease calc(5.15s + var(--g) * .15s)}
+.motion-ready .is-current .summary-areas>li.is-link-col{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow 1s ease 2.85s,m-col-glow .8s ease calc(5.15s + var(--g) * .15s)}
+/* 느낀 점을 누르면 짝이 되는 장면만 다시 */
+.motion-ready .is-current .slide-summary.replay-link .summary-link-line{animation:m-line-pulse .9s ease}
+.motion-ready .is-current .slide-summary.replay-link .summary-areas ul li.is-linked{animation:m-chip-pop .7s ease}
+.motion-ready .is-current .slide-summary.replay-link .summary-areas>li.is-link-col{animation:m-col-glow 1s ease .3s}
+.motion-ready .is-current .slide-summary.replay-fold .summary-areas ul li.is-folded{animation:m-fold 1s ease both}
+.motion-ready .is-current .slide-summary.replay-sweep .summary-areas>li{animation:m-col-glow .8s ease calc(var(--g) * .15s)}
+.motion-ready .is-current .slide-summary.replay-sweep .summary-areas ul li{animation:m-chip-pop .6s ease calc(var(--g) * .15s + var(--t) * 40ms)}
