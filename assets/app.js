@@ -155,19 +155,29 @@ function renderSeminarSlide(section, index, issue) {
   const quote = section.instructorQuote;
   const numbers = section.stats?.map(stat => `<div><dt>${escape(stat.label)}</dt><dd>${escape(stat.value)}</dd></div>`).join("");
   const stats = numbers ? `<dl class="slide-numbers">${numbers}</dl>` : "";
-  const code = section.code?.length ? `<figure class="slide-code-example">
+  const codeExample = section.code?.length ? `<figure class="slide-code-example">
     ${section.codeCaption ? `<figcaption>${escape(section.codeCaption)}</figcaption>` : ""}
     <pre class="slide-code" aria-label="강조한 코드"><code>${section.code.map(line => {
       const split = line.indexOf(" = ");
       if (line.startsWith("#")) return `<span class="code-note">${escape(line)}</span>`;
       return split < 0 ? escape(line) : `${escape(line.slice(0, split + 3))}<mark>${escape(line.slice(split + 3))}</mark>`;
     }).join("\n")}</code></pre></figure>` : "";
+  // 실습 코드의 세 가지 틀(모델·데이터·학습 루프). 오답노트 발췌는 forward 칸 안에 들어갑니다.
+  const template = section.codeTemplate ? `<div class="code-template" role="group" aria-label="PyTorch 실습 코드의 세 가지 틀">${section.codeTemplate.map(({label, head, lines, loop}, block) => `
+    <section class="template-block${loop ? " template-loop" : ""}" style="--b:${block}">
+      <h3>${escape(label)}</h3>
+      <code class="template-head">${escape(head)}</code>
+      <ol>${lines.map(({code: lineCode, note, excerpt}, line) => `<li style="--l:${line}"><code>${lineCode.split("\n").map(escape).join("<br>")}</code><span>${escape(note)}</span>${excerpt ? codeExample : ""}</li>`).join("")}</ol>
+      ${loop ? '<span class="template-loop-mark" aria-hidden="true">↻</span>' : ""}
+    </section>`).join("")}</div>` : "";
+  const code = template || codeExample;
   const steps = section.steps?.length ? `<ol class="slide-steps">${section.steps.map(step => `<li>${escape(step)}</li>`).join("")}</ol>` : "";
   const examples = section.studyExamples?.length ? `<dl class="slide-study-examples">${section.studyExamples.map(example => `<div><dt>${escape(example.label)}</dt><dd>${escape(example.detail)}${example.code ? `<code><mark>${escape(example.code)}</mark></code>` : ""}</dd></div>`).join("")}</dl>` : "";
   // 마무리 장: 개발 과정 5개 영역의 핵심과 수강 후 느낀 점을 한 장에
   const summary = section.summaryAreas ? `<div class="slide-summary">
-    <ol class="summary-areas">${section.summaryAreas.map(({label, focus, terms}) => `<li><h3>${escape(label)}</h3><p>${escape(focus)}</p><ul>${terms.map(term => `<li>${escape(term)}</li>`).join("")}</ul></li>`).join("")}</ol>
-    ${section.takeaways ? `<dl class="summary-takeaways">${section.takeaways.map(({label, detail}) => `<div><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`).join("")}</dl>` : ""}
+    <ol class="summary-areas">${section.summaryAreas.map(({label, focus, terms}) => `<li><h3>${escape(label)}</h3><p>${escape(focus)}</p><ul>${terms.map(term => `<li data-term="${escape(term)}">${escape(term)}</li>`).join("")}</ul></li>`).join("")}</ol>
+    ${section.takeaways?.some(item => item.link) ? '<svg class="summary-links" aria-hidden="true"></svg>' : ""}
+    ${section.takeaways ? `<dl class="summary-takeaways">${section.takeaways.map(({label, detail, link}) => `<div${link ? ` class="has-link" data-from="${escape(link.from)}" data-to="${escape(link.to)}"` : ""}><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`).join("")}</dl>` : ""}
   </div>` : "";
   const stageLayout = recapFigures ? " slide-stacked slide-recap-stage" : section.coursePath || section.schedule || pairedFigures || feature || summary ? " slide-stacked" : mainFigure || numbers || code || steps || examples ? " slide-split" : "";
   return `<section class="story-scene seminar-slide${section.spotlight ? " slide-dark" : ""}${quote ? " slide-quote" : ""}" id="scene-${index}" tabindex="-1" data-scene aria-labelledby="slide-title-${index}">
@@ -178,6 +188,7 @@ function renderSeminarSlide(section, index, issue) {
         ${section.linkLabel ? `<a class="slide-resource" href="${safeUrl(section.url)}" target="_blank" rel="noopener">${escape(section.linkLabel)} ↗</a>` : ""}
         ${quote ? `<figure class="instructor-quote"><blockquote>“${escape(quote.text)}”</blockquote><figcaption>${escape(quote.attribution)}</figcaption></figure>` : ""}
         ${section.takeaway && !section.schedule ? `<p class="slide-takeaway">${escape(section.takeaway)}</p>` : ""}
+        ${section.emphasis ? `<p class="slide-emphasis"><mark>${escape(section.emphasis)}</mark></p>` : ""}
       </div>
       ${section.coursePath ? renderCoursePath(section.coursePath) : ""}
       ${section.schedule ? `${renderSeminarSchedule(section.schedule)}<p class="schedule-note">${escape(section.body)}</p>` : ""}

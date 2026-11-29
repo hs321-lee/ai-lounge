@@ -196,11 +196,15 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   }
   assert.match(environment, /개인 ChatGPT·Claude/);
   assert.match(assessment, /가장 큰 관문은 실기였습니다/);
-  assert.match(study, /실제 오답노트 발췌/);
-  assert.match(study, /직접 만든 모의고사는 시간을 재고/);
-  assert.match(study, /시험 직전 30분/);
+  assert.match(study, /코드는 결국\s+같은 틀이었습니다/);
+  assert.match(study, /<p class="slide-emphasis"><mark>그래서 이 틀부터 반복해서 공부했습니다\.<\/mark><\/p>/);
+  assert.deepEqual([...study.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, label]) => label), ["모델", "데이터", "학습 루프"]);
+  for (const line of ["class Net(nn.Module):", "def forward(self, x):", "def __getitem__(self, i):", "loss.backward()", "optimizer.step()"]) assert.ok(study.includes(line), line);
+  // 오답노트 두 줄은 모델 틀의 forward 칸 안에 들어갑니다.
+  assert.match(study, /def forward\(self, x\):<\/code><span>[^<]+<\/span><figure class="slide-code-example">/);
   assert.match(study, /self\.head_dim = <mark>d_out \/\/ num_heads<\/mark>/);
-  for (const line of ["keys.view(", "self.mask.bool()", "torch.softmax("]) assert.ok(study.includes(`<mark>${line}`), line);
+  assert.ok(study.includes("<mark>torch.softmax("));
+  assert.doesNotMatch(study, /모의고사|시험 직전 30분/);
   assert.match(environment, /class="slide-recap-figures"/);
   assert.match(environment, /slide-stacked slide-recap-stage/);
   assert.equal(environment.match(/data-media="2-\d+"/g).length, 3);
@@ -229,11 +233,13 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(closing, /개발 과정 한 장 정리/);
   assert.match(closing, /2년 전엔 전체 흐름을 훑었고, 이번엔 핵심 개념을 코드로 다시 봤습니다/);
   assert.deepEqual([...closing.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, label]) => label), ["LLM", "Vision", "온디바이스", "Data", "RAG"]);
-  for (const term of ["Transformer", "ViT", "지식 증류", "NGCF", "GraphRAG"]) assert.ok(closing.includes(`<li>${term}</li>`), term);
+  for (const term of ["Transformer", "ViT", "지식 증류", "NGCF", "GraphRAG"]) assert.ok(closing.includes(`<li data-term="${term}">${term}</li>`), term);
   assert.equal([...closing.matchAll(/<dt>/g)].length, 3);
   assert.match(closing, /어텐션이 이미지\(ViT\)에도 쓰이는 걸 코드로 봤습니다/);
   assert.match(closing, /만들려던 예측기를 접었습니다/);
   assert.match(closing, /문제 정의 → 데이터셋 → 모델 선택 → 검증/);
+  assert.match(closing, /class="has-link" data-from="어텐션" data-to="ViT"/);
+  assert.match(closing, /<svg class="summary-links"/);
   assert.doesNotMatch(closing, /병재님|Qwen/);
   assert.doesNotMatch(december.main.innerHTML, /data-next-token/);
   assert.doesNotMatch(december.main.innerHTML, /발표 메모|class="slide-notes"/);

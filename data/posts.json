@@ -6784,23 +6784,76 @@
         },
         {
           "label": "제가 공부한 방법",
-          "heading": "틀린 줄부터\n다시 썼습니다",
-          "body": "틀린 줄 표시 → 이유 한 줄 → 다시 쓰기",
-          "courseSource": {
-            "label": "개인 오답노트 · Attention 축 흐름",
-            "detail": "첨부한 오답노트의 MHA 코드 중 head_dim, view, mask, softmax 네 줄을 화면에 읽기 좋은 텍스트로 옮기고, 복습할 이유를 짧게 붙였습니다."
-          },
-          "takeaway": "직접 만든 모의고사는 시간을 재고 풀었습니다. 시험 직전 30분에는 표시한 줄만 훑었습니다.",
-          "codeCaption": "실제 오답노트 발췌 · Attention 축 흐름",
+          "heading": "코드는 결국\n같은 틀이었습니다",
+          "body": "모델·데이터·학습 루프. 이 패턴을 익히고 익숙해지는 게 핵심이었습니다.",
+          "emphasis": "그래서 이 틀부터 반복해서 공부했습니다.",
+          "codeTemplate": [
+            {
+              "label": "모델",
+              "head": "class Net(nn.Module):",
+              "lines": [
+                {
+                  "code": "def __init__(self):",
+                  "note": "구성요소 정의"
+                },
+                {
+                  "code": "def forward(self, x):",
+                  "note": "동작 정의 · 출력 반환",
+                  "excerpt": true
+                }
+              ]
+            },
+            {
+              "label": "데이터",
+              "head": "class MyDataset(Dataset):",
+              "lines": [
+                {
+                  "code": "def __init__(self):",
+                  "note": "데이터 불러오기"
+                },
+                {
+                  "code": "def __len__(self):",
+                  "note": "데이터 개수"
+                },
+                {
+                  "code": "def __getitem__(self, i):",
+                  "note": "i번째 입력·정답"
+                }
+              ]
+            },
+            {
+              "label": "학습 루프",
+              "head": "for data, label in loader:",
+              "loop": true,
+              "lines": [
+                {
+                  "code": "pred = model(data)",
+                  "note": "① 예측"
+                },
+                {
+                  "code": "loss = loss_fn(pred, label)",
+                  "note": "② 오차"
+                },
+                {
+                  "code": "optimizer.zero_grad()\nloss.backward()",
+                  "note": "③ 역전파"
+                },
+                {
+                  "code": "optimizer.step()",
+                  "note": "④ 가중치 수정"
+                }
+              ]
+            }
+          ],
+          "codeCaption": "오답노트 · forward 안에서 틀렸던 두 줄",
           "code": [
-            "# 헤드 하나의 너비는 전체 출력 차원 ÷ 헤드 개수",
             "self.head_dim = d_out // num_heads",
-            "# 토큰 뒤에 헤드 개수와 헤드 너비를 분리",
-            "keys = keys.view(b, num_tokens, self.num_heads, self.head_dim)",
-            "# 현재 토큰 수만큼 마스크를 자르고 마지막 축에서 정규화",
-            "mask_bool = self.mask.bool()[:num_tokens, :num_tokens]",
             "attn_weights = torch.softmax(attn_scores / keys.shape[-1]**0.5, dim=-1)"
-          ]
+          ],
+          "courseSource": {
+            "label": "PyTorch 기본 틀 · 개인 오답노트",
+            "detail": "모델(nn.Module)·데이터(Dataset)·학습 루프는 PyTorch 실습에서 반복되는 기본 구조를 짧게 다시 쓴 것입니다. head_dim·softmax 두 줄은 오답노트의 MHA 코드 발췌입니다."
+          }
         },
         {
           "label": "시계열 수업에서 배운 것",
@@ -6883,7 +6936,11 @@
           "takeaways": [
             {
               "label": "개념이 이어졌다",
-              "detail": "언어에서 배운 어텐션이 이미지(ViT)에도 쓰이는 걸 코드로 봤습니다."
+              "detail": "언어에서 배운 어텐션이 이미지(ViT)에도 쓰이는 걸 코드로 봤습니다.",
+              "link": {
+                "from": "어텐션",
+                "to": "ViT"
+              }
             },
             {
               "label": "예측기를 접었다",

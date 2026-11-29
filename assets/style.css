@@ -263,6 +263,32 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .slide-code .code-note{color:#bdcbd9}
 .slide-takeaway{margin:.95rem 0 0;color:var(--story-muted);font-size:clamp(.95rem,1.25vw,1.23rem);line-height:1.5}
 .slide-split:has(.slide-code-example){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(1.25rem,3vw,3rem)}
+.slide-split:has(.code-template){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.seminar-deck .slide-split:has(.code-template) .slide-copy h2{font-size:clamp(2.4rem,3.6vw,4.6rem)}
+/* 코드의 세 가지 틀: 모델·데이터·학습 루프 */
+.slide-emphasis{margin:1.15rem 0 0;font-size:clamp(1.3rem,2.1vw,2.15rem);font-weight:850;line-height:1.35;letter-spacing:-.035em;word-break:keep-all}
+.slide-emphasis mark{padding:0 .1em;background:linear-gradient(transparent 56%,oklch(78% 0.15 72 / .6) 56%) 0 0/100% 100% no-repeat;color:var(--story-ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.code-template{display:grid;gap:clamp(.5rem,1.3vh,.85rem);min-width:0}
+.template-block{position:relative;display:grid;grid-template-columns:5.4rem minmax(0,1fr);column-gap:1rem;padding:clamp(.65rem,1.5vh,.95rem) clamp(.8rem,1.4vw,1.15rem);border-radius:.7rem;background:#182637;color:#f7f4eb;font:clamp(.78rem,.98vw,1rem)/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.template-block h3{grid-row:span 2;margin:0;color:#ffb17c;font:800 clamp(.98rem,1.25vw,1.25rem)/1.3 var(--story-body);letter-spacing:-.02em}
+.template-head{display:block;color:#9fd0ff;font-weight:700}
+.template-block ol{display:grid;gap:.15rem;margin:.2rem 0 0;padding:0 0 0 1.1rem;list-style:none}
+.template-block li{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:1rem;align-items:baseline;padding:.1rem .45rem;border-radius:.3rem}
+.template-block li>code{overflow-wrap:anywhere}
+.template-block li>span{color:#c7d3df;font-family:var(--story-body);font-size:.92em;word-break:keep-all}
+.template-block .slide-code-example{grid-column:1/-1;margin:.35rem 0 .25rem}
+.template-block .slide-code-example figcaption{margin-bottom:.25rem;color:#ffb17c;font-size:.8rem;font-family:var(--story-body)}
+.template-block .slide-code{padding:.45rem .65rem;background:#0f1a27;font-size:.92em}
+.template-loop-mark{position:absolute;top:.55rem;right:.8rem;color:#ffb17c;font:700 1.35rem/1 var(--story-body)}
+/* 마무리 장 개념 연결선 */
+.slide-summary{position:relative}
+.summary-links{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.summary-areas,.summary-takeaways{position:relative;z-index:1}
+.summary-areas h3,.summary-areas p{text-shadow:0 0 2px var(--l-bg),0 0 4px var(--l-bg),0 0 7px var(--l-bg),0 0 10px var(--l-bg)}
+.summary-link-line{fill:none;stroke:var(--l-orange);stroke-width:2.5;stroke-linecap:round}
+.summary-areas ul li.is-linked{background:var(--l-orange);color:#fffaf3}
+.summary-link-dot{position:absolute;z-index:2;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#fff6ea;box-shadow:0 0 0 3px var(--l-orange),0 0 16px 5px oklch(78% 0.15 72 / .85);offset-anchor:50% 50%;offset-rotate:0deg;opacity:0;pointer-events:none}
+.summary-takeaways .has-link{padding-left:.85rem;box-shadow:inset 3px 0 0 var(--l-orange)}
 .slide-steps{margin:0;padding:0;display:grid;gap:.65rem;list-style-position:inside}
 .slide-steps li{border-top:1px solid var(--story-rule);padding:.55rem 0;font-size:clamp(1.1rem,2.2vw,2.3rem);font-weight:700;word-break:keep-all}
 .slide-steps li::marker{color:var(--story-accent)}
@@ -404,6 +430,9 @@ html:has(.seminar-deck){scroll-behavior:auto}
   .seminar-deck .slide-stage .slide-feature-figure .story-media img{max-height:39svh}
   .summary-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .summary-takeaways{grid-template-columns:minmax(0,1fr)}
+  .template-block{grid-template-columns:minmax(0,1fr)}
+  .template-block h3{grid-row:auto;margin-bottom:.2rem}
+  .template-block li{grid-template-columns:minmax(0,1fr)}
   .seminar-deck .slide-stage .slide-figure-pair .story-media img,.seminar-deck .slide-dark .slide-stage .story-media img{max-height:33svh}
   .slide-copy .scene-label{margin-bottom:.65rem}
   .slide-stage{padding-block:.5rem}
@@ -454,13 +483,21 @@ html:has(.seminar-deck){scroll-behavior:auto}
 @keyframes m-mark{from{background-size:0% 100%;color:#f7f4eb}}
 @keyframes m-zoom{from{opacity:0;transform:translateY(14px) scale(.965)}}
 @keyframes m-dark{from{background-color:var(--l-bg);box-shadow:0 0 0 100vmax var(--l-bg);color:var(--l-ink)}}
+@keyframes m-gather{from{opacity:.15;transform:translate(var(--sx),var(--sy)) rotate(var(--sr)) scale(.92)}}
+@keyframes m-draw-line{from{stroke-dashoffset:var(--len)}}
+@keyframes m-light{from{background:var(--l-orange-soft);color:var(--story-ink)}}
+@keyframes m-travel{0%{offset-distance:0%;opacity:0}8%{opacity:1}55%{offset-distance:100%;opacity:1}65%,100%{offset-distance:100%;opacity:0}}
+@keyframes m-type{from{clip-path:inset(0 100% 0 0)}}
+@keyframes m-pulse{0%,30%,100%{background:transparent}6%,22%{background:oklch(66% 0.19 45 / .3)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+@keyframes m-underline{from{background-size:0% 100%}}
 @keyframes m-ring{0%{box-shadow:0 0 0 0 oklch(52% 0.16 42 / .6)}100%{box-shadow:0 0 0 .75rem oklch(52% 0.16 42 / 0)}}
 .motion-ready{--m-ease:cubic-bezier(.16,1,.3,1);--m-line:cubic-bezier(.65,0,.35,1)}
 .motion-ready :is(.m-word,.m-char,.m-step,.m-arrow){display:inline-block}
 .motion-ready .m-word{white-space:nowrap}
 .motion-ready .m-line{display:block}
 /* 들어오기 전 상태 */
-.motion-ready [data-scene]:not(.is-current) :is(.slide-copy>:not(h2:has(.m-char,.m-line),.slide-body:has(.m-step)),.m-char,.m-line,.m-step,.m-arrow,.slide-schedule,.schedule-note,.slide-code-example,.slide-feature-figure,.slide-numbers-figure,.slide-stage>.slide-numbers>div,.slide-course-path>li>*,.course-path-keywords li,.recap-figure,.summary-areas>li,.summary-areas ul li,.summary-takeaways>div,.story-edition,.story-deck,.monthly-public-note,.seminar-cover-benefits,.cover-shapes i){opacity:0}
+.motion-ready [data-scene]:not(.is-current) :is(.slide-copy>:not(h2:has(.m-char,.m-line),.slide-body:has(.m-step)),.m-char,.m-line,.m-step,.m-arrow,.slide-schedule,.schedule-note,.slide-code-example,.template-block,.slide-feature-figure,.slide-numbers-figure,.slide-stage>.slide-numbers>div,.slide-course-path>li>*,.course-path-keywords li,.recap-figure,.summary-areas>li,.summary-areas ul li,.summary-takeaways,.story-edition,.story-deck,.monthly-public-note,.seminar-cover-benefits,.cover-shapes i){opacity:0}
 /* 공통: 라벨 → 제목 → 본문·링크 */
 .motion-ready .is-current .slide-copy>.scene-label{animation:m-rise .5s var(--m-ease) both}
 .motion-ready .is-current .slide-copy>h2:not(:has(.m-char,.m-line)){animation:m-rise .6s var(--m-ease) .08s both}
@@ -508,6 +545,13 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .slide-code mark{background:linear-gradient(#ffe1a3,#ffe1a3) 0 0/100% 100% no-repeat}
 .motion-ready .is-current .slide-code-example{animation:m-rise .6s var(--m-ease) .3s both}
 .motion-ready .is-current .slide-code mark{animation:m-mark .5s var(--m-line) calc(.95s + var(--i) * .16s) both}
+/* 코드 틀: 블록이 차례로 → 첫 줄이 타이핑되듯 → 안쪽 줄. 학습 루프는 ①→④가 계속 돌며 반복을 보여 줌 */
+.motion-ready .is-current .template-block{animation:m-rise .55s var(--m-ease) calc(.3s + var(--b) * .2s) both}
+.motion-ready .is-current .template-head{animation:m-type .5s steps(26,end) calc(.45s + var(--b) * .2s) both}
+.motion-ready .is-current .template-block li{animation:m-rise .4s var(--m-ease) calc(.7s + var(--b) * .2s + var(--l) * 80ms) both}
+.motion-ready .is-current .template-loop li{animation:m-rise .4s var(--m-ease) calc(1.1s + var(--l) * 80ms) both,m-pulse 4.8s ease calc(1.9s + var(--l) * 1.2s) infinite}
+.motion-ready .is-current .template-loop-mark{animation:m-spin 4.8s linear 1.9s infinite}
+.motion-ready .is-current .slide-emphasis mark{animation:m-underline .8s var(--m-line) 1.3s both}
 /* 원본 그림: 문구 다음에 살짝 커지며 등장 */
 .motion-ready .is-current .slide-feature-figure{animation:m-zoom .8s var(--m-ease) .75s both}
 /* 7 어두운 장: 바탕이 어두워진 뒤 제목 두 줄 → 예측 값 → 결론 */
@@ -518,5 +562,13 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .slide-numbers-figure{animation:m-rise .6s var(--m-ease) 1s both}
 /* 마무리 한 장 정리: 다섯 영역이 왼쪽부터, 개념 칩이 이어서, 마지막에 느낀 점 세 가지 */
 .motion-ready .is-current .summary-areas>li{animation:m-rise .5s var(--m-ease) calc(.3s + var(--g) * .1s) both}
-.motion-ready .is-current .summary-areas ul li{animation:m-rise .4s var(--m-ease) calc(.45s + var(--g) * .1s + var(--t) * 40ms) both}
-.motion-ready .is-current .summary-takeaways>div{animation:m-rise .6s var(--m-ease) calc(1.05s + var(--i) * .16s) both}
+/* 흩어져 있던 칩이 제자리로 모이고 → 어텐션에서 ViT로 선이 이어지며 두 칩에 불이 들어옴 → 느낀 점. 선 위 빛 점은 계속 흐름 */
+.motion-ready .is-current .summary-areas ul li{animation:m-gather 1s var(--m-ease) calc(.2s + var(--g) * .05s + var(--t) * 40ms) both}
+.motion-ready .is-current .summary-areas ul li.is-linked{animation:m-gather 1s var(--m-ease) calc(.2s + var(--g) * .05s + var(--t) * 40ms) both,m-light .45s ease 1.45s both}
+.motion-ready .is-current .summary-areas ul li.is-link-end{animation:m-gather 1s var(--m-ease) calc(.2s + var(--g) * .05s + var(--t) * 40ms) both,m-light .45s ease 2.1s both}
+.motion-ready .summary-link-line{stroke-dasharray:var(--len)}
+.motion-ready [data-scene]:not(.is-current) .summary-link-line{opacity:0}
+.motion-ready .is-current .summary-link-line{animation:m-draw-line .7s var(--m-line) 1.5s both}
+.motion-ready .is-current .summary-link-dot{animation:m-travel 3.4s ease-in-out calc(2.3s + var(--k) * .4s) infinite}
+.motion-ready .is-current .summary-takeaways{animation:m-rise .6s var(--m-ease) 1.9s both}
+.motion-ready .is-current .summary-takeaways>div{animation:m-rise .6s var(--m-ease) calc(2.05s + var(--i) * .16s) both}

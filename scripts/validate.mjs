@@ -216,10 +216,33 @@ for (const post of data.posts) {
           for (const term of terms) requiredText(term, `${post.id}: 핵심 개념`);
         }
         assert.ok(Array.isArray(section.takeaways) && section.takeaways.length, `${post.id}: 정리 장 느낀 점 필요`);
-        for (const {label, detail} of section.takeaways) {
+        const allTerms = section.summaryAreas.flatMap(area => area.terms);
+        for (const {label, detail, link} of section.takeaways) {
           requiredText(label, `${post.id}: 느낀 점 제목`);
           requiredText(detail, `${post.id}: 느낀 점 설명`);
+          if (link !== undefined) {
+            // 연결선은 화면에 실제로 있는 서로 다른 두 개념 칩 사이에만 그립니다.
+            for (const end of [link.from, link.to]) assert.ok(allTerms.includes(end), `${post.id}: 연결할 개념 ${end} 없음`);
+            assert.notEqual(link.from, link.to, `${post.id}: 같은 개념끼리 연결`);
+          }
         }
+      }
+      if (section.emphasis !== undefined) requiredText(section.emphasis, `${post.id}: 강조 문장`);
+      if (section.codeTemplate !== undefined) {
+        assert.ok(Array.isArray(section.codeTemplate) && section.codeTemplate.length, `${post.id}: 코드 틀 필요`);
+        let excerpts = 0;
+        for (const block of section.codeTemplate) {
+          requiredText(block.label, `${post.id}: 코드 틀 이름`);
+          requiredText(block.head, `${post.id}: 코드 틀 첫 줄`);
+          assert.ok(Array.isArray(block.lines) && block.lines.length, `${post.id}: 코드 틀 줄 필요`);
+          for (const line of block.lines) {
+            requiredText(line.code, `${post.id}: 코드 틀 코드`);
+            requiredText(line.note, `${post.id}: 코드 틀 설명`);
+            if (line.excerpt) excerpts++;
+          }
+        }
+        // 오답노트 발췌(code)는 틀 안의 한 칸에만 들어갑니다.
+        assert.equal(excerpts, section.code?.length ? 1 : 0, `${post.id}: 오답노트 발췌 위치`);
       }
       if (section.studyExamples !== undefined) {
         assert.ok(Array.isArray(section.studyExamples) && section.studyExamples.length);
