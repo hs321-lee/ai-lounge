@@ -224,7 +224,10 @@ for (const post of data.posts) {
         }
         assert.ok(Array.isArray(section.takeaways) && section.takeaways.length, `${post.id}: 정리 장 느낀 점 필요`);
         const allTerms = section.summaryAreas.flatMap(area => area.terms);
-        for (const {label, detail, link} of section.takeaways) {
+        for (const {label, detail, link, fold, sweep} of section.takeaways) {
+          if (fold !== undefined) assert.ok(allTerms.includes(fold), `${post.id}: 접을 개념 ${fold} 없음`);
+          if (sweep !== undefined) assert.equal(sweep, true, `${post.id}: sweep 값 오류`);
+          assert.ok([link, fold, sweep].filter(value => value !== undefined).length <= 1, `${post.id}: 느낀 점 장면은 하나`);
           requiredText(label, `${post.id}: 느낀 점 제목`);
           requiredText(detail, `${post.id}: 느낀 점 설명`);
           if (link !== undefined) {

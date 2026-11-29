@@ -177,7 +177,13 @@ function renderSeminarSlide(section, index, issue) {
   const summary = section.summaryAreas ? `<div class="slide-summary">
     <ol class="summary-areas">${section.summaryAreas.map(({label, focus, terms}) => `<li><h3>${escape(label)}</h3><p>${escape(focus)}</p><ul>${terms.map(term => `<li data-term="${escape(term)}">${escape(term)}</li>`).join("")}</ul></li>`).join("")}</ol>
     ${section.takeaways?.some(item => item.link) ? '<svg class="summary-links" aria-hidden="true"></svg>' : ""}
-    ${section.takeaways ? `<dl class="summary-takeaways">${section.takeaways.map(({label, detail, link}) => `<div${link ? ` class="has-link" data-from="${escape(link.from)}" data-to="${escape(link.to)}"` : ""}><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`).join("")}</dl>` : ""}
+    ${section.takeaways ? `<p class="visually-hidden" id="summary-replay-hint">느낀 점을 누르면 위 장면을 다시 보여 줍니다.</p>
+    <dl class="summary-takeaways">${section.takeaways.map(({label, detail, link, fold, sweep}) => {
+      // 느낀 점마다 위 그림의 장면 하나(이어짐·접힘·훑기)와 짝을 이루고, 누르면 그 장면을 다시 재생합니다.
+      const effect = link ? "link" : fold ? "fold" : sweep ? "sweep" : "";
+      const data = link ? ` class="has-link" data-from="${escape(link.from)}" data-to="${escape(link.to)}"` : fold ? ` data-fold="${escape(fold)}"` : "";
+      return `<div${data}${effect ? ` data-effect="${effect}" role="button" tabindex="0" aria-describedby="summary-replay-hint"` : ""}><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`;
+    }).join("")}</dl>` : ""}
   </div>` : "";
   const stageLayout = recapFigures ? " slide-stacked slide-recap-stage" : section.coursePath || section.schedule || pairedFigures || feature || summary ? " slide-stacked" : mainFigure || numbers || code || steps || examples ? " slide-split" : "";
   return `<section class="story-scene seminar-slide${section.spotlight ? " slide-dark" : ""}${quote ? " slide-quote" : ""}" id="scene-${index}" tabindex="-1" data-scene aria-labelledby="slide-title-${index}">

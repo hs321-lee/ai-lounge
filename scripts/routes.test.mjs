@@ -238,7 +238,10 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(closing, /어텐션이 이미지\(ViT\)에도 쓰이는 걸 코드로 봤습니다/);
   assert.match(closing, /만들려던 예측기를 접었습니다/);
   assert.match(closing, /문제 정의 → 데이터셋 → 모델 선택 → 검증/);
-  assert.match(closing, /class="has-link" data-from="어텐션" data-to="ViT"/);
+  assert.match(closing, /class="has-link" data-from="어텐션" data-to="ViT" data-effect="link" role="button" tabindex="0"/);
+  assert.match(closing, /data-fold="시계열" data-effect="fold" role="button"/);
+  assert.match(closing, /data-effect="sweep" role="button"/);
+  assert.match(closing, /id="summary-replay-hint">느낀 점을 누르면 위 장면을 다시 보여 줍니다/);
   assert.match(closing, /<svg class="summary-links"/);
   assert.doesNotMatch(closing, /병재님|Qwen/);
   assert.doesNotMatch(december.main.innerHTML, /data-next-token/);
