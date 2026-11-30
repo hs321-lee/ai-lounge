@@ -1592,6 +1592,34 @@
         "result": "pass",
         "notes": "고정 원본과 최종 그림을 동일한 1024×1536 크기로 직접 열고 확정 본문과 비교했다. 날짜, 1~4 번호, 제품·연구 이름과 네 문구가 명확하고 본문 및 세 번 반복 프롬프트와 일치한다. 발표·제공을 혼동시키거나 성능 수치를 추가하지 않았다. 크림색 종이, 불균일한 브라운 선, 사선 음영, 주황 수채·붓터치, 2×2 여백과 네 설명 삽화에서 기준 불일치를 발견하지 않았다."
       }
+    },
+    {
+      "date": "2026-12-01",
+      "imageSha256": "36204e115d3ddc64fdb447a24df55ba2bcdd45e060e9497486e6dd328d144e1c",
+      "contentSha256": "53dcff24632e6f91d5d3eb3856f10b976eda32ee2be83a49090e18a23b010c80",
+      "width": 1024,
+      "height": 1536,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 리뷰 기준, API 전환 기준일, 지침 검사 및 초안 프롬프트를 네 칸으로 생성하고 WebP로 최적화했다."
+      },
+      "authorReview": {
+        "reviewer": "Codex author 2026-12-01",
+        "reviewedAt": "2026-11-30T23:46:09.156Z",
+        "result": "pass",
+        "notes": "원본과 최종 WebP를 1024×1536으로 열어 대조했다. 날짜·한글·제품과 저장소 이름, API 전환 기준일 문구 및 리뷰 기준 초안이 본문에 맞고 확인하지 않은 제공 여부나 수치가 추가되지 않았다. 크림 종이, 불균일한 브라운선, 연필 사선, 주황 수채 붓자국과 2×2 구획, 여백을 확인했다."
+      },
+      "independentReview": {
+        "reviewer": "Independent non-author visual reviewer 2026-12-01",
+        "reviewedAt": "2026-11-30T23:45:38Z",
+        "result": "pass",
+        "notes": "고정 원본과 최종 그림을 1024×1536으로 직접 비교하고 확정 본문을 읽었다. 날짜·한글·Claude Code·Gemini 2.5·Ratchet이 읽히며, API 기준일을 실제 요청이나 청구와 혼동하지 않는다. 네 주제와 REVIEW.md 초안 프롬프트가 맞고 2×2 여백, 크림 바탕, 브라운 펜선, 사선, 주황 수채 및 단순 삽화를 확인했다."
+      }
     }
   ]
 }
