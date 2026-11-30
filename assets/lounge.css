@@ -400,7 +400,6 @@ body.lounge-theme.monthly-view{--story-paper:var(--l-bg);--story-display:var(--l
 
 .slide-gallery-links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.6rem}
 .slide-gallery-links .slide-resource{margin:0;padding:.4rem .9rem;border:1px solid var(--l-line);border-radius:999px;background:var(--l-card);color:var(--l-ink);text-decoration:none}
-.slide-gallery-links .slide-resource[data-lecture-link]{background:var(--l-orange-soft);color:var(--l-orange-text)}
 .slide-gallery-links .slide-resource:hover{border-color:var(--l-orange-text)}
 .lecture-slides .recap-page-heading p{margin:.6rem 0 0;color:var(--l-muted)}
 .lecture-date-nav{position:sticky;z-index:2;top:64px;display:flex;gap:.25rem;overflow-x:auto;padding:.45rem 0;background:var(--l-bg);border-bottom:1px solid var(--l-line)}

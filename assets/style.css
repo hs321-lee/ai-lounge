@@ -310,11 +310,12 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .slide-stacked .scene-label{margin-bottom:.45rem}
 .slide-stacked .slide-body{max-width:56rem;margin-top:.55rem;font-size:clamp(1rem,1.36vw,1.45rem)}
 .slide-course-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.6rem;column-gap:clamp(1.25rem,2.8vw,2.8rem);list-style:none;margin:clamp(.65rem,2vh,1.5rem) 0 0;padding:0}
-.slide-course-path>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;padding-top:1rem;border-top:2px solid var(--story-rule);word-break:keep-all}
+.slide-course-path>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;padding-top:1rem;border-top:2px solid var(--story-rule);word-break:keep-all}
 .slide-course-path>li:last-child{border-color:var(--story-accent)}
-.course-path-header{display:flex;flex-wrap:wrap;align-items:baseline;align-content:start;gap:.25rem .65rem}
+/* 제목·기간을 각각 한 행으로: 제목이 두 줄인 과정이 있어도 세 과정의 기간이 같은 높이에 놓입니다. */
+.course-path-header{display:contents}
 .slide-course-path h3{margin:0;color:var(--story-ink);font-size:clamp(1.4rem,2.35vw,2.45rem);font-weight:800;line-height:1.2;text-wrap:pretty}
-.course-path-duration{color:var(--story-muted);font-size:.9rem;white-space:nowrap}
+.course-path-duration{margin-top:-.25rem;color:var(--story-muted);font-size:.9rem;white-space:nowrap}
 .course-path-focus{margin:0;color:var(--story-accent);font-size:clamp(1rem,1.3vw,1.25rem);font-weight:750}
 .course-path-keywords{display:grid;align-content:start;gap:.42rem;margin:0;padding-left:1.08rem;color:var(--story-ink);font-size:clamp(1.03rem,1.47vw,1.4rem);font-weight:650;line-height:1.4}
 .course-path-keywords li::marker{color:var(--story-accent);font-size:.7em}
