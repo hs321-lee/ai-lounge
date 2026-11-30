@@ -19,11 +19,25 @@ function splitChars(element) {
       const span = document.createElement("span");
       span.className = "m-char";
       span.style.setProperty("--i", index++);
-      span.textContent = character;
+      span.append(weightLayers(character));
       word.append(span);
     }
     element.append(word);
   }
+}
+// 가늘게 → 굵게: 글자 굵기를 직접 바꾸면 매 프레임 줄 배치를 다시 계산해 무겁습니다.
+// 굵은 글자(자리 차지)와 같은 글자의 가는 겹침을 두고 투명도만 바꿔 같은 변화를 보여 줍니다.
+function weightLayers(text) {
+  const layers = document.createDocumentFragment();
+  const bold = document.createElement("span");
+  bold.className = "m-b";
+  bold.textContent = text;
+  const thin = document.createElement("span");
+  thin.className = "m-t";
+  thin.setAttribute("aria-hidden", "true");
+  thin.textContent = text;
+  layers.append(bold, thin);
+  return layers;
 }
 // "A → B → C" 문장을 단계와 화살표로 나눕니다. 문구는 그대로입니다.
 function splitSteps(element) {
@@ -151,6 +165,13 @@ function prepareSlides(story) {
     shapes.innerHTML = "<i></i><i></i><i></i>";
     benefits.prepend(shapes);
     index("dd", benefits);
+  });
+  // 큰 숫자(표지 혜택, 5장 숫자)도 같은 겹침 방식으로 굵어집니다.
+  story.querySelectorAll(".seminar-cover-benefits dd, .slide-stage>.slide-numbers dd").forEach(value => {
+    const wrap = document.createElement("span");
+    wrap.className = "m-wt";
+    wrap.append(weightLayers(value.textContent));
+    value.replaceChildren(wrap);
   });
 }
 

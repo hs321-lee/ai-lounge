@@ -341,15 +341,15 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .summary-areas ul{display:flex;flex-wrap:wrap;gap:.3rem .35rem;margin:0;padding:0;list-style:none;perspective:420px}
 .summary-apply{display:grid;gap:.55rem;margin:0;padding:clamp(.95rem,2vw,1.6rem) clamp(1rem,2.2vw,1.8rem);border-radius:.8rem;background:var(--story-ink);color:#fffaf3;cursor:pointer}
 .summary-apply:focus-visible{outline:2px solid var(--story-accent);outline-offset:4px}
-.apply-before{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#eadaca;font-size:clamp(1.5rem,2.6vw,2.6rem);font-weight:800;letter-spacing:-.03em;opacity:0;pointer-events:none}
 .apply-title{color:#ffb17c;font-size:clamp(.95rem,1.2vw,1.2rem);font-weight:800;letter-spacing:.02em}
 .apply-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .2rem;margin:0;padding:0;list-style:none;font-size:clamp(.95rem,1.28vw,1.3rem);font-weight:700;word-break:keep-all}
 .apply-flow li{display:flex;align-items:center;gap:.45rem;padding:.3rem .5rem;border-radius:.5rem}
 .apply-flow li+li::before{content:"→";margin-right:.2rem;color:#ffb17c;font-weight:600}
+.apply-socket{display:inline-grid;border-radius:999px;outline:1.5px dashed oklch(78% 0.15 72 / .55);outline-offset:1px}
 .apply-slot{padding:.14em .6em;border-radius:999px;background:var(--l-orange);color:#fffaf3;font-weight:850;white-space:nowrap}
 .apply-conclusion{margin:.35rem 0 0;font-size:clamp(1.2rem,1.95vw,2rem);font-weight:850;line-height:1.35;letter-spacing:-.03em;word-break:keep-all}
 .apply-conclusion mark{padding:0 .1em;background:linear-gradient(transparent 58%,oklch(66% 0.19 45 / .6) 58%) 0 0/100% 100% no-repeat;color:#fffaf3;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.summary-areas ul li{padding:.18em .55em;border-radius:999px;background:var(--l-orange-soft);color:var(--story-ink);font-size:clamp(.82rem,1.05vw,1.08rem);font-weight:750;line-height:1.3}
+.summary-areas ul li{position:relative;isolation:isolate;padding:.18em .55em;border-radius:999px;background:var(--l-orange-soft);color:var(--story-ink);font-size:clamp(.82rem,1.05vw,1.08rem);font-weight:750;line-height:1.3}
 .slide-figure-pair .scene-gallery.count-2{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(.7rem,2vw,2rem)}
 .seminar-deck .slide-stage .slide-figure-pair .story-media-open{width:auto}
 .seminar-deck .slide-stage .slide-figure-pair .story-media img{width:auto;max-height:min(47svh,28rem)}
@@ -483,11 +483,12 @@ html:has(.seminar-deck){scroll-behavior:auto}
  * 문구는 바꾸지 않고 등장 순서와 움직임만 더합니다. 반복·회전·가로 밀기는 쓰지 않습니다. */
 @keyframes m-rise{from{opacity:0;translate:0 18px}}
 @keyframes m-fade{from{opacity:0}}
-@keyframes m-char{from{opacity:0;translate:0 .42em;font-weight:250}}
+@keyframes m-char{from{opacity:0;translate:0 .42em}}
+@keyframes m-to-bold{from{opacity:0}}
+@keyframes m-from-thin{from{opacity:1}to{opacity:0}}
 @keyframes m-arrow{from{opacity:0;translate:-.45em 0}}
 @keyframes m-draw{from{transform:scaleX(0)}}
 @keyframes m-pop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
-@keyframes m-weight{from{font-weight:300}}
 @keyframes m-mark{from{background-size:0% 100%;color:#f7f4eb}}
 @keyframes m-zoom{from{opacity:0;transform:translateY(14px) scale(.965)}}
 @keyframes m-dark{from{background-color:var(--l-bg);box-shadow:0 0 0 100vmax var(--l-bg);color:var(--l-ink)}}
@@ -495,15 +496,15 @@ html:has(.seminar-deck){scroll-behavior:auto}
   0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--sr)) scale(var(--ss));filter:blur(3px)}
   14%{opacity:.9;filter:blur(1px)}
   36%{opacity:.95;transform:translate(calc(var(--sx) + var(--dx)),calc(var(--sy) + var(--dy))) rotate(calc(var(--sr) * .7)) scale(var(--ss));filter:blur(.5px);animation-timing-function:cubic-bezier(.55,0,.35,1)}
-  70%{transform:translate(var(--cx),var(--cy)) rotate(calc(var(--sr) * .2)) scale(1.06);box-shadow:0 0 20px 7px oklch(78% 0.15 72 / .55);filter:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
-  88%{transform:none;scale:1.12;box-shadow:0 0 10px 3px oklch(78% 0.15 72 / .35)}
-  100%{opacity:1;transform:none;scale:1;box-shadow:none}
+  70%{transform:translate(var(--cx),var(--cy)) rotate(calc(var(--sr) * .2)) scale(1.06);filter:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  88%{transform:none;scale:1.12}
+  100%{opacity:1;transform:none;scale:1}
 }
+/* 날아오는 동안의 빛 번짐: 그림자를 매 프레임 다시 칠하지 않고, 미리 그린 빛 층의 투명도만 바꿉니다. */
+@keyframes m-fly-glow{0%,50%{opacity:0}70%{opacity:1}88%{opacity:.55}100%{opacity:0}}
 @keyframes m-fill{from{transform:scaleY(0)}}
 @keyframes m-col-glow{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px var(--l-orange),0 0 30px 6px oklch(78% 0.15 72 / .5)}}
-@keyframes m-before{0%{opacity:0;filter:blur(8px);scale:.96}25%,62%{opacity:1;filter:blur(1px);scale:1}100%{opacity:0;filter:blur(10px);scale:1.05}}
-@keyframes m-drop{0%{transform:translate(var(--fx),var(--fy));box-shadow:0 0 0 0 oklch(78% 0.15 72 / 0)}35%{box-shadow:0 0 22px 7px oklch(78% 0.15 72 / .7)}82%{transform:none;scale:1.16}100%{transform:none;scale:1;box-shadow:none}}
-@keyframes m-flow-light{40%{background:oklch(66% 0.19 45 / .32)}}
+@keyframes m-drop{0%{transform:translate(var(--fx),var(--fy));background:var(--l-orange-soft);color:var(--story-ink);box-shadow:0 0 0 0 oklch(78% 0.15 72 / 0)}40%{box-shadow:0 0 20px 6px oklch(78% 0.15 72 / .6)}78%{transform:none;scale:1.14;background:var(--l-orange);color:#fffaf3}100%{transform:none;scale:1;box-shadow:none}}
 @keyframes m-chip-pop{0%,100%{scale:1}40%{scale:1.18;box-shadow:0 0 18px 5px oklch(78% 0.15 72 / .6)}}
 @keyframes m-draw-line{from{stroke-dashoffset:var(--len)}}
 @keyframes m-light{from{background:var(--l-orange-soft);color:var(--story-ink)}}
@@ -517,6 +518,11 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready :is(.m-word,.m-char,.m-step,.m-arrow){display:inline-block}
 .motion-ready .m-word{white-space:nowrap}
 .motion-ready .m-line{display:block}
+/* 가는 글자 겹침: 굵은 글자 위에 같은 글자를 가늘게 겹쳐 두고 투명도만 바꿉니다(평소에는 보이지 않음). */
+.motion-ready :is(.m-char,.m-wt){position:relative}
+.motion-ready .m-wt{display:inline-block}
+.motion-ready .m-t{position:absolute;top:0;left:0;right:0;font-weight:250;white-space:nowrap;opacity:0;pointer-events:none}
+.motion-ready .m-char .m-t{text-align:center}
 /* 들어오기 전 상태 */
 /* 공통: 라벨 → 제목 → 본문·링크 */
 .motion-ready .is-current .slide-copy>.scene-label{animation:m-rise .5s var(--m-ease) both}
@@ -524,6 +530,8 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .slide-copy>:not(.scene-label,h2,.slide-body:has(.m-step)){animation:m-rise .6s var(--m-ease) .22s both}
 .motion-ready .is-current .slide-copy>.slide-takeaway{animation-delay:.45s}
 .motion-ready .is-current .m-char{animation:m-char .7s var(--m-ease) calc(.08s + var(--i) * 26ms) both}
+.motion-ready .is-current .m-char .m-b{animation:m-to-bold .7s var(--m-ease) calc(.08s + var(--i) * 26ms) both}
+.motion-ready .is-current .m-char .m-t{animation:m-from-thin .7s var(--m-ease) calc(.08s + var(--i) * 26ms) both}
 .motion-ready .is-current .m-step{animation:m-rise .5s var(--m-ease) calc(.25s + var(--i) * .32s) both}
 .motion-ready .is-current .m-arrow{color:var(--story-accent);animation:m-arrow .4s var(--m-ease) calc(.12s + var(--i) * .32s) both}
 /* 1 표지: 제목 글자 → 혜택 카드 → 도형 세 개 */
@@ -536,7 +544,9 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .story-deck{animation:m-rise .6s var(--m-ease) .7s both}
 .motion-ready .is-current .monthly-public-note{animation:m-rise .6s var(--m-ease) .85s both}
 .motion-ready .is-current .seminar-cover-benefits{animation:m-rise .7s var(--m-ease) .3s both}
-.motion-ready .is-current .seminar-cover-benefits dd{animation:m-rise .55s var(--m-ease) calc(.7s + var(--i) * .15s) both,m-weight 1s var(--m-ease) calc(.7s + var(--i) * .15s) both}
+.motion-ready .is-current .seminar-cover-benefits dd{animation:m-rise .55s var(--m-ease) calc(.7s + var(--i) * .15s) both}
+.motion-ready .is-current .seminar-cover-benefits dd .m-b{animation:m-to-bold 1s var(--m-ease) calc(.7s + var(--i) * .15s) both}
+.motion-ready .is-current .seminar-cover-benefits dd .m-t{animation:m-from-thin 1s var(--m-ease) calc(.7s + var(--i) * .15s) both}
 .motion-ready .is-current .cover-shapes i{animation:m-pop .6s cubic-bezier(.34,1.56,.64,1) calc(1s + var(--k,0) * .1s) both}
 /* 2 과정 3단계: 위쪽 선이 왼쪽→오른쪽으로 그려지며 단계가 차례로 등장 */
 .motion-ready .slide-course-path>li{position:relative;border-top-color:transparent}
@@ -559,7 +569,8 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .slide-stage>.slide-numbers dd{position:relative;width:fit-content;isolation:isolate}
 .motion-ready .slide-stage>.slide-numbers dd::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:.08em;height:.16em;border-radius:.08em;background:oklch(78% 0.15 72 / .55);transform-origin:0 50%}
 .motion-ready .is-current .slide-stage>.slide-numbers>div{animation:m-rise .6s var(--m-ease) calc(.35s + var(--i) * .18s) both}
-.motion-ready .is-current .slide-stage>.slide-numbers dd{animation:m-weight 1s var(--m-ease) calc(.4s + var(--i) * .18s) both}
+.motion-ready .is-current .slide-stage>.slide-numbers dd .m-b{animation:m-to-bold 1s var(--m-ease) calc(.4s + var(--i) * .18s) both}
+.motion-ready .is-current .slide-stage>.slide-numbers dd .m-t{animation:m-from-thin 1s var(--m-ease) calc(.4s + var(--i) * .18s) both}
 .motion-ready .is-current .slide-stage>.slide-numbers dd::after{animation:m-draw .6s var(--m-line) calc(.8s + var(--i) * .18s) both}
 /* 6 코드: 단계 문구 → 코드 → 형광펜이 위에서부터 한 줄씩 */
 .motion-ready .slide-code mark{background:linear-gradient(#ffe1a3,#ffe1a3) 0 0/100% 100% no-repeat}
@@ -586,7 +597,9 @@ html:has(.seminar-deck){scroll-behavior:auto}
  * ③ 어텐션 칸의 빛이 선을 타고 ViT 칸으로 흘러감 ④ 느낀 점이 하나씩 위 장면과 맞물려 등장(01 이어짐 · 02 접힘 · 03 훑기) */
 .motion-ready .is-current .summary-areas>li{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both}
 .motion-ready .is-current .summary-areas>li::before{animation:m-fill .9s var(--m-ease) calc(1.25s + var(--g) * .12s) both}
-.motion-ready .is-current .summary-areas ul li{animation:m-fly 2s linear var(--land) both}
+.motion-ready .is-current .summary-areas ul li{animation:m-fly 2s linear var(--land) both;will-change:transform,opacity,filter}
+.motion-ready .summary-areas ul li::after{content:"";position:absolute;inset:-8px;z-index:-1;border-radius:999px;background:radial-gradient(closest-side,oklch(78% 0.15 72 / .75),oklch(78% 0.15 72 / 0));opacity:0;pointer-events:none}
+.motion-ready .is-current .summary-areas ul li::after{animation:m-fly-glow 2s linear var(--land) both}
 .motion-ready .is-current .summary-areas ul li.is-linked{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.15s both}
 .motion-ready .is-current .summary-areas ul li.is-link-end{animation:m-fly 2s linear var(--land) both,m-light .45s ease 2.85s both}
 .motion-ready .summary-link-line{stroke-dasharray:var(--len)}
@@ -594,15 +607,12 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .summary-link-line{animation:m-draw-line .7s var(--m-line) 2.2s both}
 .motion-ready .is-current .summary-areas>li.is-link-col{animation:m-rise .5s var(--m-ease) calc(.15s + var(--g) * .08s) both,m-col-glow 1s ease 2.85s}
 .motion-ready .is-current .summary-link-dot{animation:m-travel 3.4s ease-in-out 2.35s infinite}
-/* 아래 카드: 「모델은 막연했습니다」가 흐려지고 → 위 칸의 CNN·추천 시스템·양자화 칩이 내려와 과제 흐름의 빈칸에 끼워지고
- * → 빛이 흐름을 따라 지나간 뒤 → 마지막 문장에 형광펜. 카드를 누르면 카드만 새로 만들어 처음부터(--t0: 0s) 다시 재생 */
+/* 아래 카드(차분하게): 위쪽이 다 끝난 뒤 카드가 한 번 나타나고(개념 칸은 빈 점선) → CNN·추천 시스템·양자화가
+ * 위 칸에서 하나씩 천천히 내려와 끼워짐 → 마지막 문장과 형광펜. 카드를 누르면 카드만 새로 만들어(--t0: 0s) 다시 재생 */
 .motion-ready .is-current .slide-summary{--t0:3.1s}
 .motion-ready .is-current .slide-summary.is-replaying{--t0:0s}
-.motion-ready .is-current .summary-apply{animation:m-rise .6s var(--m-ease) var(--t0) both}
-.motion-ready .is-current .apply-before{animation:m-before 1.5s ease calc(var(--t0) + .1s) both}
-.motion-ready .is-current :is(.apply-title,.apply-flow li){animation:m-rise .5s var(--m-ease) calc(var(--t0) + .9s + var(--s,0) * .1s) both}
-.motion-ready .is-current .apply-slot{animation:m-drop 1s cubic-bezier(.3,.7,.2,1) calc(var(--t0) + 1.5s + var(--o,0) * .25s) both}
-.motion-ready .is-current .summary-areas ul li.is-source{animation:m-fly 2s linear var(--land) both,m-chip-pop .6s ease calc(3.1s + 1.5s + var(--o,0) * .25s)}
-.motion-ready .is-current .apply-flow li{animation:m-rise .5s var(--m-ease) calc(var(--t0) + .9s + var(--s,0) * .1s) both,m-flow-light .7s ease calc(var(--t0) + 2.6s + var(--s,0) * .22s)}
-.motion-ready .is-current .apply-conclusion{animation:m-rise .5s var(--m-ease) calc(var(--t0) + 3.2s) both}
-.motion-ready .is-current .apply-conclusion mark{animation:m-underline .8s var(--m-line) calc(var(--t0) + 3.5s) both}
+.motion-ready .is-current .summary-apply{animation:m-rise .7s var(--m-ease) var(--t0) both}
+.motion-ready .is-current .apply-slot{animation:m-drop .8s cubic-bezier(.3,.7,.2,1) calc(var(--t0) + .9s + var(--o,0) * .6s) both}
+.motion-ready .is-current .summary-areas ul li.is-source{animation:m-fly 2s linear var(--land) both,m-chip-pop .6s ease calc(3.1s + .9s + var(--o,0) * .6s)}
+.motion-ready .is-current .apply-conclusion{animation:m-rise .6s var(--m-ease) calc(var(--t0) + 2.8s) both}
+.motion-ready .is-current .apply-conclusion mark{animation:m-underline .9s var(--m-line) calc(var(--t0) + 3.2s) both}
