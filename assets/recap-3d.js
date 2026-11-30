@@ -78,8 +78,8 @@ async function createCard(stage, index, environment, loader, reduce) {
   const rim = new THREE.DirectionalLight(0xffd2ad, 0.8);
   rim.position.set(2, 6, -8);
   scene.add(rim);
-  // 그림자 받는 바닥(보이지 않음). 순환 장면은 바닥을 그림자 범위 안(20×20)으로 줄여, 범위 끝 경계선이 생기지 않게 합니다.
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(cycle ? 20 : 60, cycle ? 20 : 60), new THREE.ShadowMaterial({ color: 0x4a2a14, opacity: 0.2 }));
+  // 그림자 받는 바닥(보이지 않음). 바닥을 그림자 범위 안(4장 16×16, 순환 20×20)으로 두어, 범위 끝 경계선이 바닥에 비치지 않게 합니다.
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(cycle ? 20 : 16, cycle ? 20 : 16), new THREE.ShadowMaterial({ color: 0x4a2a14, opacity: 0.2 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
