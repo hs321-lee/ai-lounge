@@ -15,6 +15,10 @@ const LABELS_AT = 3.5;              // 모델이 거의 완성된 뒤 라벨 등
 const TUBE_SEGMENTS = 160, TUBE_SIDES = 14;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOutBack = x => { const c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+// 색 바뀜(glTF 애니메이션에 담기지 않음)에 쓰는 사이트 색. GLB에 같은 이름 재질이 있으면 그 색을 씁니다.
+const TINTS = { paper: "#fdfaf6", amber: "#f2a635", orange: "#ec6100", beige: "#d6c4ae" };
+const parse = text => { try { return JSON.parse(text); } catch { return null; } };
 const easeInBack = x => { const c = 1.6; return (c + 1) * x ** 3 - c * x ** 2; };
 
 function buildTube(holder, materials) {
@@ -36,6 +40,9 @@ function buildTube(holder, materials) {
 }
 
 async function createCard(stage, index, environment, loader, reduce) {
+  // data-loop="cycle": 만들어짐·정지 없이 장면 전체가 끊김 없이 계속 도는 카드(7장 퀀트 순환)
+  const cycle = stage.dataset.loop === "cycle";
+  const stillFrame = Number(stage.dataset.stillFrame) || 0;
   const gltf = await loader.loadAsync(stage.dataset.glb);
   if (!stage.isConnected) return null;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
@@ -64,12 +71,15 @@ async function createCard(stage, index, environment, loader, reduce) {
   key.shadow.radius = 9;
   key.shadow.blurSamples = 8;
   key.shadow.bias = -0.0004;
-  Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+  // 순환 장면은 판이 바깥쪽에 있어 그림자 범위를 넓힙니다(범위 끝 경계선이 바닥에 비치지 않도록).
+  const span = cycle ? 13 : 8;
+  Object.assign(key.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: 40 });
   scene.add(key, new THREE.HemisphereLight(0xfff4e8, 0xe8d6c2, 1.3));
   const rim = new THREE.DirectionalLight(0xffd2ad, 0.8);
   rim.position.set(2, 6, -8);
   scene.add(rim);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ color: 0x4a2a14, opacity: 0.2 }));
+  // 그림자 받는 바닥(보이지 않음). 바닥을 그림자 범위 안(4장 16×16, 순환 20×20)으로 두어, 범위 끝 경계선이 바닥에 비치지 않게 합니다.
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(cycle ? 20 : 16, cycle ? 20 : 16), new THREE.ShadowMaterial({ color: 0x4a2a14, opacity: 0.2 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
@@ -83,6 +93,22 @@ async function createCard(stage, index, environment, loader, reduce) {
   const tubes = [];
   root.traverse(node => { if (node.userData?.points) tubes.push(node); });
   const drawers = tubes.map(holder => buildTube(holder, materials));
+  // extras.tint: [[프레임, 재질 이름], ...] 사이를 부드럽게 오가는 색. 재질은 노드마다 복제합니다.
+  const colorOf = name => materials.get(name)?.color.clone() || new THREE.Color(TINTS[name] || "#ffffff");
+  const tinted = [];
+  root.traverse(node => {
+    const keys = node.userData?.tint && parse(node.userData.tint);
+    if (!keys?.length) return;
+    const meshes = node.isMesh ? [node] : node.children.filter(child => child.isMesh);
+    meshes.forEach(mesh => { mesh.material = mesh.material.clone(); });
+    tinted.push({ meshes, keys: keys.map(([at, name]) => [at, colorOf(name)]) });
+  });
+  const paint = frameNo => tinted.forEach(({ meshes, keys }) => {
+    const i = keys.findIndex(([at]) => at > frameNo);
+    const color = i === 0 ? keys[0][1] : i < 0 ? keys[keys.length - 1][1]
+      : keys[i - 1][1].clone().lerp(keys[i][1], (frameNo - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
+    meshes.forEach(mesh => mesh.material.color.copy(color));
+  });
 
   // 재생 상태(일시정지·종료)에 기대지 않고, 매 프레임 각 클립의 시각을 직접 지정합니다.
   // (LoopOnce는 끝에 닿으면 멈춰서, 반복할 때 처음 상태에 고정되기 때문입니다.)
@@ -96,7 +122,10 @@ async function createCard(stage, index, environment, loader, reduce) {
 
   const anchors = new Map();
   root.traverse(node => { if (node.name.startsWith("anchor_")) anchors.set(node.name.slice(7), node); });
-  const labels = [...stage.querySelectorAll(".recap-label[data-anchor]")].map(element => ({ element, anchor: anchors.get(element.dataset.anchor) }));
+  const labels = [...stage.querySelectorAll(".recap-label[data-anchor]")].map(element => {
+    const anchor = anchors.get(element.dataset.anchor);
+    return { element, anchor, active: (anchor?.userData?.active && parse(anchor.userData.active)) || [] };
+  });
   const projected = new THREE.Vector3();
 
   stage.prepend(renderer.domElement);
@@ -113,15 +142,18 @@ async function createCard(stage, index, environment, loader, reduce) {
   const pose = (time, labelsOn, scale = 1) => {
     seek(time);
     drawers.forEach(draw => draw(time));
+    const frameNo = time * FPS + 1;
+    if (tinted.length) paint(frameNo);
     root.scale.setScalar(Math.max(scale, 0.0001));
     root.updateMatrixWorld(true);
-    labels.forEach(({ element, anchor }, order) => {
+    labels.forEach(({ element, anchor, active }, order) => {
       if (anchor) {
         projected.setFromMatrixPosition(anchor.matrixWorld).project(camera);
         element.style.setProperty("--x", `${(projected.x + 1) * 50}%`);
         element.style.setProperty("--y", `${(1 - projected.y) * 50}%`);
       }
-      element.classList.toggle("is-shown", labelsOn && (reduce || time >= LABELS_AT + order * 0.08));
+      element.classList.toggle("is-shown", labelsOn && (reduce || cycle || time >= LABELS_AT + order * 0.08));
+      if (active.length) element.classList.toggle("is-active", labelsOn && !reduce && active.some(([a, b]) => frameNo >= a && frameNo <= b));
     });
     renderer.render(scene, camera);
   };
@@ -131,9 +163,16 @@ async function createCard(stage, index, environment, loader, reduce) {
     stage,
     offset: index * STAGGER,
     resize,
-    still() { pose(end + 1, true); },
+    visible: false,
+    start: 0,
+    still() { pose(cycle ? (stillFrame - 1) / FPS : end + 1, true); },
     // 정지 구간(완성 후 멈춤·빈 구간)은 화면이 같으므로 한 번만 그리고 건너뜁니다. 보이는 모습은 그대로입니다.
     frame(clock) {
+      if (cycle) {
+        // 처음 0.7초 동안 장면이 살짝 넘치며 커지고, 그 뒤로는 두 바퀴 길이를 끊김 없이 반복합니다.
+        const length = Math.round(end * FPS + 1) / FPS;
+        return pose(clock % length, clock > 0.35, clock < 0.7 ? easeOutBack(clamp(clock / 0.7)) : 1);
+      }
       const t = clock - index * STAGGER;
       const c = t < 0 ? -1 : t % CYCLE;
       const phase = c < 0 ? "wait" : c < BUILD ? "build" : c < BUILD + HOLD ? "hold" : c < BUILD + HOLD + OUT ? "out" : "gap";
@@ -164,19 +203,21 @@ export function mountRecap3D(container) {
   const probe = document.createElement("canvas");
   if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return () => {};
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let cards = [], frame = 0, start = 0, visible = false, disposed = false, observer, sizeObserver;
+  let cards = [], frame = 0, disposed = false, observer, sizeObserver;
 
+  // 카드마다 보이는지·시작 시각을 따로 둡니다(4장 세 카드와 7장 순환 카드가 서로 다른 장에 있음).
   const tick = now => {
     frame = 0;
-    if (!visible || disposed) return;
-    const clock = (now - start) / 1000;
-    cards.forEach(card => card.frame(clock));
-    frame = requestAnimationFrame(tick);
+    if (disposed || reduce.matches) return;
+    const live = cards.filter(card => card.visible);
+    live.forEach(card => card.frame((now - card.start) / 1000));
+    if (live.length) frame = requestAnimationFrame(tick);
   };
-  const play = () => {
-    if (reduce.matches) { cards.forEach(card => card.still()); return; }
-    cards.forEach(card => card.restart());
-    start = performance.now();
+  const show = card => {
+    card.visible = true;
+    if (reduce.matches) { card.still(); return; }
+    card.restart();
+    card.start = performance.now();
     if (!frame) frame = requestAnimationFrame(tick);
   };
 
@@ -187,7 +228,7 @@ export function mountRecap3D(container) {
     pmrem.dispose();
     helper.dispose();
     const loader = new GLTFLoader();
-    // 카드 세 장을 한꺼번에 만들지 않고, 한 장씩 만든 뒤 쉬는 틈(idle)에 셰이더를 미리 컴파일합니다.
+    // 카드를 한꺼번에 만들지 않고, 한 장씩 만든 뒤 쉬는 틈(idle)에 셰이더를 미리 컴파일합니다.
     for (const [index, stage] of stages.entries()) {
       await idle();
       if (disposed) break;
@@ -200,15 +241,16 @@ export function mountRecap3D(container) {
       cards.push(card);
     }
     if (disposed) { cards.forEach(card => card.dispose()); return; }
-    sizeObserver = new ResizeObserver(() => { cards.forEach(card => { card.resize(); card.restart(); }); if (reduce.matches) cards.forEach(card => card.still()); });
+    sizeObserver = new ResizeObserver(() => cards.forEach(card => { card.resize(); card.restart(); if (reduce.matches) card.still(); }));
     stages.forEach(stage => sizeObserver.observe(stage));
-    // 슬라이드에 들어올 때마다 01부터 다시 시작하고, 화면 밖에서는 그리지 않습니다.
-    const showing = new Set();
-    observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.isIntersecting ? showing.add(entry.target) : showing.delete(entry.target));
-      if (showing.size && !visible) { visible = true; play(); }
-      else if (!showing.size) visible = false;
-    }, { threshold: 0.4 });
+    // 슬라이드에 들어올 때마다 처음부터 다시 시작하고, 화면 밖 카드는 그리지 않습니다.
+    const byStage = new Map(cards.map(card => [card.stage, card]));
+    observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      const card = byStage.get(entry.target);
+      if (!card) return;
+      if (entry.isIntersecting && !card.visible) show(card);
+      else if (!entry.isIntersecting) card.visible = false;
+    }), { threshold: 0.4 });
     stages.forEach(stage => observer.observe(stage));
   })().catch(() => {});
 

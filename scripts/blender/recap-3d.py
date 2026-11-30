@@ -428,12 +428,160 @@ def build_rag():
     label("answer", (aloc.x, aloc.y, aloc.z + 2.95))
     return floor_and_lights(target=(0, 0, 1.3), cam_loc=(1.4, -12.6, 6.0), lens=47)
 
-cam = {"attention": build_attention, "quantization": build_quantization, "rag": build_rag}[SCENE]()
+# ============================================================== 4. 퀀트 순환(7장)
+# 공이 둥근 길을 한 바퀴 돌 때마다: ① 가운데 탑에 새 알고리즘 블록(주황)이 올라가고
+# ② 오른쪽 판의 시장 흐름 선이 바뀌고 ③ 방금 올린 블록의 색이 빠지며 흔들립니다.
+# 탑 높이를 유지하려고 맨 아래 블록이 바닥으로 눌려 사라지고 위 블록이 한 칸씩 내려옵니다.
+# 두 바퀴(시장 선 A→B→A)가 끝나면 첫 장면과 같아져 끊김 없이 반복됩니다.
+# 색 바뀜은 glTF 애니메이션에 담기지 않아 extras("tint": [[프레임, 재질 이름], ...])로 넘깁니다.
+MARKET_LAP = 180                     # 한 바퀴 6초
+MARKET_STILL = 104                   # 정지 그림: 새 블록이 아직 주황이고 시장 선이 바뀐 직후
+STATIONS = {"s1": 130, "s2": 10, "s3": -110}   # 각 정류장의 각도(도), 공은 시계 방향으로 돕니다
+STATION_FRAME = {"s1": 10, "s2": 70, "s3": 130}
+
+def tint(obj, keys):
+    obj["tint"] = json.dumps(keys)
+
+def build_market():
+    center = Vector((0.0, 0.35, 0.0))
+    R = 2.75
+    # 둥근 길: 납작한 도넛
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=0.24, major_segments=128, minor_segments=24, location=center)
+    track = bpy.context.active_object
+    track.name = "track"
+    track.scale = (1, 1, 0.34)
+    track.location.z = 0.08
+    bpy.ops.object.shade_smooth()
+    track.data.materials.append(M["beige"])
+
+    def at(angle, radius=R, z=0.0):
+        a = math.radians(angle)
+        return center + Vector((radius * math.cos(a), radius * math.sin(a), z))
+
+    for name, angle in STATIONS.items():
+        pad = cylinder(f"pad_{name}", 0.44, 0.2, at(angle, z=0.1), M["paper"])
+        f = STATION_FRAME[name]
+        keys = []
+        for lap in (0, MARKET_LAP):
+            for df, s in ((-8, 1.0), (0, 1.0), (6, 1.18), (20, 1.0)):
+                key(pad, "scale", f + lap + df, (s, s, 1.0 + (s - 1) * 2))
+            keys += [[f + lap - 6, "paper"], [f + lap, "amber"], [f + lap + 26, "paper"]]
+        tint(pad, keys)
+
+    # 공: 한 바퀴 동안 시계 방향으로 일정하게 돌고, 정류장 위에서 살짝 뜹니다.
+    ball = sphere("ball", 0.25, at(150, z=0.42), M["orange_deep"])
+    for f in range(0, MARKET_LAP * 2 + 1, 2):
+        angle = 150 - 360 * f / MARKET_LAP
+        bump = max(math.exp(-(((angle - a + 180) % 360 - 180) / 11) ** 2) for a in STATIONS.values())
+        key(ball, "location", f + 1, at(angle, z=0.42 + 0.14 * bump), "LINEAR")
+
+    # 가운데 탑: 처음 세 블록(색 빠진 예전 전략) + 바퀴마다 새 블록 하나
+    SIZE, STEP = (1.25, 1.25, 0.4), 0.44
+    tower = []   # [object, level]
+    for level in range(3):
+        b = rounded_box(f"block{level}", SIZE, center + Vector((0, 0, level * STEP)), M["beige"], 0.09)
+        tower.append([b, level])
+    for lap_no, lap in enumerate((0, MARKET_LAP)):
+        n = rounded_box(f"fresh{lap_no}", SIZE, center + Vector((0, 0, 3 * STEP)), M["orange"], 0.09)
+        pop(n, lap + STATION_FRAME["s1"] + 2, 14)
+        f3 = lap + STATION_FRAME["s3"]
+        tint(n, [[f3, "orange"], [f3 + 16, "beige"]])
+        for df, deg in ((0, 0), (8, 7), (18, -3), (26, 0)):
+            key(n, "rotation_euler", f3 + df, (0, math.radians(deg), 0))
+        tower.append([n, 3])
+        # 맨 아래 블록이 바닥으로 눌려 사라지고, 나머지가 한 칸씩 내려옵니다.
+        s0, s1 = f3 + 22, f3 + 44
+        bottom = min(tower, key=lambda item: item[1])
+        key(bottom[0], "scale", s0, (1, 1, 1), "SINE", "EASE_IN_OUT")
+        key(bottom[0], "scale", s1, (1, 1, 0.0001), "CONSTANT")
+        tower.remove(bottom)
+        for item in tower:
+            obj, level = item
+            key(obj, "location", s0, center + Vector((0, 0, level * STEP)), "SINE", "EASE_IN_OUT")
+            key(obj, "location", s1, center + Vector((0, 0, (level - 1) * STEP)), "SINE")
+            item[1] = level - 1
+
+    # 시장 흐름 판: 오른쪽 정류장 바깥에 서서 카메라를 봅니다. 선은 모양 키로 A→B→A.
+    board_at = at(STATIONS["s2"], R + 1.45)
+    facing = math.radians(18)
+    board = rounded_box("board", (2.3, 0.12, 1.7), board_at + Vector((0, 0, 0.12)), M["paper"], 0.08)
+    board.rotation_euler = (math.radians(-6), 0, facing)
+    foot = rounded_box("board_foot", (1.4, 0.6, 0.12), board_at, M["beige"], 0.05)
+    foot.rotation_euler = (0, 0, facing)
+    pop(board, 1, 1)  # 정지 키 하나(움직이지 않음): 내보내기 시 변환이 고정되도록
+    u = Vector((math.cos(facing), math.sin(facing), 0))
+    n_ = Vector((-math.sin(facing), math.cos(facing), 0)) * -1
+    up = Vector((0, 0, 1))
+    tilt = math.radians(-6)
+    w = (up * math.cos(tilt) + n_ * -math.sin(tilt)).normalized()
+    base = board_at + Vector((0, 0, 0.12)) + n_ * 0.09
+    # 판 안쪽의 옅은 가로줄(눈금)
+    for j in range(3):
+        g = rounded_box(f"grid{j}", (1.9, 0.02, 0.025), base + w * (0.45 + j * 0.4), M["line"], 0.01)
+        g.rotation_euler = board.rotation_euler
+    xs = [-0.92 + 1.84 * i / 59 for i in range(60)]
+    shapes = {
+        # A: 꾸준히 오르는 흐름, B: 꺾여 내려가는 흐름(주가 선처럼 잔물결을 섞음)
+        "A": [0.4 + 0.75 * (x + 0.92) / 1.84 + 0.06 * math.sin(x * 11.0) + 0.035 * math.sin(x * 29.0 + 0.7) for x in xs],
+        "B": [0.85 + 0.35 * math.sin((x + 0.92) * 2.2) - 0.55 * ((x + 0.92) / 1.84) ** 2 + 0.06 * math.sin(x * 13.0 + 1.1) + 0.035 * math.sin(x * 31.0) for x in xs],
+    }
+    SIDES, RAD = 10, 0.055
+    def ring_points(ys):
+        pts = []
+        for i, (x, y) in enumerate(zip(xs, ys)):
+            p = base + u * x + w * y
+            j0, j1 = max(i - 1, 0), min(i + 1, len(xs) - 1)
+            t = ((u * xs[j1] + w * ys[j1]) - (u * xs[j0] + w * ys[j0])).normalized()
+            a = t.cross(n_).normalized()
+            for k in range(SIDES):
+                ang = 2 * math.pi * k / SIDES
+                pts.append(p + (a * math.cos(ang) + n_ * math.sin(ang)) * RAD)
+        return pts
+    me = bpy.data.meshes.new("market_line")
+    verts = ring_points(shapes["A"])
+    faces = []
+    for i in range(len(xs) - 1):
+        for k in range(SIDES):
+            a, b = i * SIDES + k, i * SIDES + (k + 1) % SIDES
+            faces.append((a, b, b + SIDES, a + SIDES))
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    for p in me.polygons:
+        p.use_smooth = True
+    line = link(bpy.data.objects.new("market_line", me))
+    line.data.materials.append(M["orange_deep"])
+    line.shape_key_add(name="Basis")
+    sk = line.shape_key_add(name="B")
+    for v, co in zip(sk.data, ring_points(shapes["B"])):
+        v.co = co
+    f2 = STATION_FRAME["s2"]
+    for f, v in ((f2 + 2, 0.0), (f2 + 26, 1.0), (MARKET_LAP + f2 + 2, 1.0), (MARKET_LAP + f2 + 26, 0.0)):
+        sk.value = v
+        sk.keyframe_insert("value", frame=f)
+    for fc in line.data.shape_keys.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation, kp.easing = "SINE", "EASE_IN_OUT"
+
+    label("s1", tuple(at(STATIONS["s1"], R + 0.15, 1.05)))
+    label("s2", tuple(board_at + Vector((0, 0, 2.3))))
+    label("s3", tuple(at(STATIONS["s3"], R + 0.35, -0.2)))
+    label("tower", tuple(center + Vector((0, 0, 2.25))))
+    label("loop", tuple(at(-40, R + 0.55, -0.1)))
+    active = {name: [[STATION_FRAME[name] + lap - 4, STATION_FRAME[name] + lap + 40] for lap in (0, MARKET_LAP)] for name in STATIONS}
+    return floor_and_lights(target=(0.95, 0.6, 0.4), cam_loc=(1.6, -10.6, 5.2), lens=42), active
+
+if SCENE == "market":
+    FRAMES = MARKET_LAP * 2
+    scene.frame_end = FRAMES
+cam = {"attention": build_attention, "quantization": build_quantization, "rag": build_rag, "market": build_market}[SCENE]()
+ACTIVE = {}
+if isinstance(cam, tuple):
+    cam, ACTIVE = cam
+STILL_FRAME = MARKET_STILL if SCENE == "market" else FRAMES
 scene.render.threads_mode = "AUTO"
 
 # ------------------------------------------------------------- render/export
 if MODE in ("preview", "still"):
-    scene.frame_set(FRAMES)
+    scene.frame_set(STILL_FRAME)
     bpy.context.view_layer.update()
     projected = {}
     for name, co in LABELS.items():
@@ -468,6 +616,8 @@ else:
         holder["material"] = ob.data.materials[0].name
         bpy.data.objects.remove(ob, do_unlink=True)
     for ob in [o for o in scene.objects if o.type in ("CURVE", "FONT")]:
+        if ob.data.shape_keys:
+            continue
         bpy.ops.object.select_all(action="DESELECT")
         ob.select_set(True)
         bpy.context.view_layer.objects.active = ob
@@ -475,6 +625,8 @@ else:
     for name, co in LABELS.items():
         anchor = bpy.data.objects.new(f"anchor_{name}", None)
         anchor.location = co
+        if name in ACTIVE:
+            anchor["active"] = json.dumps(ACTIVE[name])
         scene.collection.objects.link(anchor)
     bpy.ops.export_scene.gltf(
         filepath=os.path.join(OUT, f"recap-3d-{SCENE}.glb"), export_format="GLB",
