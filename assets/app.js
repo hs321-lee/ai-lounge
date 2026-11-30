@@ -177,11 +177,10 @@ function renderSeminarSlide(section, index, issue) {
   const summary = section.summaryAreas ? `<div class="slide-summary">
     <ol class="summary-areas">${section.summaryAreas.map(({label, focus, terms}) => `<li><h3>${escape(label)}</h3><p>${escape(focus)}</p><ul>${terms.map(term => `<li data-term="${escape(term)}">${escape(term)}</li>`).join("")}</ul></li>`).join("")}</ol>
     ${section.link ? `<svg class="summary-links" aria-hidden="true" data-from="${escape(section.link.from)}" data-to="${escape(section.link.to)}"></svg>` : ""}
-    ${section.application ? (({before, title, steps, conclusion}) => `<p class="visually-hidden" id="summary-replay-hint">카드를 누르면 개념이 과제로 이어지는 장면을 다시 보여 줍니다.</p>
+    ${section.application ? (({title, steps, conclusion}) => `<p class="visually-hidden" id="summary-replay-hint">카드를 누르면 개념이 과제로 이어지는 장면을 다시 보여 줍니다.</p>
     <div class="summary-apply" role="button" tabindex="0" aria-describedby="summary-replay-hint">
-      <p class="apply-before">${escape(before)}</p>
       <strong class="apply-title">${escape(title)}</strong>
-      <ol class="apply-flow">${steps.map(({term, text}, index) => `<li style="--s:${index}">${term ? `<span class="apply-slot" data-term="${escape(term)}">${escape(term)}</span>` : ""}<span>${escape(text)}</span></li>`).join("")}</ol>
+      <ol class="apply-flow">${steps.map(({term, text}, index) => `<li style="--s:${index}">${term ? `<span class="apply-socket"><span class="apply-slot" data-term="${escape(term)}">${escape(term)}</span></span>` : ""}<span>${escape(text)}</span></li>`).join("")}</ol>
       <p class="apply-conclusion"><mark>${escape(conclusion)}</mark></p>
     </div>`)(section.application) : ""}
   </div>` : "";
@@ -383,11 +382,27 @@ function renderIssue(issue) {
   // 실시간 3D는 해당 카드가 있는 발표에서만 불러오며, 실패하면 정지 그림이 그대로 남습니다.
   let dispose3D = () => {};
   let unmounted = false;
-  if (main.querySelector(".recap-stage[data-glb]")) {
+  // 첫 화면 등장 효과와 겹치지 않도록, 표지 효과가 끝난 뒤 한가한 틈에 미리 준비합니다.
+  // 그 전에 3D가 있는 장 가까이(한 화면 거리) 가면 바로 불러옵니다.
+  const recapStage = main.querySelector(".recap-stage[data-glb]");
+  let nearObserver, settleTimer = 0, loaded = false;
+  const load3D = () => {
+    if (loaded || unmounted) return;
+    loaded = true;
+    nearObserver?.disconnect();
+    if (settleTimer) clearTimeout(settleTimer);
     import("./recap-3d.js").then(({ mountRecap3D }) => { if (!unmounted) dispose3D = mountRecap3D(main); }).catch(() => {});
+  };
+  if (recapStage) {
+    if ("IntersectionObserver" in window) {
+      nearObserver = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) load3D(); }, { rootMargin: "100% 0px 100% 0px" });
+      nearObserver.observe(recapStage.closest("[data-scene]") || recapStage);
+    }
+    const whenIdle = "requestIdleCallback" in window ? callback => requestIdleCallback(callback, { timeout: 2000 }) : callback => callback();
+    settleTimer = setTimeout(() => whenIdle(load3D), 4500);
   }
   const disposeMedia = window.MonthlyMedia?.mount(main, issue.sections) || (() => {});
-  monthlyMotionCleanup = () => { unmounted = true; dispose3D(); disposeMedia(); disposeMotion(); };
+  monthlyMotionCleanup = () => { unmounted = true; nearObserver?.disconnect(); if (settleTimer) clearTimeout(settleTimer); dispose3D(); disposeMedia(); disposeMotion(); };
 }
 function setView(view, presentation = false) {
   document.body.classList.toggle("monthly-view", presentation);

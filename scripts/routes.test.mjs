@@ -237,7 +237,7 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   // 아래 카드: 위 칸의 개념(CNN·추천 시스템·양자화)이 워치페이스 추천 과제의 칸으로 내려옵니다.
   assert.doesNotMatch(closing, /<dt>|summary-takeaways|data-effect|예측기를 접었습니다|NGCF[^<]*<\/span>/);
   assert.match(closing, /<div class="summary-apply" role="button" tabindex="0" aria-describedby="summary-replay-hint">/);
-  assert.match(closing, /<p class="apply-before">모델은 막연했습니다<\/p>/);
+  assert.doesNotMatch(closing, /apply-before|모델은 막연했습니다/);
   assert.match(closing, /<strong class="apply-title">워치페이스 추천<\/strong>/);
   assert.deepEqual([...closing.matchAll(/class="apply-slot" data-term="([^"]+)"/g)].map(([, term]) => term), ["CNN", "추천 시스템", "양자화"]);
   assert.match(closing, /즐겨찾기 프리뷰\(서드파티 포함\)/);

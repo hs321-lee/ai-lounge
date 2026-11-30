@@ -6939,7 +6939,6 @@
             "to": "ViT"
           },
           "application": {
-            "before": "모델은 막연했습니다",
             "title": "워치페이스 추천",
             "steps": [
               {

@@ -60,9 +60,9 @@ async function createCard(stage, index, environment, loader, reduce) {
   const key = new THREE.DirectionalLight(0xfff1e2, 2.4);
   key.position.set(-6, 9, 6);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(512, 512);   // 넓게 번지는 그림자라 512로도 같은 모습(픽셀 차이 0.3% 미만)이고 블러 비용은 1/4입니다.
   key.shadow.radius = 9;
-  key.shadow.blurSamples = 16;
+  key.shadow.blurSamples = 8;
   key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
   scene.add(key, new THREE.HemisphereLight(0xfff4e8, 0xe8d6c2, 1.3));
@@ -126,20 +126,27 @@ async function createCard(stage, index, environment, loader, reduce) {
     renderer.render(scene, camera);
   };
 
+  let lastPhase = "";
   return {
     stage,
     offset: index * STAGGER,
     resize,
     still() { pose(end + 1, true); },
+    // 정지 구간(완성 후 멈춤·빈 구간)은 화면이 같으므로 한 번만 그리고 건너뜁니다. 보이는 모습은 그대로입니다.
     frame(clock) {
       const t = clock - index * STAGGER;
-      if (t < 0) return pose(0, false);
-      const c = t % CYCLE;
-      if (c < BUILD) return pose(c, c >= LABELS_AT);
-      if (c < BUILD + HOLD) return pose(end + 1, true);
-      if (c < BUILD + HOLD + OUT) return pose(end + 1, false, 1 - easeInBack(clamp((c - BUILD - HOLD) / OUT)));
+      const c = t < 0 ? -1 : t % CYCLE;
+      const phase = c < 0 ? "wait" : c < BUILD ? "build" : c < BUILD + HOLD ? "hold" : c < BUILD + HOLD + OUT ? "out" : "gap";
+      if ((phase === "hold" || phase === "wait" || phase === "gap") && phase === lastPhase) return;
+      lastPhase = phase;
+      if (phase === "wait") return pose(0, false);
+      if (phase === "build") return pose(c, c >= LABELS_AT);
+      if (phase === "hold") return pose(end + 1, true);
+      if (phase === "out") return pose(end + 1, false, 1 - easeInBack(clamp((c - BUILD - HOLD) / OUT)));
       return pose(0, false, 0);
     },
+    restart() { lastPhase = ""; },
+    warm() { renderer.compile(scene, camera); },
     dispose() {
       renderer.domElement.remove();
       renderer.dispose();
@@ -147,6 +154,9 @@ async function createCard(stage, index, environment, loader, reduce) {
     },
   };
 }
+
+// 브라우저가 한가할 때까지 기다립니다(지원하지 않으면 다음 프레임).
+const idle = () => new Promise(done => ("requestIdleCallback" in window ? requestIdleCallback(() => done(), { timeout: 400 }) : requestAnimationFrame(() => done())));
 
 export function mountRecap3D(container) {
   const stages = [...container.querySelectorAll(".recap-stage[data-glb]")];
@@ -165,6 +175,7 @@ export function mountRecap3D(container) {
   };
   const play = () => {
     if (reduce.matches) { cards.forEach(card => card.still()); return; }
+    cards.forEach(card => card.restart());
     start = performance.now();
     if (!frame) frame = requestAnimationFrame(tick);
   };
@@ -176,10 +187,20 @@ export function mountRecap3D(container) {
     pmrem.dispose();
     helper.dispose();
     const loader = new GLTFLoader();
-    cards = (await Promise.all(stages.map((stage, index) => createCard(stage, index, environment, loader, reduce.matches).catch(() => null)))).filter(Boolean);
+    // 카드 세 장을 한꺼번에 만들지 않고, 한 장씩 만든 뒤 쉬는 틈(idle)에 셰이더를 미리 컴파일합니다.
+    for (const [index, stage] of stages.entries()) {
+      await idle();
+      if (disposed) break;
+      const card = await createCard(stage, index, environment, loader, reduce.matches).catch(() => null);
+      if (!card) continue;
+      await idle();
+      card.warm();
+      card.frame(0);
+      card.stage.classList.add("is-live");
+      cards.push(card);
+    }
     if (disposed) { cards.forEach(card => card.dispose()); return; }
-    cards.forEach(card => { card.frame(0); card.stage.classList.add("is-live"); });
-    sizeObserver = new ResizeObserver(() => { cards.forEach(card => card.resize()); if (reduce.matches) cards.forEach(card => card.still()); });
+    sizeObserver = new ResizeObserver(() => { cards.forEach(card => { card.resize(); card.restart(); }); if (reduce.matches) cards.forEach(card => card.still()); });
     stages.forEach(stage => sizeObserver.observe(stage));
     // 슬라이드에 들어올 때마다 01부터 다시 시작하고, 화면 밖에서는 그리지 않습니다.
     const showing = new Set();

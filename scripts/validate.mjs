@@ -254,7 +254,7 @@ for (const post of data.posts) {
         // 아래 카드: 위 칸의 개념 칩이 실제 과제 흐름의 칸으로 내려와 끼워집니다.
         const apply = section.application;
         assert.ok(apply && typeof apply === "object", `${post.id}: 정리 장 적용 카드 필요`);
-        for (const key of ["before", "title", "conclusion"]) requiredText(apply[key], `${post.id}: 적용 카드 ${key}`);
+        for (const key of ["title", "conclusion"]) requiredText(apply[key], `${post.id}: 적용 카드 ${key}`);
         assert.ok(Array.isArray(apply.steps) && apply.steps.length >= 2, `${post.id}: 적용 흐름 필요`);
         for (const step of apply.steps) {
           requiredText(step.text, `${post.id}: 적용 흐름 설명`);
