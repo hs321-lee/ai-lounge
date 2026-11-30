@@ -219,7 +219,7 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(environment, />÷ 0\.5 ↓</);
   assert.match(environment, /data-anchor="shelf"[^>]*>문서 검색</);
   assert.match(environment, /문맥에서 관련 있는 단어에 더 큰 비중을 줍니다\./);
-  assert.match(environment, /data-recap-link href="#monthly\/2026-12\/illustrated-recaps">개인 복습 그림 모아보기/);
+  assert.match(environment, /class="slide-gallery-links">\s*<a[^>]+data-lecture-link href="#monthly\/2026-12\/lecture-slides">강의 슬라이드 18장<\/a>\s*<a[^>]+data-recap-link href="#monthly\/2026-12\/illustrated-recaps">실습 복습 그림<\/a>/);
   assert.doesNotMatch(december.main.innerHTML, /어텐션을 코드 흐름으로|영화 추천을 듣다가|개발 과정 핵심 개념/);
   assert.match(series, /과거 50거래일/);
   assert.match(series, /다음 날 시가/);
@@ -289,6 +289,26 @@ test("실습 복습 그림은 라운지 내부 페이지에서 날짜 순 바둑
   assert.match(gallery.main.innerHTML, /막힌 실습을 그림으로 풀었습니다/);
   assert.doesNotMatch(gallery.main.innerHTML, privateName);
   const missing = await open("#monthly/2026-10/illustrated-recaps");
+  assert.match(missing.main.innerHTML, /해당 월의 자료가 없습니다/);
+});
+
+test("강의 원본은 9일 동안 날짜별 2장씩 보며 월간 발표로 돌아간다", async () => {
+  const gallery = await open("#monthly/2026-12/lecture-slides");
+  const html = gallery.main.innerHTML;
+  assert.match(html, /<h1>9일의 강의 슬라이드<\/h1>/);
+  const days = [...html.matchAll(/<section class="lecture-day" id="lecture-(2026-11-\d{2})"([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(days.map(([, date, day]) => [date.slice(-2), [...day.matchAll(/<img /g)].length]),
+    ["02", "03", "04", "05", "09", "10", "11", "12", "13"].map(date => [date, 2]));
+  for (const [, date] of days) assert.ok(html.includes(`data-scroll="lecture-${date}"`));
+  assert.equal([...html.matchAll(/loading="lazy"/g)].length, 16);
+  assert.match(html, /data-viewer-prev/);
+  assert.doesNotMatch(html, /https?:|\bAI-S\b/i);
+  assert(!gallery.classes.has("monthly-view"));
+  assert.equal(gallery.stats.mediaMounts, 1);
+  gallery.go("#monthly/2026-12");
+  assert.equal(gallery.stats.mediaCleanups, 1);
+  assert.match(gallery.main.innerHTML, /막힌 실습을 그림으로 풀었습니다/);
+  const missing = await open("#monthly/2026-10/lecture-slides");
   assert.match(missing.main.innerHTML, /해당 월의 자료가 없습니다/);
 });
 
