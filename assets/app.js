@@ -74,8 +74,9 @@ function renderNotebookExcerpt(media, sectionIndex, mediaIndex = 0) {
 // Blender 3D 장면: 기본은 정지 그림 + 같은 카메라 투영 좌표의 HTML 라벨.
 // recap-3d.js가 WebGL로 같은 모델을 실시간으로 그리면 캔버스가 정지 그림을 덮습니다.
 function renderRecapModel(item) {
-  const { glb, still, width, height, labels } = item.model;
-  return `<div class="recap-stage recap-${escape(item.diagram)}" role="img" aria-label="${escape(item.diagramAlt)}" data-glb="${escape(glb)}" style="--stage-ratio:${width}/${height}">
+  const { glb, still, width, height, labels, loop, stillFrame } = item.model;
+  const cycle = loop === "cycle" ? ` data-loop="cycle" data-still-frame="${Number(stillFrame) || 0}"` : "";
+  return `<div class="recap-stage recap-${escape(item.diagram)}" role="img" aria-label="${escape(item.diagramAlt)}" data-glb="${escape(glb)}"${cycle} style="--stage-ratio:${width}/${height}">
     <img class="recap-still" src="${escape(still)}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async">
     <div class="recap-labels" aria-hidden="true">${labels.map(({ text, anchor, x, y, tone }, order) => `<span class="recap-label recap-label-${escape(tone)}" data-anchor="${escape(anchor)}" style="--x:${x}%;--y:${y}%;--order:${order}">${escape(text)}</span>`).join("")}</div>
   </div>`;
@@ -147,6 +148,11 @@ function renderSeminarSlide(section, index, issue) {
     artwork = `<div class="${notebooks ? "notebook-spread" : "slide-figure-pair"}">${renderGallery(media, index)}</div>`;
   } else if (recapFigures) {
     artwork = renderRecapFigures(media, index);
+  } else if (section.loopFigure) {
+    // 7장: 교수님 설명(고도화 → 시장 변화 → 힘을 잃음)을 계속 도는 3D 순환 장면으로 보여 줍니다.
+    const { diagram, alt, model, contrast } = section.loopFigure;
+    artwork = `<figure class="slide-loop">${renderRecapModel({ diagram, diagramAlt: alt, model })}
+      <figcaption class="loop-contrast">${contrast.map(({ label, text }) => `<span><b>${escape(label)}</b>${escape(text)}</span>`).join("")}</figcaption></figure>`;
   } else if (feature) {
     artwork = `<div class="slide-feature-figure">${renderGallery(media.slice(0, 1), index)}</div>`;
   } else if (mainFigure) {
@@ -184,7 +190,7 @@ function renderSeminarSlide(section, index, issue) {
       <p class="apply-conclusion"><mark>${escape(conclusion)}</mark></p>
     </div>`)(section.application) : ""}
   </div>` : "";
-  const stageLayout = recapFigures ? " slide-stacked slide-recap-stage" : section.coursePath || section.schedule || pairedFigures || feature || summary ? " slide-stacked" : mainFigure || numbers || code || steps || examples ? " slide-split" : "";
+  const stageLayout = recapFigures ? " slide-stacked slide-recap-stage" : section.coursePath || section.schedule || pairedFigures || feature || summary ? " slide-stacked" : mainFigure || section.loopFigure || numbers || code || steps || examples ? " slide-split" : "";
   return `<section class="story-scene seminar-slide${section.spotlight ? " slide-dark" : ""}${quote ? " slide-quote" : ""}" id="scene-${index}" tabindex="-1" data-scene aria-labelledby="slide-title-${index}">
     <div class="slide-stage${stageLayout}">
       <div class="slide-copy"><p class="scene-label">${escape(section.label)}</p><h2 id="slide-title-${index}">${escape(section.heading)}</h2>

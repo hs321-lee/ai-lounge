@@ -268,6 +268,17 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .slide-split:has(.slide-code-example){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(1.25rem,3vw,3rem)}
 .slide-split:has(.code-template){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .seminar-deck .slide-split:has(.code-template) .slide-copy h2{font-size:clamp(2.4rem,3.6vw,4.6rem)}
+/* 7장 퀀트 순환: 제목은 줄을 나누지 않고 두 줄 그대로, 오른쪽은 계속 도는 3D 장면 */
+.slide-split:has(.slide-loop){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.seminar-deck .slide-split:has(.slide-loop) .slide-copy h2{font-size:clamp(2.3rem,3.35vw,4.3rem);white-space:pre}
+.slide-loop{min-width:0;margin:0;display:grid;gap:clamp(.5rem,1.4vh,.9rem)}
+.slide-loop .recap-stage{width:100%;max-height:min(58svh,36rem);margin-inline:auto}
+.slide-loop .recap-label{font-size:clamp(.72rem,2.9cqi,1.02rem);transition:opacity .45s ease calc(var(--order) * 70ms),translate .6s var(--story-ease-out,ease) calc(var(--order) * 70ms),background-color .35s ease,color .35s ease,scale .35s ease}
+.slide-loop .recap-label.is-active{background:var(--story-accent);color:#fffaf3;scale:1.08}
+.loop-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem)}
+.loop-contrast span{display:grid;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--story-rule);color:var(--story-muted);font-size:clamp(.9rem,1.15vw,1.12rem);line-height:1.4;word-break:keep-all}
+.loop-contrast b{color:var(--story-ink);font-weight:800}
+.loop-contrast span:last-child b{color:var(--story-accent)}
 /* 코드의 세 가지 틀: 모델·데이터·학습 루프 */
 .slide-emphasis{margin:1.15rem 0 0;font-size:clamp(1.3rem,2.1vw,2.15rem);font-weight:850;line-height:1.35;letter-spacing:-.035em;word-break:keep-all}
 .slide-emphasis mark{padding:0 .1em;background:linear-gradient(transparent 56%,oklch(78% 0.15 72 / .6) 56%) 0 0/100% 100% no-repeat;color:var(--story-ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -433,6 +444,9 @@ html:has(.seminar-deck){scroll-behavior:auto}
   .seminar-deck .story-cover h1,.seminar-deck .slide-copy h2{font-size:clamp(2.35rem,8vw,3.8rem)}
   .seminar-deck .slide-split h2{font-size:clamp(2.25rem,6.6vw,3.2rem)}
   .seminar-deck .slide-copy h2{white-space:normal}
+  .seminar-deck .slide-split:has(.slide-loop) .slide-copy h2{font-size:clamp(2rem,8.2vw,3.2rem);white-space:pre}
+  .slide-split:has(.slide-loop){grid-template-columns:minmax(0,1fr)}
+  .slide-loop .recap-label{font-size:clamp(.6rem,3.3cqi,.8rem);padding:.24em .55em}
   .slide-split,.slide-split:has(.slide-code-example){grid-template-columns:minmax(0,1fr);gap:1.3rem}
   .slide-schedule,.slide-calendar-later,.slide-figure-pair .scene-gallery.count-2{grid-template-columns:minmax(0,1fr)}
   .slide-calendar .calendar-dates td,.slide-calendar-later .slide-calendar .calendar-dates td{height:1.25rem}
@@ -591,6 +605,8 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .slide-dark.is-current .slide-copy>:not(.scene-label,h2){animation-delay:.85s}
 .motion-ready .slide-dark.is-current .slide-copy>.slide-takeaway{animation-delay:1.2s}
 .motion-ready .is-current .slide-numbers-figure{animation:m-rise .6s var(--m-ease) 1s both}
+.motion-ready .is-current .loop-contrast span{animation:m-rise .6s var(--m-ease) calc(1.1s + var(--n,0) * .15s) both}
+.motion-ready .is-current .loop-contrast span+span{--n:1}
 /* 마무리 한 장 정리: 다섯 영역이 왼쪽부터, 개념 칩이 이어서, 마지막에 느낀 점 세 가지 */
 .motion-ready .is-current .summary-areas>li{animation:m-rise .5s var(--m-ease) calc(.3s + var(--g) * .1s) both}
 /* 마무리 장: ① 장 전체에 흩어져 떠다니던 칩이 ② 곡선을 그리며 제자리로 날아와 착지하고, 병처럼 칸에 빛이 차오름

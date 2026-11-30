@@ -289,6 +289,32 @@ for (const post of data.posts) {
         }
       }
       if (section.spotlight !== undefined) assert.equal(typeof section.spotlight, "boolean");
+      if (section.loopFigure !== undefined) {
+        // 계속 도는 3D 순환 장면: 정지 그림·GLB·라벨 기준점·순환 길이·정지 프레임을 확인합니다.
+        const { diagram, alt, model, contrast } = section.loopFigure;
+        assert.match(diagram, /^[a-z]+$/, `${post.id}: 순환 장면 이름`);
+        requiredText(alt, `${post.id}: 순환 장면 대체 텍스트`);
+        assert.equal(model?.loop, "cycle", `${post.id}: 순환 장면은 loop: cycle`);
+        assert.equal(model.still, `assets/ai-specialist/recap-3d-${diagram}.webp`, `${post.id}: 순환 정지 그림 경로`);
+        assert.equal(model.glb, `assets/ai-specialist/recap-3d-${diagram}.glb`, `${post.id}: 순환 GLB 경로`);
+        for (const key of ["width", "height", "stillFrame"]) assert.ok(Number.isInteger(model[key]) && model[key] > 0, `${post.id}: 순환 ${key}`);
+        const glb = await readFile(new URL(`../${model.glb}`, import.meta.url));
+        assert.equal(glb.toString("latin1", 0, 4), "glTF", `${post.id}: 순환 GLB 형식 아님`);
+        assert.ok((await readFile(new URL(`../${model.still}`, import.meta.url))).length > 0, `${post.id}: 빈 순환 정지 그림`);
+        const glbJson = JSON.parse(glb.toString("utf8", 20, 20 + glb.readUInt32LE(12)));
+        const glbNodes = new Set(glbJson.nodes.map(node => node.name));
+        assert.ok(glbJson.animations?.length && glbJson.cameras?.length, `${post.id}: 순환 GLB 애니메이션·카메라 필요`);
+        assert.ok(Array.isArray(model.labels) && model.labels.length, `${post.id}: 순환 라벨 필요`);
+        for (const label of model.labels) {
+          requiredText(label.text, `${post.id}: 순환 라벨 문구`);
+          assert.ok(glbNodes.has(`anchor_${label.anchor}`), `${post.id}: ${model.glb}에 anchor_${label.anchor} 없음`);
+          assert.ok(["key", "plain", "quiet"].includes(label.tone), `${post.id}: 순환 라벨 종류 ${label.tone}`);
+          for (const axis of ["x", "y"]) assert.ok(Number.isFinite(label[axis]) && label[axis] >= 0 && label[axis] <= 100, `${post.id}: 순환 라벨 ${axis} 범위`);
+        }
+        assert.ok(Array.isArray(contrast) && contrast.length === 2, `${post.id}: 대비 두 칸 필요`);
+        for (const item of contrast) { requiredText(item.label, `${post.id}: 대비 이름`); requiredText(item.text, `${post.id}: 대비 내용`); }
+        assert.equal(section.stats, undefined, `${post.id}: 순환 장면과 실습 숫자를 함께 두지 않음`);
+      }
       if (section.statsCaption !== undefined) {
         requiredText(section.statsCaption, `${post.id}: 실습 그림 설명`);
         assert.equal(section.stats?.length, 2, `${post.id}: 실습의 입력과 결과 필요`);

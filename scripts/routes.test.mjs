@@ -221,15 +221,18 @@ test("12월 교육 소개는 시작 화면과 함께 보기 목록에서 발표 
   assert.match(environment, /문맥에서 관련 있는 단어에 더 큰 비중을 줍니다\./);
   assert.match(environment, /class="slide-gallery-links">\s*<a[^>]+data-lecture-link href="#monthly\/2026-12\/lecture-slides">강의 슬라이드 18장<\/a>\s*<a[^>]+data-recap-link href="#monthly\/2026-12\/illustrated-recaps">실습 복습 그림<\/a>/);
   assert.doesNotMatch(december.main.innerHTML, /어텐션을 코드 흐름으로|영화 추천을 듣다가|개발 과정 핵심 개념/);
-  assert.match(series, /과거 50거래일/);
-  assert.match(series, /다음 날 시가/);
   assert.match(series, /예측 모델 하나로는\s+퀀트를 이기기 어렵다/);
   assert.match(series, /퀀트 트레이더들은 시장에 맞춰 거래 알고리즘을 매일 고도화합니다/);
   assert.match(series, /그 전략이 시장 흐름을 다시 바꾸니/);
   assert.match(series, /KDD 주가 예측 논문의 성과는 고정된 데이터에서 확인한 결과/);
-  assert.match(series, /<figcaption>수업에서 해 본 예측<\/figcaption>/);
+  // 오른쪽은 실습 숫자 대신 교수님 설명(고도화 → 시장 변화 → 힘을 잃음)을 도는 3D 순환 장면으로 보여 줍니다.
+  assert.doesNotMatch(series, /과거 50거래일|다음 날 시가|수업에서 해 본 예측|slide-dark/);
+  assert.match(series, /class="slide-loop"/);
+  assert.match(series, /data-glb="assets\/ai-specialist\/recap-3d-market\.glb" data-loop="cycle" data-still-frame="104"/);
+  assert.deepEqual([...series.matchAll(/data-anchor="(s[123])"[^>]*>([^<]+)</g)].map(([, anchor, text]) => `${anchor}:${text}`), ["s1:① 알고리즘 고도화", "s2:② 시장 흐름 변화", "s3:③ 좋던 전략도 힘을 잃음"]);
+  assert.match(series, /<b>논문 성과<\/b>고정된 데이터에서 확인/);
   assert.doesNotMatch(series, /<blockquote>/);
-  assert.match(december.main.innerHTML, /ts_solution\.ipynb/);
+  assert.doesNotMatch(december.main.innerHTML, /ts_solution\.ipynb/);
   assert.match(closing, /개발 과정 한 장 정리/);
   assert.match(closing, /2년 전엔 전체 흐름을 훑었고, 이번엔 핵심 개념을 코드로 다시 봤습니다/);
   assert.deepEqual([...closing.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, label]) => label), ["LLM", "Vision", "온디바이스", "Data", "RAG"]);
