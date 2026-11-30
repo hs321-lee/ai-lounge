@@ -128,6 +128,29 @@ for (const post of data.posts) {
       recapHashes.set(hash, item.src);
     }
   }
+  if (post.lectureSlides !== undefined) {
+    assert.equal(post.presentation, "slides", `${post.id}: 강의 슬라이드는 월간 발표 전용`);
+    assert.ok(Array.isArray(post.lectureSlides) && post.lectureSlides.length, `${post.id}: 강의 날짜 필요`);
+    assert.equal(post.sections.filter(section => section.lectureLink).length, 1, `${post.id}: 강의 링크는 한 장에 표시`);
+    const slideFiles = new Set();
+    let previousDate = "";
+    for (const day of post.lectureSlides) {
+      validDate(day.date, `${post.id}: 강의 날짜`);
+      assert.ok(day.date > previousDate, `${post.id}: 강의 날짜는 오름차순이며 중복되지 않아야 함`);
+      previousDate = day.date;
+      requiredText(day.subject, `${post.id}: 과목`);
+      requiredText(day.heading, `${post.id}: 강의 제목`);
+      assert.ok(Array.isArray(day.slides) && day.slides.length === 2, `${post.id}: 날짜별 강의 슬라이드 2장 필요`);
+      for (const slide of day.slides) {
+        assert.match(slide.src, /^assets\/lecture-slides\/[a-z0-9-]+\.webp$/);
+        assert.ok(!slideFiles.has(slide.src), `${post.id}: 중복 강의 슬라이드 ${slide.src}`);
+        slideFiles.add(slide.src);
+        for (const key of ["alt", "caption", "description", "source"]) requiredText(slide[key], `${post.id}: 강의 슬라이드 ${key}`);
+        for (const key of ["width", "height"]) assert.ok(Number.isInteger(slide[key]) && slide[key] > 0, `${post.id}: 강의 슬라이드 ${key} 필요`);
+        assert.ok((await readFile(new URL(`../${slide.src}`, import.meta.url))).length > 0, `${post.id}: 빈 강의 슬라이드`);
+      }
+    }
+  }
   if (post.coverBenefits !== undefined) {
     assert.equal(post.presentation, "slides", `${post.id}: 인증 혜택은 슬라이드 표지 전용`);
     const {title, items, note} = post.coverBenefits;
@@ -277,6 +300,10 @@ for (const post of data.posts) {
       if (section.recapLink !== undefined) {
         requiredText(section.recapLink, `${post.id}: 복습 그림 링크 이름`);
         assert.ok(post.illustratedRecaps?.length, `${post.id}: 복습 그림 링크의 자료 필요`);
+      }
+      if (section.lectureLink !== undefined) {
+        requiredText(section.lectureLink, `${post.id}: 강의 슬라이드 링크 이름`);
+        assert.ok(post.lectureSlides?.length, `${post.id}: 강의 링크의 슬라이드 필요`);
       }
       if (section.linkLabel !== undefined) {
         requiredText(section.linkLabel, `${post.id}: 자료 링크 이름`);

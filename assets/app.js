@@ -15,7 +15,7 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({"&":"&a
 const safeUrl = value => { try { const url = new URL(value); return url.protocol === "https:" ? escape(url.href) : "#"; } catch { return "#"; } };
 let monthlyMotionCleanup = () => {};
 let editorialMotionCleanup = () => {};
-let activeRecapIssue;
+let activeGalleryIssue;
 function renderGallery(list, sectionIndex, startIndex = 0) {
   return `<div class="scene-gallery count-${Math.min(list.length,3)}">${list.map((media,mediaIndex)=>`<figure class="story-media"><a class="story-media-open" href="${escape(media.src)}" data-media="${sectionIndex}-${startIndex + mediaIndex}" target="_blank" rel="noopener" aria-label="${escape(media.alt)} · 크게 보기"><img src="${escape(media.src)}" width="${media.width}" height="${media.height}" alt="${escape(media.alt)}" loading="${sectionIndex<2 ? "eager" : "lazy"}" decoding="async"><span class="story-zoom-hint" aria-hidden="true">크게 보기 ↗</span></a><figcaption>${escape(media.caption)}</figcaption></figure>`).join("")}</div>`;
 }
@@ -189,7 +189,10 @@ function renderSeminarSlide(section, index, issue) {
     <div class="slide-stage${stageLayout}">
       <div class="slide-copy"><p class="scene-label">${escape(section.label)}</p><h2 id="slide-title-${index}">${escape(section.heading)}</h2>
         ${section.body && !section.schedule ? `<p class="slide-body">${escape(section.body)}</p>` : ""}
-        ${section.recapLink ? `<a class="slide-resource" data-recap-link href="${illustratedRecapLink(issue)}">${escape(section.recapLink)} →</a>` : ""}
+        ${section.lectureLink || section.recapLink ? `<div class="slide-gallery-links">
+          ${section.lectureLink ? `<a class="slide-resource" data-lecture-link href="${monthlyIssueLink(issue)}/lecture-slides">${escape(section.lectureLink)}</a>` : ""}
+          ${section.recapLink ? `<a class="slide-resource" data-recap-link href="${illustratedRecapLink(issue)}">${escape(section.recapLink)}</a>` : ""}
+        </div>` : ""}
         ${section.linkLabel ? `<a class="slide-resource" href="${safeUrl(section.url)}" target="_blank" rel="noopener">${escape(section.linkLabel)} ↗</a>` : ""}
         ${quote ? `<figure class="instructor-quote"><blockquote>“${escape(quote.text)}”</blockquote><figcaption>${escape(quote.attribution)}</figcaption></figure>` : ""}
         ${section.takeaway && !section.schedule ? `<p class="slide-takeaway">${escape(section.takeaway)}</p>` : ""}
@@ -248,8 +251,9 @@ function renderNewsRecap(recap) {
     <div class="recap-entries">${entries}</div>
     <p>${escape(recap.prompt)}</p></details>` : "";
 }
-function renderStoryViewer() {
-  return `<dialog class="story-viewer" aria-labelledby="screen-viewer-title"><div class="story-viewer-bar"><h2 id="screen-viewer-title">화면 크게 보기</h2><button type="button" data-viewer-close autofocus>닫기 ×</button></div><img class="story-viewer-image" alt=""></dialog>`;
+function renderStoryViewer(browse = false) {
+  const controls = browse ? `<div class="story-viewer-controls"><button type="button" data-viewer-prev>이전</button><p data-viewer-source aria-live="polite"></p><button type="button" data-viewer-next>다음</button></div>` : "";
+  return `<dialog class="story-viewer" aria-labelledby="screen-viewer-title"><div class="story-viewer-bar"><h2 id="screen-viewer-title">화면 크게 보기</h2><button type="button" data-viewer-close autofocus>닫기 ×</button></div><img class="story-viewer-image" alt="">${controls}</dialog>`;
 }
 function illustratedRecapLink(issue) {
   return `#monthly/${issue.date.slice(0,7)}/illustrated-recaps`;
@@ -313,6 +317,45 @@ function renderIllustratedRecaps(issue) {
   const disposeMedia = window.MonthlyMedia?.mount(main, [{ media: items }]) || (() => {});
   const disposeGrid = mountRecapGrid(main.querySelector(".recap-grid"));
   monthlyMotionCleanup = () => { disposeGrid(); disposeMedia(); };
+}
+function renderLectureSlides(issue) {
+  const { lectureSlides: days } = issue;
+  const back = monthlyIssueLink(issue);
+  const dayLabel = date => `${Number(date.slice(5,7))}월 ${Number(date.slice(8))}일`;
+  const slideCount = days.reduce((count, day) => count + day.slides.length, 0);
+  let slideIndex = 0;
+  document.title = `${days.length}일의 강의 슬라이드 — AI 라운지`;
+  main.innerHTML = `<article class="illustrated-recaps lecture-slides">
+    <header class="recap-page-heading">
+      <a class="recap-page-back" href="${back}">← 발표 자료로 돌아가기</a>
+      <h1>${days.length}일의 강의 슬라이드</h1>
+      <p>${escape(dayLabel(days[0].date))}~${escape(dayLabel(days.at(-1).date))} · ${slideCount}장</p>
+    </header>
+    <nav class="lecture-date-nav" aria-label="날짜별 강의 보기">${days.map(({date, subject}) => `<button type="button" data-scroll="lecture-${escape(date)}">${escape(date.slice(5).replace("-", "."))} ${escape(subject)}</button>`).join("")}</nav>
+    ${days.map(({date, subject, heading, slides}, dayIndex) => `<section class="lecture-day" id="lecture-${escape(date)}" tabindex="-1" aria-labelledby="lecture-title-${escape(date)}">
+      <p><time datetime="${escape(date)}">${escape(dayLabel(date))}</time> <span>· ${escape(subject)}</span></p>
+      <h2 id="lecture-title-${escape(date)}">${escape(heading)}</h2>
+      <div class="lecture-slide-grid">${slides.map(slide => `<figure class="recap-grid-card">
+        <a href="${escape(slide.src)}" data-media="0-${slideIndex++}" target="_blank" rel="noopener" aria-label="${escape(slide.caption)} · 크게 보기">
+          <img src="${escape(slide.src)}" width="${slide.width}" height="${slide.height}" alt="${escape(slide.alt)}" loading="${dayIndex === 0 ? "eager" : "lazy"}" decoding="async">
+        </a>
+        <figcaption><strong>${escape(slide.caption)}</strong><p>${escape(slide.description)}</p></figcaption>
+      </figure>`).join("")}</div>
+    </section>`).join("")}
+    <p class="recap-page-end"><a class="recap-page-back" href="${back}">← 발표 자료로 돌아가기</a></p>
+  </article>${renderStoryViewer(true)}`;
+  const disposeMedia = window.MonthlyMedia?.mount(main, [{ media: days.flatMap(day => day.slides) }]) || (() => {});
+  monthlyMotionCleanup = disposeMedia;
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .12 });
+  main.querySelectorAll(".lecture-day").forEach(day => observer.observe(day));
+  monthlyMotionCleanup = () => { observer.disconnect(); disposeMedia(); };
 }
 function renderIssue(issue) {
   document.title = `${issue.title} — AI 라운지`;
@@ -613,13 +656,14 @@ function route() {
     try { const id=decodeURIComponent(hash.slice(5)); selected=issues.find(item=>item.id===id)||dailyReports.find(item=>item.id===id)||guides.find(item=>item.id===id); } catch {}
   }
   const monthPath = hash.startsWith("monthly/");
-  const monthMatch = /^monthly\/(\d{4}-(?:0[1-9]|1[0-2]))(?:\/(illustrated-recaps))?$/.exec(hash);
-  const wantsRecaps = Boolean(monthMatch?.[2]);
+  const monthMatch = /^monthly\/(\d{4}-(?:0[1-9]|1[0-2]))(?:\/(illustrated-recaps|lecture-slides))?$/.exec(hash);
+  const gallery = monthMatch?.[2];
+  const galleryKey = gallery === "lecture-slides" ? "lectureSlides" : "illustratedRecaps";
   const issue = selected?.type === "monthly" ? selected : monthMatch
-    ? issues.find(item => item.date.startsWith(monthMatch[1]) && (!wantsRecaps || item.illustratedRecaps))
+    ? issues.find(item => item.date.startsWith(monthMatch[1]) && (!gallery || item[galleryKey]?.length))
     : undefined;
-  const returnToSlide = !wantsRecaps && issue && issue === activeRecapIssue;
-  activeRecapIssue = wantsRecaps ? issue : undefined;
+  const returnToSlide = !gallery && issue && issue === activeGalleryIssue;
+  activeGalleryIssue = gallery ? issue : undefined;
   const dailyPath = hash.startsWith("daily/");
   const dailyMatch = dailyPath ? /^daily\/(\d{4}-(?:0[1-9]|1[0-2]))(?:\/(0[1-9]|[12]\d|3[01]))?$/.exec(hash) : null;
   const recent = recentDailyRange();
@@ -628,17 +672,18 @@ function route() {
   const daily = dailyPath ? dailyMatch ? dailyMatch[2] ? context.reports.find(item => item.date === `${dailyMatch[1]}-${dailyMatch[2]}`) : context.reports[0] : undefined : selected || context.reports[0];
   const monthly = hash === "monthly" || monthPath || selected?.type === "monthly";
   const view = monthly ? "monthly" : hash === "library" || selected?.type === "guide" ? "library" : hash === "daily" || dailyPath || selected?.type === "daily" ? "daily" : "home";
-  setView(view, Boolean(issue) && !wantsRecaps);
+  setView(view, Boolean(issue) && !gallery);
   if (view === "home") renderHome();
   else if (hash === "library") renderLibrary();
   else if (selected?.type === "guide") renderGuide(selected);
   else if (hash === "monthly") renderMonthlyArchive();
-  else if (activeRecapIssue) renderIllustratedRecaps(activeRecapIssue);
+  else if (issue && gallery === "lecture-slides") renderLectureSlides(issue);
+  else if (issue && gallery === "illustrated-recaps") renderIllustratedRecaps(issue);
   else if (issue) renderIssue(issue);
   else if (monthly) renderMissingMonth();
   else renderDaily(daily, context, dailyPath && !daily);
   if (!issue) editorialMotionCleanup = mountEditorialMotion();
-  if (returnToSlide) return main.querySelector("[data-recap-link]")?.closest("[data-scene]");
+  if (returnToSlide) return main.querySelector("[data-lecture-link], [data-recap-link]")?.closest("[data-scene]");
 }
 fetch("data/posts.json", { cache: "no-cache" }).then(response=>{if(!response.ok) throw new Error("Content unavailable");return response.json();}).then(data=>{
   // Daily reading and monthly presentations are independent views, sharing one content source.
