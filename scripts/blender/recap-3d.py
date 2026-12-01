@@ -569,10 +569,66 @@ def build_market():
     active = {name: [[STATION_FRAME[name] + lap - 4, STATION_FRAME[name] + lap + 40] for lap in (0, MARKET_LAP)] for name in STATIONS}
     return floor_and_lights(target=(0.95, 0.6, 0.4), cam_loc=(1.6, -10.6, 5.2), lens=42), active
 
+# ============================================================== 5. 코드 지도(코드 브레인 인사이트)
+# 실제 코드가 아닌 구조 예시입니다. 가운데 '바꿀 파일'에서 import하는 파일을 거꾸로 따라가
+# hop마다 영향 범위가 퍼지고(What), 같은 노드에 커밋·PR·설계 문서 카드가 이어집니다(Why).
+# 노드 수·연결은 고정 시드로 정해 매번 같은 그림이 나옵니다.
+def build_codebrain():
+    import random
+    rnd = random.Random(20261031)
+    center = rounded_box("changed", (0.62, 0.62, 0.95), (0, 0, 0), M["orange"], 0.12)
+    pop(center, 1, 16)
+    rings = [(1.75, 7, M["orange_deep"], 0.55), (3.05, 12, M["amber"], 0.4), (4.3, 17, M["beige"], 0.28)]
+    prev = [(0.0, Vector((0, 0, 0)))]
+    for hop, (r, count, material, h) in enumerate(rings, start=1):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.012, major_segments=160, minor_segments=8)
+        guide = bpy.context.active_object
+        guide.name = f"ring{hop}"
+        guide.data.materials.append(M["line"])
+        pop(guide, 6 + hop * 14, 14)
+        cur = []
+        for i in range(count):
+            a = 2 * math.pi * (i + 0.5 * (hop % 2)) / count + rnd.uniform(-0.08, 0.08)
+            p = Vector((r * math.cos(a), r * math.sin(a), 0))
+            missing = hop == 3 and i == 4
+            node = rounded_box(f"h{hop}n{i}", (0.34, 0.34, h), p, M["muted"] if missing else material, 0.07)
+            pop(node, 12 + hop * 14 + i, 10)
+            # 가장 가까운 각도의 이전 hop 노드와 잇습니다(BFS 트리).
+            pa, pp = min(prev, key=lambda q: abs(math.atan2(math.sin(q[0] - a), math.cos(q[0] - a))))
+            mid = (p + pp) / 2 + Vector((0, 0, 0.35 + 0.1 * hop))
+            edge = tube(f"e{hop}_{i}", [tuple(pp + Vector((0, 0, 0.18))), tuple(mid), tuple(p + Vector((0, 0, 0.18)))],
+                        0.028, M["orange_deep"] if hop == 1 else M["muted"] if missing else M["line"])
+            draw(edge, 8 + hop * 14 + i, 10)
+            if missing:
+                label("unresolved", tuple(p + Vector((0, 0, h + 0.3))))  # 못 찾은 연결도 기록(짙은 노드)
+            cur.append((a, p))
+        prev = cur
+        label(f"hop{hop}", (r * math.cos(math.radians(-62)), r * math.sin(math.radians(-62)) - 0.25, 0.02))
+    # Why: 같은 Symbol ID에 이어진 커밋·PR·설계 문서
+    base = Vector((6.4, 0.9, 0.0))
+    kinds = [M["orange_deep"], M["amber"], M["amber"]]
+    for k, tag in enumerate(kinds):
+        loc = base + Vector((k * 0.55, k * 0.75, 0))
+        card = rounded_box(f"why{k}", (1.55, 0.12, 1.95), loc, M["paper"], 0.08)
+        card.rotation_euler = (0, 0, math.radians(-12))
+        pop(card, 84 + k * 5, 14)
+        chip = rounded_box(f"why{k}_tag", (0.5, 0.05, 0.18), (0, 0, 0), tag, 0.05)
+        chip.parent = card
+        chip.location = (-0.38, -0.08, 1.6)
+        for j, ln in enumerate((1.1, 0.9, 1.15, 0.6)):
+            bar = rounded_box(f"why{k}_l{j}", (ln, 0.04, 0.09), (0, 0, 0), M["line"], 0.03)
+            bar.parent = card
+            bar.location = (-0.12 - (1.15 - ln) / 2, -0.08, 1.22 - j * 0.26)
+    arrow("symbol_link", [(0.3, -0.1, 1.05), (2.6, -0.6, 2.9), (4.9, 0.2, 2.2), (5.55, 0.6, 1.35)], M["orange_deep"], 74, 18, 0.05)
+    label("changed", (0, 0, 1.55))
+    label("why", tuple(base + Vector((0.55, 0.75, 2.45))))
+    label("link", (2.75, -0.6, 3.25))
+    return floor_and_lights(target=(1.7, 0.4, 0.4), cam_loc=(1.7, -12.4, 8.6), lens=38)
+
 if SCENE == "market":
     FRAMES = MARKET_LAP * 2
     scene.frame_end = FRAMES
-cam = {"attention": build_attention, "quantization": build_quantization, "rag": build_rag, "market": build_market}[SCENE]()
+cam = {"attention": build_attention, "quantization": build_quantization, "rag": build_rag, "market": build_market, "codebrain": build_codebrain}[SCENE]()
 ACTIVE = {}
 if isinstance(cam, tuple):
     cam, ACTIVE = cam
