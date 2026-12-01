@@ -5274,15 +5274,15 @@
           "url": "https://claudecode-lecture.vercel.app/Part5-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9A%A9_%EC%84%B8%EC%BB%A8%EB%93%9C%EB%B8%8C%EB%A0%88%EC%9D%B8_%EA%B5%AC%EC%B6%95/slides/index.html#27"
         }
       ],
-      "sourceNote": "실밸개발자 채널에 공개된 ‘세컨드 브레인 + Eval’ 무료 세미나(2026년 10월 31일) 영상을 직접 보고 녹음·전사한 내용, 같은 발표자(하재상)의 ‘실리콘밸리 바이브코딩’ Part 5 ‘에이전트를 위한 DB’ 강의 슬라이드, 발표자가 공개한 second-brain-eval-kit 저장소(MIT 라이선스)의 codebase-brain 스킬 README·SKILL.md와 프롬프트 기록을 바탕으로 AI 라운지가 작성한 요약입니다. 394개·9 hop·커밋 수·PR 수 같은 숫자는 발표자의 예시 서비스 저장소 한 곳에서 얻은 값이며, 일반적인 성능으로 제시하지 않습니다. 세미나 측정에서 스킬 유무의 차이는 검출되지 않았다는 점도 강의 자료 그대로 옮겼습니다. 강의 슬라이드는 재게시하지 않고 해당 장의 링크만 남깁니다. 세미나의 Eval 부분, 강의의 구현 세부(스키마·역할 SQL·API 수집 규칙)와 숙제 단계(P4–P6), 강의 홍보는 이 글에서 다루지 않았습니다. 요약 그림의 코드 지도는 실제 코드가 아닌 구조 예시로, Blender 4.5 LTS로 렌더링하고 글자는 웹 글꼴로 얹었습니다. ‘코드 구조로 적용’의 순서는 AI 라운지의 활용 제안이며 실행 결과가 아닙니다.",
+      "sourceNote": "실밸개발자 채널에 공개된 ‘세컨드 브레인 + Eval’ 무료 세미나(2026년 10월 31일) 영상을 직접 보고 녹음·전사한 내용, 같은 발표자(하재상)의 ‘실리콘밸리 바이브코딩’ Part 5 ‘에이전트를 위한 DB’ 강의 슬라이드, 발표자가 공개한 second-brain-eval-kit 저장소(MIT 라이선스)의 codebase-brain 스킬 README·SKILL.md와 프롬프트 기록을 바탕으로 AI 라운지가 작성한 요약입니다. 394개·9 hop·커밋 수·PR 수 같은 숫자는 발표자의 예시 서비스 저장소 한 곳에서 얻은 값이며, 일반적인 성능으로 제시하지 않습니다. 세미나 측정에서 스킬 유무의 차이는 검출되지 않았다는 점도 강의 자료 그대로 옮겼습니다. 강의 슬라이드는 재게시하지 않고 해당 장의 링크만 남깁니다. 세미나의 Eval 부분, 강의의 구현 세부(스키마·역할 SQL·API 수집 규칙)와 숙제 단계(P4–P6), 강의 홍보는 이 글에서 다루지 않았습니다. 요약 그림의 코드 지도는 실제 코드가 아닌 구조 예시입니다. 목록 표지는 강의 슬라이드 첫 장의 축소본입니다. ‘코드 구조로 적용’의 순서는 AI 라운지의 활용 제안이며 실행 결과가 아닙니다.",
       "sources": [
-        {
-          "title": "실밸개발자 · 세컨드 브레인 + Eval 무료 세미나 풀버전 (YouTube, 2026.10.31)",
-          "url": "https://youtu.be/AyKq4zFfrlc"
-        },
         {
           "title": "하재상 · 실리콘밸리 바이브코딩 Part 5 · 에이전트를 위한 DB (강의 슬라이드)",
           "url": "https://claudecode-lecture.vercel.app/Part5-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9A%A9_%EC%84%B8%EC%BB%A8%EB%93%9C%EB%B8%8C%EB%A0%88%EC%9D%B8_%EA%B5%AC%EC%B6%95/slides/index.html"
+        },
+        {
+          "title": "실밸개발자 · 세컨드 브레인 + Eval 무료 세미나 풀버전 (YouTube, 2026.10.31)",
+          "url": "https://youtu.be/AyKq4zFfrlc"
         },
         {
           "title": "second-brain-eval-kit · codebase-brain 스킬",
@@ -5297,12 +5297,17 @@
         "src": "assets/insights/codebase-brain-2026-12-01.webp",
         "alt": "코드 브레인 요약: 바꿀 파일에서 hop마다 퍼지는 코드 지도와 커밋·PR·설계 문서 카드를 잇는 3D 구조 예시, 지도(What)·기억(Why)·신선도(Fresh) 세 키워드, 그리고 grep을 대체하지 않고 grep이 못 가는 곳을 메운다는 원칙.",
         "width": 1122,
-        "height": 1821,
-        "caption": "세컨드 브레인 세미나·강의의 세 키워드를 정리한 개인 요약 · 코드 지도는 실제 코드가 아닌 구조 예시(Blender 렌더링)"
+        "height": 1791,
+        "caption": "세컨드 브레인 세미나·강의의 세 키워드를 정리한 개인 요약 · 코드 지도는 실제 코드가 아닌 구조 예시"
       },
       "sourcePreview": {
-        "title": "세컨드 브레인 + Eval 무료 세미나",
-        "byline": "실밸개발자 · 2026.10.31 공개 세미나"
+        "title": "에이전트를 위한 DB",
+        "byline": "하재상 · 실리콘밸리 바이브코딩 Part 5 강의",
+        "src": "assets/sources/second-brain-db-cover.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "강의 슬라이드의 실제 첫 장: 실리콘밸리 바이브코딩 Part 5, 에이전트를 위한 DB, 코드베이스와 지난 결정을 AI가 스스로 찾아 읽는 개발자용 세컨브레인",
+        "caption": "원자료 표지 축소본 · 하재상, 실리콘밸리 바이브코딩 Part 5 강의 슬라이드 · 원문에서 보기"
       }
     },
     {

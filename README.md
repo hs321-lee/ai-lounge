@@ -120,8 +120,6 @@ Node.js 20 이상에서 JavaScript 문법과 콘텐츠의 필수 필드·중복 
 # 웹용 GLB(모델 + 애니메이션 + 라벨 기준점 + 곡선 경로)와 대체용 정지 그림·라벨 좌표
 blender -b -P scripts/blender/recap-3d.py -- --scene attention --mode glb --out assets/ai-specialist
 blender -b -P scripts/blender/recap-3d.py -- --scene attention --mode still --out OUT
-# 코드 브레인 인사이트 요약 그림의 코드 지도(구조 예시) 정지 그림과 라벨 좌표
-blender -b -P scripts/blender/recap-3d.py -- --scene codebrain --mode still --out OUT
 ```
 
 발표의 모든 장은 들어올 때마다 그 장의 모션을 한 번(약 1–1.5초) 재생합니다(`assets/monthly-motion.js`가 지금 장에 `is-current`를 붙이고, `assets/style.css`의 ‘슬라이드 전환’이 움직임을 정의). 문구는 바꾸지 않으며 반복·회전·가로 밀기는 쓰지 않습니다. 표지는 제목 글자와 도형, 과정 3단계는 위쪽 선, 일정은 날짜 순 막대, 숫자 장은 굵기와 밑줄, 코드 장은 형광펜, 어두운 장은 바탕 전환, 마무리 한 장 정리는 다섯 영역 → 개념 → 느낀 점 순서로 나타납니다. 모션 감소 설정에서는 모두 처음부터 보입니다.
