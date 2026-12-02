@@ -5223,7 +5223,7 @@
       "title": "에이전트에게 코드 지도와 기억을 주기",
       "sourceLabel": "세컨드 브레인 세미나·강의 · 코드 브레인",
       "sourceMonth": "2026-10",
-      "summary": "에이전트는 어제 찾은 것을 오늘 기억하지 못합니다. 세컨드 브레인 세미나와 강의에서 지도·기억·신선도 세 키워드를 골라 정리했습니다.",
+      "summary": "에이전트는 어제 찾은 것을 오늘 기억하지 못합니다. 세컨드 브레인 세미나와 강의의 핵심을 장면 다섯 개로 정리했습니다.",
       "author": "AI 라운지",
       "tags": [
         "세컨드 브레인",
@@ -5238,33 +5238,64 @@
       ],
       "sections": [
         {
-          "label": "키워드 1 · 지도",
-          "heading": "1. 매번 검색하지 말고, 지도를 줍니다",
-          "body": "스킬 없는 에이전트도 영향받는 파일을 찾긴 찾지만, 매번 검색 스크립트를 처음부터 새로 짭니다. 지도는 파일·함수를 역으로, import·호출을 노선으로 보고 바꿀 파일에서 거꾸로 따라갑니다. LLM이 아니라 컴파일러가 그리므로 매번 같은 답이 나옵니다.",
-          "takeaway": "‘영향받을 수 있음’은 깨진다는 증거가 아니라 확인할 후보 목록입니다.",
-          "url": "https://github.com/jha0313/second-brain-eval-kit/tree/main/skills/codebase-brain"
+          "label": "문제",
+          "heading": "같은 질문, 매번 처음부터",
+          "body": "같은 요청을 세 번 시키면 에이전트는 검색 스크립트를 세 번 새로 짭니다.",
+          "scene": {
+            "art": "assets/insights/codebase-brain-2026-12-01-scene-1.svg",
+            "still": "assets/insights/codebase-brain-2026-12-01-scene-1.webp",
+            "alt": "같은 질문을 세 번 실행할 때마다 에이전트가 grep과 import 추적 스크립트를 처음부터 새로 작성하는 장면. 결과는 394, 394, 391개.",
+            "width": 1200,
+            "height": 720
+          }
         },
         {
-          "label": "키워드 2 · 기억",
-          "heading": "2. 지도에 없는 ‘왜’는 기억에서 찾습니다",
-          "body": "이유는 대부분 repo 밖의 PR·리뷰·이슈에 있습니다. 기억은 이를 지우지 않고 덧쓰며, 지도와 같은 이름(경로#이름)으로 연결합니다. 읽을 때는 색인 → 문서 → 원문 순서로 고른 것만 엽니다.",
-          "takeaway": "CLAUDE.md는 책상 위 메모, 기억은 도서관입니다. 메모는 짧게 두고 도서관을 가리킵니다.",
-          "url": "https://claudecode-lecture.vercel.app/Part5-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9A%A9_%EC%84%B8%EC%BB%A8%EB%93%9C%EB%B8%8C%EB%A0%88%EC%9D%B8_%EA%B5%AC%EC%B6%95/slides/index.html#21"
+          "label": "지도",
+          "heading": "영향 범위를 hop별로 찾습니다",
+          "body": "컴파일러가 그린 import·호출 지도를 거꾸로 따라갑니다. 매번 같은 답이 나옵니다.",
+          "scene": {
+            "art": "assets/insights/codebase-brain-2026-12-01-scene-2.svg",
+            "still": "assets/insights/codebase-brain-2026-12-01-scene-2.webp",
+            "alt": "바꿀 파일에서 1·2·3 hop으로 퍼지는 코드 지도와, 1 hop 60개에서 9 hop 394개까지 늘어나는 영향 범위 표. 못 찾은 연결은 따로 표시.",
+            "width": 1200,
+            "height": 720
+          }
         },
         {
-          "label": "키워드 3 · 신선도",
-          "heading": "3. 낡은 지도는 grep보다 나쁩니다",
-          "body": "낡은 지도는 자신 있게 틀린 답을 냅니다. 그래서 답마다 기준 커밋과 찾은 범위를 붙이고, 갱신과 쓰기는 CI 한 곳에서만 합니다. 낡았으면 그렇게 표시하고 grep으로 돌아갑니다.",
-          "takeaway": "맥락은 많이 주는 것보다 정직하게 주는 것이 중요합니다.",
-          "url": "https://claudecode-lecture.vercel.app/Part5-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9A%A9_%EC%84%B8%EC%BB%A8%EB%93%9C%EB%B8%8C%EB%A0%88%EC%9D%B8_%EA%B5%AC%EC%B6%95/slides/index.html#60"
+          "label": "기억",
+          "heading": "‘왜’는 repo 밖에 있습니다",
+          "body": "PR·리뷰·커밋을 같은 이름에 붙이고, 색인 → 문서 → 원문 순서로 고른 것만 엽니다.",
+          "scene": {
+            "art": "assets/insights/codebase-brain-2026-12-01-scene-3.svg",
+            "still": "assets/insights/codebase-brain-2026-12-01-scene-3.webp",
+            "alt": "경로#이름에서 출발해 색인(search) 후보 목록, 문서(get) PR 카드, 원문(source) 인용 순서로 이어지는 장면. 원문은 지시가 아닌 인용으로 다룸.",
+            "width": 1200,
+            "height": 720
+          }
         },
         {
-          "label": "언제 쓰고 어떻게 옮기나",
-          "heading": "grep을 대체하지 않고, grep이 못 가는 곳을 메웁니다",
-          "body": "세미나 측정에서는 스킬 유무의 차이가 검출되지 않았습니다. 스킬 없는 에이전트도 강했기 때문입니다. 차이는 답이 repo 밖에 있거나, 여러 단계를 건너거나, 증상과 원인이 다른 말로 적힌 질문에서 납니다. 파일 한두 개짜리 작은 작업에는 부르지 않습니다.",
-          "takeaway": "아래는 AI 라운지의 적용 순서 제안이며 실행 결과가 아닙니다.",
-          "action": "① grep으로 풀기 어려운 내 질문부터 고릅니다. ② 지도 → 기억 → 신선도 순서로 붙입니다. ③ ‘작은 작업에는 부르지 않는다’를 SKILL.md에 적습니다.",
-          "url": "https://claudecode-lecture.vercel.app/Part5-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9A%A9_%EC%84%B8%EC%BB%A8%EB%93%9C%EB%B8%8C%EB%A0%88%EC%9D%B8_%EA%B5%AC%EC%B6%95/slides/index.html#15"
+          "label": "신선도",
+          "heading": "낡은 지도는 grep보다 나쁩니다",
+          "body": "코드가 바뀌면 stale로 표시하고 grep으로 돌아갑니다. 갱신과 쓰기는 CI에서만 합니다.",
+          "scene": {
+            "art": "assets/insights/codebase-brain-2026-12-01-scene-4.svg",
+            "still": "assets/insights/codebase-brain-2026-12-01-scene-4.webp",
+            "alt": "새 커밋 20개로 코드 지도가 회색 stale 상태가 되었다가, CI 갱신 뒤 다시 fresh로 돌아오는 장면.",
+            "width": 1200,
+            "height": 720
+          }
+        },
+        {
+          "label": "언제 쓰나",
+          "heading": "grep이 못 가는 곳을 메웁니다",
+          "body": "repo 밖·여러 단계·증상≠원인 질문은 brain, 작은 수정과 문자열 바꾸기는 grep.",
+          "scene": {
+            "art": "assets/insights/codebase-brain-2026-12-01-scene-5.svg",
+            "still": "assets/insights/codebase-brain-2026-12-01-scene-5.webp",
+            "alt": "질문이 brain과 grep 두 갈래로 나뉘는 장면. brain: 답이 repo 밖에, 여러 단계를 건넘, 증상과 원인이 다름. grep: 파일 1~2개 작은 수정, 문자열 이름 바꾸기.",
+            "width": 1200,
+            "height": 720
+          }
         }
       ],
       "sourceNote": "실밸개발자 세미나(2026.10.31) 녹음·전사, 같은 발표자의 Part 5 강의 슬라이드, 공개 저장소 second-brain-eval-kit(MIT)를 바탕으로 AI 라운지가 쓴 요약입니다. 숫자는 발표자의 예시 저장소 한 곳에서 나온 값입니다. 강의 슬라이드는 링크만 남깁니다. 그림의 코드 지도는 실제 코드가 아닌 구조 예시이며, 목록 표지는 세미나 영상의 대표 썸네일입니다.",
@@ -5286,14 +5317,6 @@
           "url": "https://github.com/jha0313/second-brain-eval-kit/blob/main/prompts/README.md"
         }
       ],
-      "noteImage": {
-        "src": "assets/insights/codebase-brain-2026-12-01.webp",
-        "motion": "assets/insights/codebase-brain-2026-12-01.svg",
-        "alt": "코드 브레인 요약: 바꿀 파일에서 hop마다 퍼지는 코드 지도와 커밋·PR·설계 문서 카드, 지도·기억·신선도 세 키워드, grep이 못 가는 곳을 메운다는 원칙.",
-        "width": 1122,
-        "height": 1500,
-        "caption": "세컨드 브레인 세미나·강의의 세 키워드 · 코드 지도는 구조 예시"
-      },
       "sourcePreview": {
         "title": "세컨드 브레인 + Eval 무료 세미나",
         "byline": "실밸개발자 · 2026.10.31 공개 세미나",

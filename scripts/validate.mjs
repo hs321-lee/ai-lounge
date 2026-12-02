@@ -48,14 +48,6 @@ for (const post of data.posts) {
     for (const key of ["alt", "caption"]) requiredText(note[key], `${post.id}: noteImage ${key}`);
     for (const key of ["width", "height"]) assert.ok(Number.isInteger(note[key]) && note[key] > 0, `${post.id}: noteImage ${key} 필요`);
     assert.ok((await readFile(new URL(`../${note.src}`, import.meta.url))).length > 0, `${post.id}: 빈 노트 이미지`);
-    if (note.motion !== undefined) {
-      // 선택: 같은 그림의 애니메이션 SVG. 동작 감소 설정에서는 정지 webp를 표시합니다.
-      assert.equal(note.motion, `assets/insights/${post.id}.svg`, `${post.id}: 노트 애니메이션 경로 필요`);
-      const motion = await readFile(new URL(`../${note.motion}`, import.meta.url), "utf8");
-      assert.ok(motion.includes("<svg"), `${post.id}: 노트 애니메이션은 SVG 필요`);
-      assert.ok(!/<script|<foreignObject|\son[a-z]+=/i.test(motion), `${post.id}: 노트 애니메이션에 스크립트 금지`);
-      assert.ok(!/(?:href|src)=["']?(?:https?:)?\/\//i.test(motion) && !/url\(\s*["']?(?:https?:)?\/\//i.test(motion), `${post.id}: 노트 애니메이션은 외부 파일을 부르지 않음`);
-    }
   }
   if (post.coverImage !== undefined) {
     const cover = post.coverImage;
@@ -171,6 +163,26 @@ for (const post of data.posts) {
     for (const {label, value} of items) {
       requiredText(label, `${post.id}: 혜택 항목 이름`);
       requiredText(value, `${post.id}: 혜택 항목 값`);
+    }
+  }
+  // 장면으로 보는 인사이트: 한 장이라도 scene이 있으면 모든 장에 애니메이션 SVG와 정지 webp가 있어야 합니다.
+  if (post.sections.some(section => section.scene !== undefined)) {
+    assert.equal(post.type, "guide", `${post.id}: scene은 guide 전용`);
+    assert.ok(post.sections.length > 1, `${post.id}: 장면은 두 개 이상`);
+    for (const [index, section] of post.sections.entries()) {
+      const scene = section.scene;
+      const base = `assets/insights/${post.id}-scene-${index + 1}`;
+      assert.ok(scene && typeof scene === "object", `${post.id}: ${index + 1}번 장면 필요`);
+      for (const key of ["heading", "body"]) requiredText(section[key], `${post.id}: 장면 ${key}`);
+      assert.equal(scene.art, `${base}.svg`, `${post.id}: 장면 애니메이션 경로`);
+      assert.equal(scene.still, `${base}.webp`, `${post.id}: 장면 정지 그림 경로`);
+      requiredText(scene.alt, `${post.id}: 장면 대체 텍스트`);
+      for (const key of ["width", "height"]) assert.ok(Number.isInteger(scene[key]) && scene[key] > 0, `${post.id}: 장면 ${key}`);
+      assert.ok((await readFile(new URL(`../${scene.still}`, import.meta.url))).length > 0, `${post.id}: 빈 장면 정지 그림`);
+      const art = await readFile(new URL(`../${scene.art}`, import.meta.url), "utf8");
+      assert.ok(art.includes("<svg"), `${post.id}: 장면은 SVG 필요`);
+      assert.ok(!/<script|<foreignObject|\son[a-z]+=/i.test(art), `${post.id}: 장면 SVG에 스크립트 금지`);
+      assert.ok(!/(?:href|src)=["']?(?:https?:)?\/\//i.test(art) && !/url\(\s*["']?(?:https?:)?\/\//i.test(art), `${post.id}: 장면 SVG는 외부 파일을 부르지 않음`);
     }
   }
   for (const section of post.sections) {
