@@ -101,6 +101,7 @@ Node.js 20 이상에서 JavaScript 문법과 콘텐츠의 필수 필드·중복 
 | `sections[].conceptIllustration` | 첫 번째 그림을 개념도로 표시하고 뒤의 학습 자료를 펼쳐 볼 수 있게 함 |
 | `sections[].generationExample` | 시작 문구 `prompt` 뒤에 `tokens`를 하나씩 붙여 보는 월간 발표 예제 |
 | `sections[].courseSource` | 월간 교육 발표에서 근거로 삼은 차시·자료명(`label`)과 실제 다룬 내용(`detail`). 해당 장과 발표 하단 자료 목록에 표시 |
+| `sections[].scene` | 선택(인사이트): 모든 장에 있으면 상세 글을 장면 플레이어로 표시. `{art, still, alt, width, height}`. `art`는 `assets/insights/글id-scene-번호.svg`(스크립트·외부 파일 없이 글꼴 포함, 애니메이션), `still`은 같은 이름의 `.webp`(동작 감소 설정에서 표시). 7.5초마다 자동으로 넘어가며 번호 버튼·일시정지를 제공하고, 장의 `heading`·`body`를 한 줄 설명으로 씀 |
 | `sections[].speakerNotes` | 선택: 월간 발표 장면에서 펼쳐 읽는 발표 메모 |
 | `sections[].figureLayout: "recap"` | 어텐션·양자화·RAG 세 카드. 각 `media`에 `model`(`glb`·`still`·`width`·`height`·`labels[{text,anchor,x,y,tone}]`) 필요. `anchor`는 GLB의 `anchor_이름` 노드, `x`·`y`는 대체 정지 그림용 투영 좌표(%) |
 | `sections[].summaryAreas`, `takeaways` | 월간 발표 마무리 장: 영역별 `{label, focus, terms[]}`와 느낀 점 `{label, detail}` 배열 |

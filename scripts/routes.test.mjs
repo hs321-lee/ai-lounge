@@ -507,3 +507,14 @@ test("미완성 비공개 daily는 목록·보관함·직접 주소에 노출하
     assert(!dateStrip(page).includes("2026-10/01"));
   }
 });
+
+test("장면 인사이트는 장면 플레이어로 열리고 긴 본문 장을 반복하지 않는다", async () => {
+  const guide = data.posts.find(post => post.type === "guide" && post.published && post.sections.every(section => section.scene));
+  assert(guide, "장면 인사이트 필요");
+  const page = await open(`#post/${guide.id}`);
+  assert.match(page.main.innerHTML, /data-scenes/);
+  assert.equal((page.main.innerHTML.match(/data-scene-go=/g) || []).length, guide.sections.length);
+  assert.match(page.main.innerHTML, new RegExp(`srcset="${guide.sections[0].scene.art}#play-0"`));
+  assert.match(page.main.innerHTML, new RegExp(`src="${guide.sections[0].scene.still}"`));
+  assert.doesNotMatch(page.main.innerHTML, /class="guide-section"/);
+});

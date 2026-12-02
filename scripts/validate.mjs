@@ -165,6 +165,26 @@ for (const post of data.posts) {
       requiredText(value, `${post.id}: 혜택 항목 값`);
     }
   }
+  // 장면으로 보는 인사이트: 한 장이라도 scene이 있으면 모든 장에 애니메이션 SVG와 정지 webp가 있어야 합니다.
+  if (post.sections.some(section => section.scene !== undefined)) {
+    assert.equal(post.type, "guide", `${post.id}: scene은 guide 전용`);
+    assert.ok(post.sections.length > 1, `${post.id}: 장면은 두 개 이상`);
+    for (const [index, section] of post.sections.entries()) {
+      const scene = section.scene;
+      const base = `assets/insights/${post.id}-scene-${index + 1}`;
+      assert.ok(scene && typeof scene === "object", `${post.id}: ${index + 1}번 장면 필요`);
+      for (const key of ["heading", "body"]) requiredText(section[key], `${post.id}: 장면 ${key}`);
+      assert.equal(scene.art, `${base}.svg`, `${post.id}: 장면 애니메이션 경로`);
+      assert.equal(scene.still, `${base}.webp`, `${post.id}: 장면 정지 그림 경로`);
+      requiredText(scene.alt, `${post.id}: 장면 대체 텍스트`);
+      for (const key of ["width", "height"]) assert.ok(Number.isInteger(scene[key]) && scene[key] > 0, `${post.id}: 장면 ${key}`);
+      assert.ok((await readFile(new URL(`../${scene.still}`, import.meta.url))).length > 0, `${post.id}: 빈 장면 정지 그림`);
+      const art = await readFile(new URL(`../${scene.art}`, import.meta.url), "utf8");
+      assert.ok(art.includes("<svg"), `${post.id}: 장면은 SVG 필요`);
+      assert.ok(!/<script|<foreignObject|\son[a-z]+=/i.test(art), `${post.id}: 장면 SVG에 스크립트 금지`);
+      assert.ok(!/(?:href|src)=["']?(?:https?:)?\/\//i.test(art) && !/url\(\s*["']?(?:https?:)?\/\//i.test(art), `${post.id}: 장면 SVG는 외부 파일을 부르지 않음`);
+    }
+  }
   for (const section of post.sections) {
     if (post.presentation === "slides") {
       requiredText(section.label, `${post.id}: 슬라이드 주제`);

@@ -332,3 +332,18 @@ body.monthly-view .site-header{box-shadow:0 0 0 100vmax var(--story-paper);clip-
 .monthly-detail-nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .monthly-detail-nav time{color:var(--lounge-muted)}
 @media(min-width:48rem){.monthly-entry{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:var(--lounge-space-xl)}}
+/* 장면으로 보는 인사이트(자동 재생 + 번호 버튼) */
+.guide-scenes{margin:var(--lounge-space-lg) 0;padding:clamp(.75rem,2vw,1.25rem);border:1px solid var(--lounge-rule);border-radius:20px;background:var(--lounge-surface)}
+.guide-scene-stage{aspect-ratio:1200/720;overflow:hidden;border-radius:14px;background:#fbf8f2}
+.guide-scene-stage img{display:block;width:100%;height:100%}
+.guide-scene-caption{margin-top:var(--lounge-space-sm);min-height:7.5rem}
+.guide-scene-caption h2{margin:.25rem 0 .4rem;font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.35}
+.guide-scene-caption p:last-child{margin:0;line-height:1.7;color:var(--lounge-ink)}
+.guide-scene-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:var(--lounge-space-sm)}
+.guide-scene-dots{display:flex;gap:.5rem;margin:0;padding:0;list-style:none}
+.guide-scene-dots button,.guide-scene-toggle{min-height:2.75rem;border:2px solid var(--lounge-ink);background:transparent;color:var(--lounge-ink);font:inherit;font-weight:800;cursor:pointer}
+.guide-scene-dots button{width:2.75rem;border-radius:50%}
+.guide-scene-dots button[aria-current]{background:var(--lounge-season);border-color:var(--lounge-season);color:#fff}
+.guide-scene-toggle{padding:0 1.1rem;border-radius:999px}
+.guide-scene-toggle[hidden]{display:none}
+.guide-scene-dots button:focus-visible,.guide-scene-toggle:focus-visible{outline:3px solid var(--lounge-accent);outline-offset:2px}

@@ -15,6 +15,7 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({"&":"&a
 const safeUrl = value => { try { const url = new URL(value); return url.protocol === "https:" ? escape(url.href) : "#"; } catch { return "#"; } };
 let monthlyMotionCleanup = () => {};
 let editorialMotionCleanup = () => {};
+let guideScenesCleanup = () => {};
 let activeGalleryIssue;
 function renderGallery(list, sectionIndex, startIndex = 0) {
   return `<div class="scene-gallery count-${Math.min(list.length,3)}">${list.map((media,mediaIndex)=>`<figure class="story-media"><a class="story-media-open" href="${escape(media.src)}" data-media="${sectionIndex}-${startIndex + mediaIndex}" target="_blank" rel="noopener" aria-label="${escape(media.alt)} · 크게 보기"><img src="${escape(media.src)}" width="${media.width}" height="${media.height}" alt="${escape(media.alt)}" loading="${sectionIndex<2 ? "eager" : "lazy"}" decoding="async"><span class="story-zoom-hint" aria-hidden="true">크게 보기 ↗</span></a><figcaption>${escape(media.caption)}</figcaption></figure>`).join("")}</div>`;
@@ -601,6 +602,64 @@ function renderGuideNote(guide, detail = false, eager = false) {
   const target = detail ? escape(note.src) : `#post/${encodeURIComponent(guide.id)}`;
   return `<figure class="guide-note-image"><a href="${target}"${detail ? ' target="_blank" rel="noopener"' : ""} aria-label="${escape(guide.title)} · ${detail ? "요약 이미지 크게 보기" : "본문 읽기"}"><img src="${escape(note.src)}" alt="${escape(note.alt)}" width="${note.width}" height="${note.height}" loading="${detail || eager ? "eager" : "lazy"}" decoding="async"></a>${detail ? `<figcaption>${escape(note.caption)} · <a href="${escape(note.src)}" target="_blank" rel="noopener">크게 보기 ↗</a></figcaption>` : ""}</figure>`;
 }
+// 장면으로 보는 인사이트: 모든 장에 scene(애니메이션 SVG + 정지 webp)이 있으면 장면 플레이어로 표시합니다.
+const SCENE_DURATION = 7500;
+function guideHasScenes(guide) {
+  return guide.sections.length > 1 && guide.sections.every(section => section.scene?.art && section.scene?.still);
+}
+function sceneMarkup(section, restart) {
+  const scene = section.scene;
+  // 동작 감소 설정에서는 정지 webp, 그 밖에는 애니메이션 SVG. 주소 뒤 #play-n이 바뀌어야 애니메이션이 처음부터 다시 재생됩니다.
+  return `<picture><source media="(prefers-reduced-motion: no-preference)" srcset="${escape(scene.art)}#play-${restart}" type="image/svg+xml"><img src="${escape(scene.still)}" alt="${escape(scene.alt)}" width="${scene.width}" height="${scene.height}" decoding="async"></picture>`;
+}
+function sceneCaption(section, index, total) {
+  const pad = number => String(number).padStart(2, "0");
+  return `<p class="eyebrow">${pad(index + 1)} / ${pad(total)} · ${escape(section.label || "장면")}</p><h2>${escape(section.heading)}</h2><p>${escape(section.body)}</p>`;
+}
+function renderGuideScenes(guide) {
+  if (!guideHasScenes(guide)) return "";
+  const sections = guide.sections;
+  return `<section class="guide-scenes" aria-roledescription="carousel" aria-label="장면으로 보는 요약" data-scenes><div class="guide-scene-stage">${sceneMarkup(sections[0], 0)}</div><div class="guide-scene-caption" aria-live="polite">${sceneCaption(sections[0], 0, sections.length)}</div><div class="guide-scene-controls"><button type="button" class="guide-scene-toggle" data-scene-toggle aria-pressed="false">일시정지</button><ol class="guide-scene-dots">${sections.map((section,index)=>`<li><button type="button" data-scene-go="${index}" aria-label="장면 ${index + 1}: ${escape(section.heading)}"${index === 0 ? ' aria-current="step"' : ""}>${index + 1}</button></li>`).join("")}</ol></div></section>`;
+}
+function mountGuideScenes(guide) {
+  const root = main.querySelector("[data-scenes]");
+  if (!root || !guideHasScenes(guide)) return () => {};
+  const sections = guide.sections;
+  const stage = root.querySelector(".guide-scene-stage");
+  const caption = root.querySelector(".guide-scene-caption");
+  const toggle = root.querySelector("[data-scene-toggle]");
+  const dots = [...root.querySelectorAll("[data-scene-go]")];
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  let index = 0, restart = 0, timer = 0, paused = Boolean(reduce);
+  const show = next => {
+    index = (next + sections.length) % sections.length;
+    restart += 1;
+    stage.innerHTML = sceneMarkup(sections[index], restart);
+    caption.innerHTML = sceneCaption(sections[index], index, sections.length);
+    dots.forEach((dot, position) => position === index ? dot.setAttribute("aria-current", "step") : dot.removeAttribute("aria-current"));
+  };
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (paused || document.hidden) return;
+    timer = window.setTimeout(() => { if (root.isConnected) { show(index + 1); schedule(); } }, SCENE_DURATION);
+  };
+  const onClick = event => {
+    const dot = event.target.closest("[data-scene-go]");
+    if (dot) { show(Number(dot.dataset.sceneGo)); schedule(); return; }
+    if (event.target.closest("[data-scene-toggle]")) {
+      paused = !paused;
+      toggle.textContent = paused ? "재생" : "일시정지";
+      toggle.setAttribute("aria-pressed", String(paused));
+      schedule();
+    }
+  };
+  const onVisibility = () => schedule();
+  if (reduce) toggle.hidden = true;
+  root.addEventListener("click", onClick);
+  document.addEventListener("visibilitychange", onVisibility);
+  schedule();
+  return () => { window.clearTimeout(timer); root.removeEventListener("click", onClick); document.removeEventListener("visibilitychange", onVisibility); };
+}
 function bindGuideNoteErrors() {
   main.querySelectorAll(".guide-note-image img").forEach(image => {
     const hideBrokenNote = () => { image.closest("figure").hidden = true; image.closest(".editorial-note")?.classList.remove("has-note"); };
@@ -637,11 +696,12 @@ function bindSourcePreviewErrors() {
 function renderGuide(guide) {
   document.title = `${guide.title} — AI 라운지`;
   main.innerHTML = `<article class="guide-article"><header class="guide-heading"><a href="#library">← 인사이트 모음</a><p class="eyebrow"><time datetime="${escape(guide.date)}">${escape(guide.date)}</time> · AI 라운지 인사이트</p><h1>${escape(guide.title)}</h1><p class="guide-deck">${escape(guide.summary)}</p><a class="daily-source-link" href="${safeUrl(guide.sources[0]?.url)}" target="_blank" rel="noopener">원자료 보기 ↗</a></header>
-    ${renderGuideNote(guide, true)}
+    ${renderGuideScenes(guide) || renderGuideNote(guide, true)}
     ${guide.highlights?.length ? `<aside class="guide-highlights" aria-label="핵심 세 줄"><h2>먼저 읽을 세 줄</h2><ul>${guide.highlights.map(line=>`<li>${escape(line)}</li>`).join("")}</ul></aside>` : ""}
-    ${guide.sections.map((section,index)=>`<section class="guide-section"><p class="eyebrow">${String(index+1).padStart(2,"0")} / ${escape(section.label || "INSIGHT")}</p><h2>${escape(section.heading)}</h2><p class="guide-body">${escape(section.body)}</p>${section.takeaway ? `<div class="guide-interpretation"><h3>활용 관점</h3><p>${escape(section.takeaway)}</p></div>` : ""}${section.action ? `<div class="guide-action"><h3>적용 예시</h3><p>${escape(section.action)}</p></div>` : ""}${section.url ? `<a class="daily-source-link" href="${safeUrl(section.url)}" target="_blank" rel="noopener">원자료에서 확인 ↗</a>` : ""}</section>`).join("")}
+    ${guideHasScenes(guide) ? "" : guide.sections.map((section,index)=>`<section class="guide-section"><p class="eyebrow">${String(index+1).padStart(2,"0")} / ${escape(section.label || "INSIGHT")}</p><h2>${escape(section.heading)}</h2><p class="guide-body">${escape(section.body)}</p>${section.takeaway ? `<div class="guide-interpretation"><h3>활용 관점</h3><p>${escape(section.takeaway)}</p></div>` : ""}${section.action ? `<div class="guide-action"><h3>적용 예시</h3><p>${escape(section.action)}</p></div>` : ""}${section.url ? `<a class="daily-source-link" href="${safeUrl(section.url)}" target="_blank" rel="noopener">원자료에서 확인 ↗</a>` : ""}</section>`).join("")}
     <section class="guide-sources"><h2>출처와 읽는 기준</h2>${guide.sourceNote ? `<p>${escape(guide.sourceNote)}</p>` : ""}<ul>${guide.sources.map(source=>`<li><a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escape(source.title)} ↗</a></li>`).join("")}</ul></section></article>`;
   bindGuideNoteErrors();
+  guideScenesCleanup = mountGuideScenes(guide);
 }
 main.addEventListener("click", event => {
   const button = event.target.closest?.("[data-scroll]");
@@ -655,6 +715,8 @@ function route() {
   monthlyMotionCleanup = () => {};
   editorialMotionCleanup();
   editorialMotionCleanup = () => {};
+  guideScenesCleanup();
+  guideScenesCleanup = () => {};
   const hash = location.hash.slice(1) || "home";
   document.body.classList.toggle("library-view", hash === "library");
   let selected;
