@@ -7855,6 +7855,128 @@
         "width": 1024,
         "height": 1536
       }
+    },
+    {
+      "id": "daily-2026-12-03",
+      "type": "daily",
+      "editionKind": "news",
+      "date": "2026-12-03",
+      "published": true,
+      "title": "Claude Code는 폴더별로 리뷰하고, Copilot은 모델 정책을 옮깁니다",
+      "summary": "Claude Code가 변경 경로 위의 리뷰 규칙을 읽고, GitHub는 Copilot의 조직 지정 모델 규칙을 종료할 일정을 공개했습니다. Ai2는 DR Tulu 2의 가중치와 학습 자료를 공개했습니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "Claude Code",
+        "GitHub Copilot",
+        "DR Tulu 2"
+      ],
+      "highlights": [
+        "Claude Code 2.1.334: 변경 경로의 폴더별 리뷰 기준",
+        "GitHub Copilot: 조직 지정 모델 규칙 2027년 1월 12일 종료 예정",
+        "DR Tulu 2: 4B 가중치·학습 자료 공개"
+      ],
+      "coverNote": "AI 생성 요약 삽화입니다. 실제 제품 화면이나 실행 결과가 아닙니다.",
+      "sections": [
+        {
+          "heading": "Claude Code 2.1.334, 폴더별 REVIEW.md까지 적용",
+          "label": "릴리스 · 12월 2일 한국 시간",
+          "date": "2026-12-02",
+          "summary": "로컬 /code-review가 커밋된 변경의 상위 폴더에 있는 REVIEW.md도 읽습니다.",
+          "relevance": "여러 모듈을 한 저장소에서 관리하는 팀이 공통 기준과 폴더별 규칙을 분리할 수 있습니다.",
+          "body": "GitHub 릴리스는 12월 1일 22:12 UTC, 한국 시간으로 12월 2일 07:12입니다. 12월 1일 데일리에서 다룬 기본 브랜치 루트 REVIEW.md 지원에 이어, 이번 버전은 커밋된 변경 파일의 상위 폴더에 있는 REVIEW.md도 로컬 리뷰에서 따릅니다. 릴리스 문구만으로 규칙이 충돌할 때 어느 쪽이 우선하는지는 단정하지 않았습니다.",
+          "takeaway": "저장소 공통 규칙은 루트에 두고, 폴더별 요구사항은 해당 코드 가까이에 둘 수 있습니다.",
+          "action": "샘플 저장소에서 두 폴더의 변경을 한 커밋으로 만들고 각 규칙의 적용 근거를 따로 확인하세요.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+        },
+        {
+          "heading": "GitHub Copilot, 조직 지정 모델 규칙 프리뷰 종료 예고",
+          "label": "공식 일정 · 2027년 1월 12일",
+          "date": "2026-12-01",
+          "summary": "GitHub.com과 GHE.com의 Copilot Business·Enterprise에서 조직 지정 모델 규칙을 쓰지 않던 기업은 새로 시작할 수 없습니다. 기존 규칙은 2027년 1월 12일 이관 후 제거 예정입니다.",
+          "relevance": "관리자가 선택 허용과 활성화 규칙을 구분해 실제 사용자 모델 접근이 바뀌는지 점검할 수 있습니다.",
+          "body": "GitHub는 특정 조직에 모델을 켜는 기존 규칙을 해당 조직의 모델 설정으로 옮기고, 모델을 선택 사항으로 만들던 규칙도 제거한다고 밝혔습니다. 기업 차원에서 해당 모델이 꺼져 있으면 조직이 결정하도록 바꾸고 다른 조직은 비활성화하는 과정이 포함됩니다. Enterprise teams 모델 정책 프리뷰가 켜져 있는 경우 이 규칙은 이미 효력이 없어 별도 조치가 필요 없습니다.",
+          "takeaway": "모델 자체의 서비스 종료가 아니라 조직별로 접근을 정하던 규칙의 종료입니다.",
+          "action": "조직별 유효 모델 정책을 확인하고 의도한 설정을 기록한 뒤 기존 규칙 정리 일정을 잡으세요.",
+          "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+        },
+        {
+          "heading": "Ai2, DR Tulu 2 모델과 학습 자료 공개",
+          "label": "모델 및 코드 공개",
+          "date": "2026-12-01",
+          "summary": "Ai2가 4B 규모의 DR Tulu 2 가중치, 학습 자료 및 모의 검색 환경 구축 프레임워크 DR-Anything을 공개했습니다.",
+          "relevance": "검색 에이전트의 최종 답뿐 아니라 어떤 환경과 기준으로 학습·평가했는지 살펴볼 수 있습니다.",
+          "body": "Ai2는 훈련 시 상용 검색 API 대신 문서 모음에서 만든 모의 검색 환경을 썼다고 설명합니다. Ai2 자체 평가에서 비교한 공개 심층 조사 에이전트 기준 10개 중 9개 벤치마크에서 앞섰으며 BrowseComp-Plus에서는 별도 요약기를 쓰는 비교 대상에 뒤졌습니다. 실제 활용 품질이나 장비별 실행 가능성을 확인한 결과는 아닙니다.",
+          "takeaway": "학습 때 검색을 모의 환경으로 옮겼다는 사실과 실제 실행 때 인터넷이 필요한지는 별개입니다.",
+          "action": "모델 카드와 데이터에서 평가 문항 하나를 골라 근거 문서와 채점 조건이 연결되는지 확인하세요.",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+        }
+      ],
+      "recipe": {
+        "heading": "폴더별 리뷰 기준이 적용됐는지 확인하기",
+        "description": "작은 공개 샘플을 이용해 Claude Code의 폴더별 리뷰 근거를 확인합니다.",
+        "steps": [
+          "공개 샘플의 루트와 폴더별 REVIEW.md, 두 폴더를 바꾼 커밋을 준비합니다.",
+          "로컬 /code-review에서 복사한 프롬프트를 사용합니다.",
+          "규칙마다 해당 파일의 근거와 미확인 상태를 확인합니다."
+        ],
+        "prompt": "입력: 공개 샘플 커밋 [SHA], 루트와 두 폴더의 REVIEW.md. 커밋된 변경을 리뷰하고 변경 파일 / 적용 규칙과 출처 경로 / 근거 / 통과·실패·미확인 표를 작성하세요. 다른 폴더에만 있는 규칙을 적용하면 오판이 되는 반례 하나를 확인하세요. 규칙이 충돌하면 임의 우선순위를 정하지 말고 충돌을 보고하세요. 파일을 수정하지 마세요.",
+        "limitation": "기대 결과는 규칙의 근거 경로와 반례가 있는 검토표입니다. 도구의 준수율이나 충돌 해결을 검증한 결과가 아닙니다."
+      },
+      "monthlyCandidates": [
+        {
+          "title": "루트와 폴더별 리뷰 기준을 분리하는 Claude Code 사례",
+          "reason": "기본 브랜치 공통 기준에서 변경 경로의 모듈별 규칙으로 지원이 확장된 실제 사례입니다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Claude Code v2.1.334 공식 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+        },
+        {
+          "title": "GitHub 공식 변경 기록: 조직 지정 모델 규칙 종료",
+          "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+        },
+        {
+          "title": "Ai2 발표: DR Tulu 2 및 DR-Anything",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+        },
+        {
+          "title": "Ai2 원본 저장소: DR Tulu 2",
+          "url": "https://github.com/allenai/dr-tulu2"
+        },
+        {
+          "title": "Infinitary 원본 README와 라이선스",
+          "url": "https://github.com/infinitary-labs/infinitary-apps"
+        },
+        {
+          "title": "발굴: Trendar AI Agents",
+          "url": "https://trendar.org/trending/topic/ai-agents"
+        }
+      ],
+      "radar": [
+        {
+          "label": "주목할 저장소",
+          "repo": "infinitary-labs/infinitary-apps",
+          "headline": "여러 에이전트의 결과와 검토 증거를 카드로 모으기",
+          "url": "https://github.com/infinitary-labs/infinitary-apps",
+          "description": "작업을 여러 에이전트와 작업 사본에 나눠 맡기고 변경·테스트 결과 등 검토 자료를 카드로 모으는 데스크톱 앱입니다.",
+          "signal": "Trendar AI Agents 피드 12월 3일 03:01 한국 시간 갱신 목록에서 발굴했습니다. 원본 README·MIT 라이선스와 Git의 HEAD·알파 태그를 확인했습니다.",
+          "checkedAt": "2026-12-03",
+          "sourceUrl": "https://trendar.org/trending/topic/ai-agents",
+          "why": "여러 세션을 번갈아 보지 않고, 판단할 작업과 각 근거를 한 화면에서 살펴볼 수 있습니다.",
+          "try": "10분 내 원본 README의 시연을 보고 작업 카드에서 테스트 결과와 사람의 결정 지점이 어디인지 확인하세요. 설치한다면 공개 샘플을 먼저 사용하세요.",
+          "limitation": "직접 실행하지 않았습니다. 모델 구독 또는 API 키가 필요하고 Windows는 실험 지원입니다. 모델 제공자나 연결한 저장소로 자료가 전송될 수 있으니 권한과 공유 범위를 먼저 확인하세요."
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-03.webp",
+        "date": "2026-12-03",
+        "alt": "Claude Code 폴더별 리뷰, GitHub Copilot 조직 지정 모델 규칙 종료 예고, DR Tulu 2 공개와 리뷰 확인 프롬프트를 네 칸으로 그린 AI 생성 삽화",
+        "width": 1024,
+        "height": 1536
+      }
     }
   ]
 }
