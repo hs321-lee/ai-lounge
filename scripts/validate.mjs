@@ -48,6 +48,14 @@ for (const post of data.posts) {
     for (const key of ["alt", "caption"]) requiredText(note[key], `${post.id}: noteImage ${key}`);
     for (const key of ["width", "height"]) assert.ok(Number.isInteger(note[key]) && note[key] > 0, `${post.id}: noteImage ${key} 필요`);
     assert.ok((await readFile(new URL(`../${note.src}`, import.meta.url))).length > 0, `${post.id}: 빈 노트 이미지`);
+    if (note.motion !== undefined) {
+      // 선택: 같은 그림의 애니메이션 SVG. 동작 감소 설정에서는 정지 webp를 표시합니다.
+      assert.equal(note.motion, `assets/insights/${post.id}.svg`, `${post.id}: 노트 애니메이션 경로 필요`);
+      const motion = await readFile(new URL(`../${note.motion}`, import.meta.url), "utf8");
+      assert.ok(motion.includes("<svg"), `${post.id}: 노트 애니메이션은 SVG 필요`);
+      assert.ok(!/<script|<foreignObject|\son[a-z]+=/i.test(motion), `${post.id}: 노트 애니메이션에 스크립트 금지`);
+      assert.ok(!/(?:href|src)=["']?(?:https?:)?\/\//i.test(motion) && !/url\(\s*["']?(?:https?:)?\/\//i.test(motion), `${post.id}: 노트 애니메이션은 외부 파일을 부르지 않음`);
+    }
   }
   if (post.coverImage !== undefined) {
     const cover = post.coverImage;

@@ -599,7 +599,7 @@ function renderGuideNote(guide, detail = false, eager = false) {
   const note = guide.noteImage;
   if (!note || note.src !== `assets/insights/${guide.id}.webp`) return "";
   const target = detail ? escape(note.src) : `#post/${encodeURIComponent(guide.id)}`;
-  return `<figure class="guide-note-image"><a href="${target}"${detail ? ' target="_blank" rel="noopener"' : ""} aria-label="${escape(guide.title)} · ${detail ? "요약 이미지 크게 보기" : "본문 읽기"}"><img src="${escape(note.src)}" alt="${escape(note.alt)}" width="${note.width}" height="${note.height}" loading="${detail || eager ? "eager" : "lazy"}" decoding="async"></a>${detail ? `<figcaption>${escape(note.caption)} · <a href="${escape(note.src)}" target="_blank" rel="noopener">크게 보기 ↗</a></figcaption>` : ""}</figure>`;
+  return `<figure class="guide-note-image"><a href="${target}"${detail ? ' target="_blank" rel="noopener"' : ""} aria-label="${escape(guide.title)} · ${detail ? "요약 이미지 크게 보기" : "본문 읽기"}">${note.motion ? `<picture><source media="(prefers-reduced-motion: no-preference)" srcset="${escape(note.motion)}" type="image/svg+xml">` : ""}<img src="${escape(note.src)}" alt="${escape(note.alt)}" width="${note.width}" height="${note.height}" loading="${detail || eager ? "eager" : "lazy"}" decoding="async">${note.motion ? "</picture>" : ""}</a>${detail ? `<figcaption>${escape(note.caption)} · <a href="${escape(note.src)}" target="_blank" rel="noopener">크게 보기 ↗</a></figcaption>` : ""}</figure>`;
 }
 function bindGuideNoteErrors() {
   main.querySelectorAll(".guide-note-image img").forEach(image => {
