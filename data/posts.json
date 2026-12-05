@@ -8223,6 +8223,133 @@
         "width": 720,
         "height": 1080
       }
+    },
+    {
+      "id": "daily-2026-12-06",
+      "type": "daily",
+      "editionKind": "news",
+      "date": "2026-12-06",
+      "published": true,
+      "title": "Claude Code는 스킬을 뒤로, OpenAI SDK는 세션 상태를 따로",
+      "summary": "Claude Code에 실행 중인 스킬을 백그라운드로 보내는 기능이 추가됐습니다. OpenAI Python SDK는 베타 에이전트의 저장소를 추가했고, Copilot SDK의 서버 인증은 정식 제공됩니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "Claude Code",
+        "OpenAI Python SDK",
+        "Copilot SDK",
+        "Agent Skills"
+      ],
+      "highlights": [
+        "Claude Code 2.1.337: 스킬 백그라운드 실행과 Git 플러그인 설치",
+        "OpenAI Python SDK 3.64.0: 베타 에이전트 메모리·기록 저장소",
+        "Copilot SDK: 서버 간 인증 정식 제공"
+      ],
+      "coverNote": "AI 생성 요약 삽화입니다. 실제 제품 화면이나 실행 결과가 아닙니다.",
+      "sections": [
+        {
+          "heading": "Claude Code 2.1.337, 실행 중인 스킬을 백그라운드로",
+          "date": "2026-12-05",
+          "label": "공식 릴리스 · 한국 날짜",
+          "summary": "실행 중인 스킬을 Desktop·클라우드·Remote Control에서 백그라운드로 보낼 수 있습니다. 터미널 플러그인 설치는 Git 주소를 직접 받습니다.",
+          "relevance": "오래 걸리는 스킬을 쓰는 사람은 전면 대화에 남겨야 할 작업을 구분할 수 있습니다.",
+          "body": "백그라운드 전환은 타사 모델 공급자에서 지원되지 않습니다. 스킬 메타데이터의 background: false를 쓰면 현재 대화에 남습니다. 직전 데일리의 클라우드 스킬 로딩과 달리 이번 변경은 실행 중인 스킬의 전환과 설치 경로입니다. Git 주소로 설치할 수 있다는 사실이 해당 코드에 대한 검증을 뜻하지는 않습니다.",
+          "takeaway": "완료 결과만 받아도 되는 스킬과 대화 중 확인이 필요한 스킬을 나누세요.",
+          "action": "신뢰할 수 있는 공개 샘플 두 개를 골라 백그라운드 전환이 필요한지 분류하고, 전면에 남겨야 할 경우의 확인 지점을 적으세요.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        },
+        {
+          "heading": "OpenAI Python SDK 3.64.0, 베타 에이전트에 메모리·기록 저장소",
+          "date": "2026-12-05",
+          "label": "공식 SDK 릴리스 · 에이전트 기능은 베타",
+          "summary": "SDK가 베타 에이전트의 메모리 저장소와 기록 저장소를 지원합니다. 에이전트나 세션 생성 시 저장소 ID를 연결할 수 있습니다.",
+          "relevance": "세션을 다시 열 때 참고할 노트와 기록의 범위를 설계하는 데 유용합니다.",
+          "body": "원본 변경에는 저장소 생성·조회·수정, 메모리 노트 관리, 기록 저장소의 세션 목록 API가 포함됩니다. API 표면이 추가된 사실을 확인했으며 계정별 접근, 보존 범위나 요금은 이 변경 기록에서 독립 확인하지 않았습니다.",
+          "takeaway": "두 저장소의 사용 목적을 구분하고 프로젝트 경계·보존 정책은 별도로 확인해야 합니다.",
+          "action": "가상 공개 예제에서 새 세션이 이어받아야 할 결정 한 줄과 제외할 세션 기록 한 건을 표로 적으세요.",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+        },
+        {
+          "heading": "GitHub Copilot SDK, 서버 간 인증 정식 제공",
+          "date": "2026-12-03",
+          "label": "공식 변경 기록 · 정식 제공",
+          "summary": "Copilot SDK로 만든 서비스가 사용자 로그인 대신 수명이 짧은 GitHub App 설치 토큰으로 조직을 대신해 요청할 수 있습니다.",
+          "relevance": "정기적으로 실행하는 서비스의 접근과 비용을 조직 단위로 관리하는 데 유용합니다.",
+          "body": "10월 공개 프리뷰의 정식 제공 전환입니다. 사용량과 비용은 앱을 설치한 조직에 귀속되고, 조직의 모델 정책과 예산이 적용됩니다. 관리자는 사용량 CSV로 앱 사용분을 확인하고 앱 일시 중지나 제거로 접근을 중단할 수 있습니다. 기존 프리뷰 구성은 바꿀 필요가 없다고 GitHub가 안내합니다.",
+          "takeaway": "앱의 실행 주체와 비용 부담 주체를 사전에 명확하게 지정할 수 있습니다.",
+          "action": "테스트 조직의 읽기 전용 작업 하나에 대해 앱 설치 범위와 사용량 확인 담당자를 문서화하세요.",
+          "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+        }
+      ],
+      "recipe": {
+        "heading": "스킬의 백그라운드 전환 기준 만들기",
+        "description": "Claude Code의 새 스킬 전환 기능에 맞춰 한 가지 업무 절차를 검토합니다.",
+        "steps": [
+          "공개 샘플 스킬의 설명, 실행 환경, 작업 단계와 승인 규칙을 준비합니다.",
+          "프롬프트로 스킬별 전환 판단표를 작성합니다.",
+          "결과와 확인 단계가 실제 환경에서 보이는지 별도 시험 항목으로 남깁니다."
+        ],
+        "prompt": "입력: 공개 스킬 설명, 실행 환경, 작업 단계와 승인 규칙. 스킬 / 백그라운드 가능·전면 유지·미확인 / 이유 / 확인할 증거를 표로 작성하세요. 완료 결과만 받는 정상 사례와 중간에 사람 확인이 필요한 반례를 하나씩 넣으세요. 타사 공급자처럼 지원하지 않는 조건을 구분하고, 코드나 설정은 실행·변경하지 마세요.",
+        "limitation": "기대 결과는 지원 조건과 중간 확인 지점이 담긴 표입니다. 분류가 실제 권한이나 승인 동작의 검증을 대신하지는 않습니다."
+      },
+      "radar": [
+        {
+          "label": "주목할 저장소 · 초기 공개",
+          "repo": "ilyakubryakov/fleetwright",
+          "headline": "Fleetwright: 로컬 에이전트끼리 검토 맥락 이어가기",
+          "url": "https://github.com/ilyakubryakov/fleetwright",
+          "description": "기존 에이전트 CLI를 로컬에서 연결해 문서형 메모, 교차 검토, 세션 재접속을 지원합니다.",
+          "signal": "12월 4일 New Runtime 소개에서 발굴했습니다. 원본 README, MIT 라이선스, 12월 4일 커밋 2b364ee를 확인했으며 공개 태그는 확인되지 않았습니다.",
+          "checkedAt": "2026-12-06",
+          "sourceUrl": "https://newruntime.com/posts/fleetwright-released-local-harness-for-claude-code-codex-1b90ca/",
+          "why": "여러 도구를 오갈 때 판단 근거와 세션을 한곳에서 따라갈 수 있습니다.",
+          "limitation": "직접 실행하지 않았습니다. Python 3.11 이상과 SQLite FTS5, tmux, 사용할 에이전트 CLI가 필요합니다. 도구별 계정·권한은 별개이며 명령 검토는 샌드박스가 아닙니다.",
+          "try": "10분 동안 README의 교차 검토 규칙과 설치 스크립트가 등록하는 경로를 읽고, 공개 샘플에서 어떤 파일을 읽고 쓸지 적어보세요."
+        }
+      ],
+      "monthlyCandidates": [
+        {
+          "title": "공용 스킬을 전면 대화와 백그라운드로 나누는 기준",
+          "reason": "실제로 추가된 전환 기능을 사례로 환경 지원과 사람 확인 지점을 설명할 수 있습니다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Claude Code v2.1.337 공식 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        },
+        {
+          "title": "OpenAI Python SDK v3.64.0",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+        },
+        {
+          "title": "OpenAI 메모리·기록 저장소 원본 변경",
+          "url": "https://github.com/openai/openai-python/pull/4372"
+        },
+        {
+          "title": "GitHub Copilot SDK 인증 정식 제공",
+          "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+        },
+        {
+          "title": "GitHub 서버 간 인증 문서",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/server-to-server-tokens"
+        },
+        {
+          "title": "Fleetwright 원본 저장소",
+          "url": "https://github.com/ilyakubryakov/fleetwright"
+        },
+        {
+          "title": "New Runtime Fleetwright 소개",
+          "url": "https://newruntime.com/posts/fleetwright-released-local-harness-for-claude-code-codex-1b90ca/"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-06.webp",
+        "date": "2026-12-06",
+        "alt": "Claude Code 스킬 백그라운드, OpenAI 베타 에이전트 메모리, Copilot SDK 인증과 스킬 전환표를 담은 네 칸 AI 생성 삽화",
+        "width": 720,
+        "height": 1080
+      }
     }
   ]
 }
