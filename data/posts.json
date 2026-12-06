@@ -8350,6 +8350,111 @@
         "width": 720,
         "height": 1080
       }
+    },
+    {
+      "id": "daily-2026-12-07",
+      "type": "daily",
+      "date": "2026-12-07",
+      "published": true,
+      "title": "Grok Build 로그를 나누고, Workbench 스크립트를 점검하세요",
+      "summary": "Grok Build는 파일 읽기와 셸 실행을 로그에서 구분합니다. Google Cloud의 새 Workbench 이미지에서는 Gemini CLI가 빠졌고, Freehand는 실행 도구를 줄였을 때의 효과와 한계를 보여줍니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "코딩 에이전트",
+        "개발 도구",
+        "AI 활용"
+      ],
+      "highlights": [
+        "Grok Build 2.0.9: 비대화형 로그에서 파일 읽기와 셸 실행을 구분합니다.",
+        "Google Cloud Workbench: 새 이미지에서 기존 Gemini CLI가 빠졌습니다.",
+        "Freehand: 단순한 실행 도구가 어떤 모델과 과제에서 유리했는지 비교합니다."
+      ],
+      "sections": [
+        {
+          "heading": "Grok Build 2.0.9, 파일 읽기와 셸 실행을 로그에 구분",
+          "label": "CLI 업데이트",
+          "date": "2026-12-03",
+          "summary": "비대화형 스트리밍 JSON에서 파일 읽기와 셸 실행이 서로 다른 이벤트로 기록됩니다.",
+          "relevance": "실행 기록에서 무엇을 읽었고 어떤 명령을 내렸는지 구분해야 하는 사람에게 유용합니다.",
+          "body": "공식 변경 기록의 12월 3일자 2.0.9는 비대화형 `stream-json`에서 파일 읽기를 `readToolCall`, 셸 실행을 `shellToolCall`로 출력한다고 설명합니다. 12월 2일 데일리는 브랜드와 멘션 전환을 다뤘습니다. 이번 항목은 그 뒤에 공개된 로그 형식 변화만 다룹니다.",
+          "takeaway": "이벤트 이름은 행위를 분류할 근거입니다. 명령의 성공이나 파일이 변경되었다는 증거로 사용하려면 별도 결과가 필요합니다.",
+          "action": "공개 예제에서 이미 수집된 전후 로그를 비교해 기존 파서가 새 이벤트를 누락하는지 확인하세요.",
+          "url": "https://grok.com/product/build/changelog"
+        },
+        {
+          "heading": "Google Cloud Workbench, 새 이미지에서 Gemini CLI 제거",
+          "label": "새 이미지 제공 · 기존 환경 범위 구분",
+          "date": "2026-12-03",
+          "summary": "새 Workbench VM과 사용자 지정 컨테이너 이미지에서 기존 Gemini CLI와 JupyterLab 실행 확장이 빠졌습니다.",
+          "relevance": "새 노트북 환경을 만드는 설정이나 자동화가 기존 CLI를 전제로 하는지 점검할 시점입니다.",
+          "body": "Google Cloud 릴리스 노트는 Debian 12(workbench-instances-2603) 이상 이미지에서 Antigravity CLI를 쓰도록 안내합니다. 제거 범위는 새 Workbench 이미지이며 기존 설치나 다른 환경에서 Gemini CLI 전체가 종료됐다는 공지는 아닙니다.",
+          "takeaway": "환경 재생성 전후의 기본 도구 구성이 달라질 수 있습니다. 노트북 내용 외에 실행 스크립트의 의존성도 확인하세요.",
+          "action": "샘플 노트북의 설치 셀과 시작 스크립트에서 Gemini CLI나 기존 실행 확장을 호출하는 줄을 찾고, 새 이미지에서 필요한 변경만 표시하세요.",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes#December_03_2026"
+        }
+      ],
+      "radar": [
+        {
+          "label": "추천 저장소 · 연구 알파",
+          "repo": "microsoft/FreeHand",
+          "headline": "Freehand로 에이전트 실행 도구 수를 줄여 비교",
+          "url": "https://github.com/microsoft/FreeHand",
+          "description": "짧은 기본 지시, Bash 도구 하나, 모델이 정리하는 문맥과 비용·시간 계측을 제공하는 MIT 연구 구현입니다.",
+          "signal": "12월 2일 한국시간 공개 논문과 원본 저장소에서 발굴했습니다. Trendar 순위나 증가율로 선정한 항목이 아닙니다.",
+          "checkedAt": "2026-12-07",
+          "sourceUrl": "https://microsoft.github.io/FreeHand/",
+          "why": "연구진은 5개 영역·3개 상위 모델 계열의 11개 설정에서 각 모델의 기본 도구 대비 평균 5.1점 향상과 과제당 비용 49% 절감을 보고했습니다. 같은 논문의 하위 모델 비교에서는 결과가 뒤집혔습니다.",
+          "try": "10분: 원본 README의 결과표와 Security를 열고, 같은 모델의 두 행에서 점수·비용·과제 범위를 표시하세요. 평가가 더 필요하면 격리 환경에서 공개 샘플과 합격 기준부터 고정하세요.",
+          "limitation": "MIT 알파이며 자체 샌드박스나 실행 전 승인 창이 없습니다. macOS·Linux 및 WSL2에서 CLI를 쓸 수 있고 Windows 네이티브는 미지원입니다. 실제 설치·실행은 하지 않았습니다."
+        }
+      ],
+      "recipe": {
+        "heading": "에이전트 로그에서 읽기와 실행을 분리하기",
+        "description": "Grok Build 2.0.9의 두 이벤트를 구분해, 로그만으로 확인할 수 있는 범위를 정리합니다.",
+        "steps": [
+          "민감정보를 제거한 예제 스트리밍 JSON 10~30줄을 준비하세요.",
+          "아래 프롬프트로 알려진 이벤트와 미분류 이벤트를 나누세요.",
+          "원문 줄 번호와 별도 결과 이벤트를 대조해 오판을 찾아보세요."
+        ],
+        "prompt": "입력: 민감정보를 제거한 에이전트 스트리밍 JSON 10~30줄. 목표: readToolCall은 파일 읽기, shellToolCall은 명령 실행 기록으로 분류해 주세요. 결과는 줄 번호 | 이벤트 | 확인된 행위 | 성공·변경 여부 | 근거 표로 주세요. 별도 결과가 없으면 성공·변경 여부는 ‘미확인’, 낯선 이벤트는 ‘미분류’로 두세요. 성공이나 파일 변경으로 오인하기 쉬운 줄 하나와 판단에 필요한 추가 증거를 적어 주세요. 명령은 실행하지 마세요.",
+        "limitation": "기대 결과는 근거 줄이 붙은 분류표와 오판 가능 사례 1건입니다. 실제 명령 성공과 파일 변경은 별도 결과 또는 파일 차이로 확인해야 합니다."
+      },
+      "monthlyCandidates": [
+        {
+          "title": "Freehand: 에이전트 도구를 단순화하면 언제 유리한가",
+          "reason": "같은 모델로 실행 도구만 비교할 수 있는 연구 사례입니다. 월간 소개 전 공개 샘플에서 점수와 비용을 재확인할 필요가 있습니다.",
+          "url": "https://arxiv.org/abs/2612.02442"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Grok Build 2.0.9 공식 변경 기록",
+          "url": "https://grok.com/product/build/changelog"
+        },
+        {
+          "title": "Google Cloud Workbench 공식 변경 기록",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes#December_03_2026"
+        },
+        {
+          "title": "Freehand 연구 프로젝트",
+          "url": "https://microsoft.github.io/FreeHand/"
+        },
+        {
+          "title": "Freehand 원본 저장소",
+          "url": "https://github.com/microsoft/FreeHand"
+        },
+        {
+          "title": "Freehand 논문",
+          "url": "https://arxiv.org/abs/2612.02442"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-07.webp",
+        "date": "2026-12-07",
+        "alt": "Grok Build의 파일 읽기와 셸 실행 로그, 새 Google Cloud Workbench 이미지의 Gemini CLI 제거, Freehand 실행 방식과 로그 분류 프롬프트를 담은 2×2 AI 생성 요약 삽화",
+        "width": 720,
+        "height": 1080
+      }
     }
   ]
 }
