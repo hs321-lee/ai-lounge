@@ -8560,6 +8560,101 @@
         "width": 720,
         "height": 1080
       }
+    },
+    {
+      "id": "daily-2026-12-09",
+      "type": "daily",
+      "editionKind": "news",
+      "date": "2026-12-09",
+      "published": true,
+      "title": "Copilot 실행 강도와 모델 조합을 같은 과제로 비교하세요",
+      "summary": "Copilot Fusion의 비용 비교와 Hugging Face의 실행 도구별 실험은 모델 이름만으로 작업 품질과 비용을 판단하기 어렵다는 점을 보여줍니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "GitHub Copilot",
+        "Claude Code",
+        "Hugging Face"
+      ],
+      "highlights": [
+        "Copilot Fusion Max 과제당 비용 공개",
+        "Claude Code 클라우드 모델 선택 확대",
+        "Hugging Face 실행 도구별 LoRA 공개"
+      ],
+      "sections": [
+        {
+          "heading": "Copilot Fusion, Max의 과제당 비용 비교 공개",
+          "summary": "GitHub가 Copilot Fusion Max를 사용한 코딩 에이전트 비교 결과를 공개했습니다. 10월에 소개한 정식 출시의 후속입니다.",
+          "relevance": "실행 강도를 고를 때 벤치마크와 자신의 작업 비용을 비교할 출발점이 생겼습니다.",
+          "body": "발표는 12월 7일 16:54 UTC(한국 12월 8일 01:54)입니다. GitHub는 12월 4일 기준 Artificial Analysis Coding Agent Index v2.1에서 Copilot CLI의 Fusion Max가 Claude Code의 Claude Opus 5.5(max) 대비 과제당 약 3분의 1의 비용이었다고 발표했습니다. API 정가로 환산한 비교이며 구독 요금과 할인은 제외했습니다. Copilot 전 요금제에 제공되는 기존 Standard·High·Max 중 Max를 평가한 결과입니다. 현재 청구는 사용 모델별 요율을 따르며, 유료 플랜에는 12월 31일까지 모델 비용 30% 할인이 적용된다고 밝혔습니다. 조직에서는 관리자가 사용 모델을 제어합니다.",
+          "takeaway": "해석: Max 벤치마크 순위만으로 자신의 작업에 가장 나은 실행 강도를 고르기는 어렵습니다.",
+          "action": "같은 공개 과제를 Standard와 High에서 한 번씩 수행하고, 결과 품질과 확인 가능한 사용량을 기록하세요.",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "label": "출시 후속",
+          "date": "2026-12-08"
+        },
+        {
+          "heading": "Claude Code 2.1.339, 클라우드에서 Haiku 5.5 선택",
+          "summary": "Bedrock·Vertex·Foundry의 /model에 Haiku 5.5가 추가됐습니다. Code Mode에도 Remote Control, /background, /fork가 추가됐습니다.",
+          "relevance": "클라우드로 Claude Code를 운영하는 팀은 작은 모델의 적용 범위와 원격 작업 방식을 점검할 수 있습니다.",
+          "body": "12월 7일 21:23 UTC(한국 12월 8일 06:23)에 게시된 릴리스입니다. Remote Control 세션에서 실행 중인 명령의 출력도 실시간으로 볼 수 있습니다. 12월 6일 다룬 스킬의 백그라운드 실행과 달리 이번에는 Code Mode에 명령이 추가됐습니다. 계정과 리전에서의 모델 접근 및 가격은 이 릴리스만으로 확인되지 않습니다.",
+          "takeaway": "해석: 모델 선택과 원격 세션 기능을 분리해 확인하면 운영 변경의 원인을 추적하기 쉽습니다.",
+          "action": "이미 쓰는 클라우드 연결에서 /model에 Haiku 5.5가 표시되는지 먼저 확인하세요.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "label": "릴리스",
+          "date": "2026-12-08"
+        },
+        {
+          "heading": "Hugging Face, 실행 도구별 LoRA 어댑터 6종 공개",
+          "summary": "Hugging Face가 Inkling 2 Mini의 기본 가중치를 유지하면서 Pi·Codex CLI 등 6개 실행 도구에 맞춘 LoRA 어댑터를 공개했습니다. 일부는 로컬용 GGUF도 제공합니다.",
+          "relevance": "공개 모델을 운영할 때 모델과 실행 도구의 조합을 따로 평가할 근거가 생겼습니다.",
+          "body": "발표자의 Terminal-Bench 2.1 실험에서 Pi용 어댑터는 89개 과제에서 성공률 70.8%, 기본 모델은 56.2%였습니다. 과제당 3번 중 1번 이상 성공한 비율이며 두 쪽 모두 높은 추론 강도와 시도당 1시간 제한을 적용했습니다. 같은 자료의 4시간 비교에서는 세 번의 평균 성공률을 사용했으며 기본 모델 58.1%, 어댑터 61.0%로 보고했습니다. 두 시간 제한 비교는 집계 방식이 다릅니다. 다른 실행 도구 또는 자체 업무에서 같은 향상을 보장하지 않습니다.",
+          "takeaway": "해석: 기본 모델을 바꾸기 전에 현재 실행 도구와 시간 제한부터 고정하면 실험을 비교하기 쉽습니다.",
+          "action": "공식 자료에서 현재 쓰는 도구의 어댑터와 모델 카드를 찾고, 비교 과제 하나의 성공 조건을 정하세요.",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "label": "공개 연구",
+          "date": "2026-12-07"
+        }
+      ],
+      "radar": [],
+      "recipe": {
+        "heading": "같은 공개 과제로 Fusion Standard와 High 비교",
+        "description": "공개 요구사항에서 실행 강도에 따라 검토 근거가 개선되는지 확인하는 두 번의 실험입니다.",
+        "steps": [
+          "공개 요구사항 5~10줄과 기존 검토 목록을 준비하세요.",
+          "같은 클라이언트의 별도 새 세션에서 Standard와 High로 같은 프롬프트를 한 번씩 보내세요.",
+          "조건 누락·임의 추가·재현 가능성을 비교하고, 실행 시간과 비용은 확인할 수 있을 때만 기록하세요."
+        ],
+        "prompt": "입력: [공개 요구사항] [기존 검토 목록]. 목표: 제3자가 실행할 검토 체크리스트를 만든다. 표 형식으로 필수 조건 | 원문 근거 | 확인 방법 | 예상 실패 또는 반례를 적어 줘. 원문이 모호하면 확인 필요로 표시하고 근거 없는 조건을 추가하지 마. 마지막에 기존 목록에서 빠진 필수 조건과 이유를 적어 줘. 파일은 바꾸거나 명령을 실행하지 마.",
+        "limitation": "기대 결과는 요구사항과 근거가 일대일로 연결되고 제3자가 합격 여부를 재현할 수 있는 표입니다. 한 번씩 실행한 결과는 모델 전체의 성능이나 구독 비용을 대표하지 않습니다. 이 비교는 직접 실행하지 않았습니다."
+      },
+      "monthlyCandidates": [
+        {
+          "title": "에이전트 비교에서 실행 강도와 시간 제한 분리하기",
+          "reason": "공식 어댑터 실험에서 시간 제한에 따라 격차가 달라졌습니다. 동일 과제에서 실행 예산과 품질을 함께 비교하는 사례를 보완할 수 있습니다.",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Copilot Fusion, Max의 과제당 비용 비교 공개",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "title": "Claude Code 2.1.339, 클라우드에서 Haiku 5.5 선택",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+        },
+        {
+          "title": "Hugging Face, 실행 도구별 LoRA 어댑터 6종 공개",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-09.webp",
+        "date": "2026-12-09",
+        "alt": "Copilot Fusion Max 비용 비교, Claude Code Haiku 5.5 클라우드 선택, Hugging Face의 도구별 LoRA와 같은 과제로 비교하는 활용 프롬프트를 담은 2×2 AI 생성 요약 삽화",
+        "width": 720,
+        "height": 1080
+      }
     }
   ]
 }
