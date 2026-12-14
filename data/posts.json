@@ -9165,6 +9165,118 @@
           "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.24"
         }
       ]
+    },
+    {
+      "id": "daily-2026-12-15",
+      "type": "daily",
+      "date": "2026-12-15",
+      "published": true,
+      "title": "Claude Code 리뷰 규칙은 과거 PR로 비교하세요",
+      "summary": "Skydive가 Mac에서 순차 제공되고, Claude Code는 리뷰 평가와 클라우드 MCP 스킬 베타를 추가했습니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "코딩 에이전트",
+        "리뷰 평가",
+        "Agent Skills"
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-15.webp",
+        "date": "2026-12-15",
+        "alt": "Skydive Mac 순차 제공, Claude Code 리뷰 평가 베타와 MCP 스킬 베타, 과거 PR 비교를 담은 AI 생성 2×2 요약 삽화",
+        "width": 720,
+        "height": 1080
+      },
+      "highlights": [
+        "Skydive: Mac 순차 제공",
+        "Claude Code: 리뷰 평가 베타",
+        "Claude Code: 클라우드 MCP 스킬 베타"
+      ],
+      "sections": [
+        {
+          "heading": "Skydive, Mac에서 말이나 글로 앱 조작",
+          "date": "2026-12-14",
+          "label": "순차 제공",
+          "summary": "ChatGPT macOS 앱에서 화면을 보며 클릭·입력하는 Skydive가 대상 계정에 순차 제공됩니다.",
+          "relevance": "익숙하지 않은 앱의 절차를 화면에서 안내받거나 반복 작업을 시험할 수 있습니다.",
+          "body": "미국 현지 12월 14일 발표로 한국시간 15일 새벽에 해당합니다. 유럽경제지역·영국·스위스를 제외한 Pro와 전 세계 Business Premium이 대상입니다. 기존 ChatGPT·Codex 한도를 사용합니다. Windows와 제외 지역 Pro는 공식 예고이며 날짜는 미정입니다.",
+          "takeaway": "출시 시점에 모든 계정에서 보인다는 뜻은 아닙니다. 앱이나 웹사이트 자체의 응답 시간은 여전히 영향을 줍니다.",
+          "action": "기능이 보이면 예제 문서를 열고 메뉴 위치를 화면에 표시하는 작업으로 먼저 시험하세요.",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "heading": "Claude Code 2.1.347, 과거 PR로 리뷰 규칙 평가",
+          "date": "2026-12-14",
+          "label": "유료 플랜 베타",
+          "summary": "새 /eval-builder는 과거 PR을 대상으로 /code-review 동작과 REVIEW.md 변경 효과를 비교합니다.",
+          "relevance": "리뷰 기준을 고쳤을 때 이전에 잡던 문제를 놓치거나 잡음이 늘었는지 비교할 수 있습니다.",
+          "body": "원본 릴리스가 유료 Claude 플랜용 베타로 명시했습니다. 같은 PR과 같은 비교 조건을 유지하면 규칙 변경 외의 영향을 줄일 수 있습니다. 기능은 직접 실행하지 않았습니다.",
+          "takeaway": "탐지 건수만 세면 오탐을 좋은 결과로 오해할 수 있습니다.",
+          "action": "알려진 문제와 정상 변경을 함께 포함한 공개 PR 3건으로 두 버전을 비교하세요.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        },
+        {
+          "heading": "Claude Code 2.1.347, 클라우드 MCP 서버에서 스킬 제공",
+          "date": "2026-12-14",
+          "label": "조건부 베타",
+          "summary": "Bedrock·Vertex·Foundry 등의 환경에서 MCP 서버로 제공되는 스킬을 쓸 수 있는 베타가 추가됐습니다.",
+          "relevance": "공통 스킬을 여러 클라우드 환경에 배포할 수 있는지 검토하는 운영자에게 해당합니다.",
+          "body": "관리 설정에서 관리자가 disableDirectMcpSkills를 false로 설정해야 합니다. 비대화형 claude -p는 대상에 포함되지 않습니다.",
+          "takeaway": "대화형 세션에서 보인 스킬을 자동 배치에서도 쓸 수 있다고 가정하면 안 됩니다.",
+          "action": "팀 적용을 검토한다면 테스트 환경에서 대화형 세션과 배치 실행을 분리해 지원 범위를 표로 적으세요.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        }
+      ],
+      "radar": [
+        {
+          "headline": "팀 스킬 평가에 쓸 비교 항목 고르기",
+          "label": "추천 읽을거리",
+          "repo": "O2eg/prompt-and-agent-engineering",
+          "description": "에이전트 스킬과 실행 환경을 같은 과제로 비교하는 온라인 실습 교재입니다.",
+          "signal": "Trendar의 AI Agents 피드(12월 14일 09:01 한국시간 갱신)에서 발굴했습니다. 12월 14일 원본 커밋에서 네 언어판 보강을 확인했습니다.",
+          "why": "검사 통과율, 사람 개입, 실패 시도 비용을 함께 비교하는 예제가 있습니다.",
+          "try": "설치 없이 영어판에서 스킬과 하네스 비교 항목을 열고, 공개 예제 하나에 성공 지표와 실패 사례를 하나씩 적으세요.",
+          "limitation": "저장소는 Apache-2.0입니다. 웹 교재 열람에 별도 설치가 필요하지 않으며, 실습 실행이나 팀 적용 효과는 검증하지 않았습니다.",
+          "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+          "sourceUrl": "https://trendar.org/trending/topic/ai-agents",
+          "checkedAt": "2026-12-15"
+        }
+      ],
+      "recipe": {
+        "heading": "과거 PR로 리뷰 기준 전후 비교",
+        "description": "공개 PR 세 건에 두 규칙을 같은 조건으로 적용하고, 알려진 문제·오탐·새로 놓친 항목을 비교합니다.",
+        "steps": [
+          "공개 PR 세 건과 기존·변경 리뷰 규칙, 확인된 문제와 정상 변경 예시를 준비합니다.",
+          "같은 모델과 자료로 두 규칙을 각각 적용합니다.",
+          "근거가 있는 차이만 남기고 정상 변경을 잘못 지적한 경우도 따로 봅니다."
+        ],
+        "prompt": "입력: [공개 PR 3건과 변경분] [기존·변경 리뷰 규칙] [확인된 문제와 정상 변경 예시]. 목표: 규칙 변경이 같은 PR의 리뷰를 개선했는지 비교하세요. PR | 기준 전 지적 | 기준 후 지적 | 변경분 근거 | 놓침·오탐 | 반례 표를 작성하세요. 근거가 없으면 판단 보류로 표시하고 PR 수정·댓글·승인은 하지 마세요.",
+        "limitation": "세 건은 소규모 비교입니다. 자료에 담기지 않은 환경과 실제 운영 성능은 별도로 검증해야 합니다."
+      },
+      "monthlyCandidates": [
+        {
+          "title": "과거 PR로 REVIEW.md 변경을 평가하는 방법",
+          "reason": "리뷰 자동화에서 오탐과 누락을 함께 비교하는 실습으로 확장할 수 있습니다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OpenAI · Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "title": "Anthropic · Claude Code 2.1.347",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        },
+        {
+          "title": "GitHub · Prompt and Agent Engineering",
+          "url": "https://github.com/O2eg/prompt-and-agent-engineering"
+        },
+        {
+          "title": "Trendar · AI Agents",
+          "url": "https://trendar.org/trending/topic/ai-agents"
+        }
+      ]
     }
   ]
 }
