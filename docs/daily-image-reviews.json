@@ -2040,6 +2040,34 @@
         "result": "pass",
         "notes": "고정 Git 원본의 비례 열람본과 최종 WebP를 각각 720×1080으로 직접 열고 확정 본문과 대조했다. 날짜·한글·제품명과 클라우드 화면 조작·로그 보강·API 이름 유지·화면 증거 프롬프트가 맞고 제품 화면이나 실측을 암시하지 않는다. 크림 종이, 불균일한 진갈색 펜선, 연필 사선, 주황 수채 붓질과 번호, 2×2 여백과 구획, AI 생성 표기가 원본 기준과 일관된다."
       }
+    },
+    {
+      "date": "2026-12-17",
+      "imageSha256": "7c02efd73364797b68bc21b3605e7b1431f7e86086f6212ea6d1009d707ef608",
+      "contentSha256": "4787bb71a24d991986e9282b08d972692e68d636f8c58a1a430dfbc7a2cbf308",
+      "width": 720,
+      "height": 1080,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "고정 원본을 직접 참조해 확정 소식 세 건과 버전 선택표 프롬프트를 2×2 삽화로 생성하고 WebP로 최적화했다."
+      },
+      "authorReview": {
+        "reviewer": "Codex author 2026-12-17",
+        "reviewedAt": "2026-12-16T23:54:09Z",
+        "result": "pass",
+        "notes": "고정 원본과 최종 WebP의 720×1080 화면을 직접 대조했다. 날짜와 한글, Warp 버전 고정, Copilot MCP 화면 프리뷰, Mendix CLI의 12월 18일 공개 베타 예정, 버전 선택표와 근거·반례가 확정 본문과 맞다. 크림색 종이, 결 있는 불균일한 짙은 갈색 선, 연필 사선과 주황색 수채 밑줄, 2×2 구획과 여백, AI 생성 표기가 분명하다."
+      },
+      "independentReview": {
+        "reviewer": "Independent Codex visual reviewer 2026-12-17",
+        "reviewedAt": "2026-12-16T23:54:14.909Z",
+        "result": "pass",
+        "notes": "고정 Git 원본의 동일 크기 열람본과 최종 WebP를 각각 720×1080으로 직접 열고 확정 원고와 대조했다. 날짜·한글·제품명, Warp의 버전 고정, Copilot MCP Apps 프리뷰, Mendix CLI의 12월 18일 공개 베타 예정, 활용 프롬프트의 버전 선택표와 근거·반례가 일치한다. 2×2 구획과 여백, 크림 종이, 결이 보이는 진갈색 손그림 선, 연필 사선 음영, 주황색 수채 번호와 붓 밑줄이 원본 기준을 따르며 AI 생성 삽화 표기가 선명하다."
+      }
     }
   ]
 }
