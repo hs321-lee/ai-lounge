@@ -478,7 +478,8 @@ test("운영 단계 안내를 제거하고 모든 AI 소식에서 중립적인 �
     assert.doesNotMatch(page.main.innerHTML, /class="daily-operation"|10월 1[~–-]20|활용 노트 20편/);
   }
   const notes = publicDailies.filter(post => post.editionKind === "practice-note");
-  assert.equal(notes.length, 20);
+  const october = Array.from({ length: 20 }, (_, i) => "2026-10-" + String(i+1).padStart(2, "0"));
+  assert.deepEqual(notes.map(post => post.date).sort(), [...october, "2026-12-23"]);
 });
 
 test("제품 베타 소식은 보존하면서 운영 단계 안내는 계속 차단한다", async () => {
@@ -517,4 +518,27 @@ test("장면 인사이트는 장면 플레이어로 열리고 긴 본문 장을 
   assert.match(page.main.innerHTML, new RegExp(`srcset="${guide.sections[0].scene.art}#play-0"`));
   assert.match(page.main.innerHTML, new RegExp(`src="${guide.sections[0].scene.still}"`));
   assert.doesNotMatch(page.main.innerHTML, /class="guide-section"/);
+});
+
+test("12월 27일 기준 최근 10일의 날짜별 소개와 원문, 보충판을 구분한다", async () => {
+  const now = "2026-12-27T00:00:00Z";
+  const current = await open("#daily", data.posts, now);
+  assert.match(current.main.innerHTML, /지니 특별판 · 집계 12.26/);
+  const dates = dateStrip(current);
+  for (let day = 18; day <= 27; day++) {
+    assert(dates.includes("#post/daily-2026-12-" + day));
+    const page = await open("#daily/2026-12/" + day, data.posts, now);
+    const html = page.main.innerHTML;
+    assert(html.includes("assets/daily/2026-12-" + day + ".webp"));
+    assert(html.includes("프롬프트 복사"));
+    assert(!html.includes("초이 원문"));
+    if (day === 23) {
+      assert(html.includes("지니 보충판 · 기준 12.22 · 12.27 작성"));
+      assert(html.includes("아침 브리핑 원문을 확인할 수 없어"));
+      assert(!html.includes("12.27 복구"));
+    } else if (day < 27) {
+      assert(html.includes("지니 특별판 · 집계 12." + (day-1) + " · 12.27 복구"));
+    }
+  }
+  assert(!dates.includes("#post/daily-2026-12-17"));
 });
