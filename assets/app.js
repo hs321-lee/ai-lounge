@@ -560,6 +560,7 @@ function renderDailyPager(report, context) {
 }
 function editionMeta(report) {
   if (!report.editionMode) return report.editionKind === "practice-note" ? "활용 노트" : "이날의 핵심";
+  if (report.supplementOn) return `지니 보충판 · 기준 ${escape(report.coverageDate.slice(5).replace("-", "."))} · ${escape(report.supplementOn.slice(5).replace("-", "."))} 작성`;
   const mode = report.editionMode === "genie" ? "지니 특별판" : "초이 3 + 지니 2";
   const restored = report.restoredOn ? ` · ${escape(report.restoredOn.slice(5).replace("-", "."))} 복구` : "";
   return `${mode} · 집계 ${escape(report.coverageDate.slice(5).replace("-", "."))}${restored}`;

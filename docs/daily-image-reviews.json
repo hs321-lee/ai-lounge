@@ -2096,6 +2096,258 @@
         "result": "pass",
         "notes": "승인 원본과 360px로 대조했습니다. 크림색 종이, 갈색 펜선과 주황색 음영이 유지되며 Git MCP 제목과 자물쇠 그림이 먼저 읽힙니다. 발행일 12/27, 집계일 12/26, 수정 버전 2026.12.25, 4 MiB 상한과 하단 평가 프롬프트가 본문과 일치합니다."
       }
+    },
+    {
+      "date": "2026-12-18",
+      "imageSha256": "ad6247b66c0312fc7c34447be68e9404a7cbb3338d7e43512a45c5a0d3aefe6e",
+      "contentSha256": "cdaa6a07ec57c657d3b6b1bf2e3833f82103325d3555353fbb659e060557777c",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 폴더와 구름, 빌드 확인 도장을 원본의 주황 음영과 비교했다. 12/17 집계, dotfiles와 공통 CI의 차이가 읽힌다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:43:27Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/17이 정확합니다. 360px에서도 주황색 폴더와 구름, dotfiles와 CI 구분, 개인 설정과 공통 규칙을 나누는 프롬프트가 또렷합니다."
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "imageSha256": "134d87ae8efbdf4d798db9d1e68ec59c2cac832492b320d6f6b65f4af0da84e5",
+      "contentSha256": "a861ede16b94a222fb5bcb77ef54418b5fc3d9b17d522c357a48f9f7952b7847",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 집계일 18일, 30B와 모델명이 상단에 읽히고 초시계와 비교표 질문이 측정 방법을 다루는 글에 맞는다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:43:27Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/18을 확인했습니다. 크림 바탕과 연필 음영이 유지됐고 360px에서 Muse Glimmer 1.5, 30B, 정확도와 응답 시간 비교가 본문·프롬프트와 일치합니다."
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "imageSha256": "ed6a5907dfb049af2dbb0962b5c466e5b2b4a820580328f2a63bafb8016f4804",
+      "contentSha256": "aa2f67cbf4fe16f1fa9ba1fa9016c9a2af7c147e68449e328a1070729d7e5e03",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 19일 집계와 20일 호수가 구분되며 도구 상자, 사용 절차서와 질문이 스킬의 쓰임새를 다루는 본문과 맞는다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:43:37Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/19가 정확합니다. 360px에서 Claude Code와 MCP 스킬 제목이 먼저 읽힙니다. 주황색 도구 상자와 절차서, 스킬이 필요한 상황을 고르는 프롬프트가 원고와 맞습니다."
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "imageSha256": "c066a1a395de4ba2d3be5f75b23de019dac3add7855e6c323e1f83ce3a6a9444",
+      "contentSha256": "8a97cf6d8e9a6b14e5e57f6ad24b54385749ae0f819809756dbd901aefdd2870",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 20일 집계와 Perplexity 이름이 읽힌다. 두 로봇과 기록장, 구현과 검토를 나누는 설명이 일치한다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:43:37Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/20을 확인했습니다. 360px에서 두 에이전트가 작업 기록을 넘기는 삽화와 Perplexity 제품명, 리뷰 근거를 고르는 문구가 선명하고 본문과 맞습니다."
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "imageSha256": "aa8539e92bc147d97006c756d2cc46a16e61f6638ab46366434e8358bb7c6624",
+      "contentSha256": "1aac405740d9c5cf1183a56f7da47a221269a074a22e2db565fdb1f66ceabd8f",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 집계 21일, 두 모델의 5.6 표기와 저울 삽화가 일치한다. 동일 과제로 평가하는 활용 질문까지 읽힌다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:45:56Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/21이 정확합니다. 360px에서도 Opus 5.6과 Sonnet 5.6, 저울 삽화와 품질·비용 비교 기준이 또렷하고 본문과 맞습니다."
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "imageSha256": "45651f5a800d8123babd9512a7e2d2eca84296dfa0d8a079560acb4ee2cf4cb4",
+      "contentSha256": "f0eb9aa8cddb6ff6fc9a8c76ae0a8880c97f3671217be5e94461caf0050c3b2c",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 보충판 제호와 기준 22일 표시를 확인했다. 테스트 표의 빈 칸과 돋보기가 예외를 찾는 실습과 연결된다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:45:56Z",
+        "result": "pass",
+        "notes": "지니 보충판과 기준 12/22가 명시됩니다. 본문에 27일 새로 쓴 경위가 드러납니다. 360px에서 테스트 표와 Claude 병목 분석, 예외 상황 프롬프트가 구분됩니다."
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "imageSha256": "fb4cb5710298add761f0f06ecb45a37a8a7e098022ff98b7be8fcf19991134dd",
+      "contentSha256": "71aaa18d7753e69b03c40e181a4de939f21f6457a1c2bdfa2d829d9a1b3b41b4",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 23일 집계와 Codex 표기, 진행 막대와 완료 증거를 분리한 구성 및 질문이 본문과 일치한다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:46:04Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/23이 정확합니다. 360px에서도 갈색 터미널과 주황색 진행 막대, 완료 증거를 구분하는 문구와 프롬프트가 명확합니다."
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "imageSha256": "1c7d70171782c2afe104e390aef0ec6d46721a686a7e4edca4f1771579f0fb6a",
+      "contentSha256": "902c84c164f7943afa37cd0911ca5770c0a3e39e5b62a5129010315364c90ad3",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 24일 집계, 로컬 호출 깊이 10에서 5로의 변경이 선명하다. 분기 그림과 프롬프트가 위임 사례에 맞는다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:46:04Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/24를 확인했습니다. 360px에서 로컬 기본 깊이 10→5와 동시 실행 수의 차이, 중첩 호출을 줄이는 프롬프트가 본문과 일치합니다."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "imageSha256": "41751f8da13ab9bf9ab44146453cb19041c4df964ef298aaa3db21d8e23a7143",
+      "contentSha256": "c9b3f52271da82322d38581e8ffc133d27b9272b814d44693cd240e7f4e5f60f",
+      "width": 900,
+      "height": 1350,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "image_gen",
+        "details": "승인 원본을 참조해 해당 호의 기사와 활용 질문을 신문 1면으로 그린 뒤 WebP로 변환했습니다."
+      },
+      "authorReview": {
+        "reviewer": "AI Lounge · 작성자",
+        "reviewedAt": "2026-12-27T11:46:16Z",
+        "result": "pass",
+        "notes": "승인 원본과 360px에서 갈색 펜선, 크림 바탕과 여백을 대조했다. 25일 집계, OpenAI Agents SDK 이름과 대기열 그림이 후속 입력 설명에 맞는다. 중복 실행 점검 문구를 확인했다."
+      },
+      "independentReview": {
+        "reviewer": "AI Lounge · 독립 시각 검토자",
+        "reviewedAt": "2026-12-27T11:46:04Z",
+        "result": "pass",
+        "notes": "지니 특별판과 집계 12/25가 정확합니다. 360px에서 지시를 받는 벨트와 대기 봉투, 즉시 정정·대기열 구분과 중복 실행 점검 문구가 선명합니다."
+      }
     }
   ]
 }

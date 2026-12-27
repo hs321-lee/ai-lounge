@@ -21,6 +21,12 @@ export function validateEditions(posts) {
     const previous = new Date(date + "T00:00:00Z");
     previous.setUTCDate(previous.getUTCDate() - 1);
     assert.equal(coverageDate, previous.toISOString().slice(0, 10), "집계일은 발행 전날");
+    if (post.supplementOn !== undefined) {
+      assert(editionMode === "genie" && post.editionKind === "practice-note" && post.restoredOn === undefined,
+        "보충판은 복구판과 구분");
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(post.supplementOn) && post.supplementOn >= date &&
+        new Date(post.supplementOn).toISOString().slice(0, 10) === post.supplementOn, "보충판 작성일 오류");
+    }
     if (post.restoredOn !== undefined) {
       assert(/^\d{4}-\d{2}-\d{2}$/.test(post.restoredOn) && post.restoredOn >= date &&
         new Date(post.restoredOn).toISOString().slice(0, 10) === post.restoredOn, "복구일 오류");
