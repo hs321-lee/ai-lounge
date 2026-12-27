@@ -633,3 +633,6 @@ html:has(.seminar-deck){scroll-behavior:auto}
 .motion-ready .is-current .summary-areas ul li.is-source{animation:m-fly 2s linear var(--land) both,m-chip-pop .6s ease calc(3.1s + .9s + var(--o,0) * .6s)}
 .motion-ready .is-current .apply-conclusion{animation:m-rise .6s var(--m-ease) calc(var(--t0) + 2.8s) both}
 .motion-ready .is-current .apply-conclusion mark{animation:m-underline .9s var(--m-line) calc(var(--t0) + 3.2s) both}
+
+.daily-lead .daily-edition-meta{flex-wrap:wrap;gap:.35rem .75rem}
+.daily-item .daily-source-link{overflow-wrap:anywhere}
