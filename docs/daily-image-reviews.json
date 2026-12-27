@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "reviews": [
     {
+      "date": "2026-12-28",
+      "imageSha256": "cd270363502a3260aa8e3623471a9599726259a580b0f80637f0bb83d8c9c60a",
+      "contentSha256": "a299fb4e8ae4d2d130269df61519a8f20a73db0d82c5fc87389c0d41bc5c5a71",
+      "width": 1024,
+      "height": 1536,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "edited",
+        "tool": "OpenAI image_gen",
+        "details": "고정 승인 원본을 참조해 특별판을 그린 뒤 상단 AI 소식 표기와 문서 삽화의 세부를 교정했다. 최종 WebP를 비교했다."
+      },
+      "authorReview": {
+        "reviewer": "지니 · 작성자",
+        "reviewedAt": "2026-12-28T08:49:58+09:00",
+        "result": "pass",
+        "notes": "고정 원본과 최종 WebP를 각각 열어 360픽셀에서 확인했다. 상단 판형과 날짜, 핵심 한 줄, 전폭 Claude 기사와 하단 Copilot 및 파일 비교 문구가 순서대로 읽힌다. 크림 종이, 브라운 손글씨와 사선 음영, 주황 강조를 유지했다."
+      },
+      "independentReview": {
+        "reviewer": "AI 라운지 · 독립 시각 검토자",
+        "reviewedAt": "2026-12-28T08:50:07+09:00",
+        "result": "pass",
+        "notes": "고정 원본과 최종 WebP를 각각 열고 360×540에서 대조했다. AI 소식·지니 특별판 및 발행 12/28·집계 12/27이 구분되며, 핵심 한 줄과 전폭 Claude 복구 기사가 먼저 읽힌다. 파일 확인 필요와 JetBrains Copilot 예약 실행 미리보기, 파일 대조 실험이 본문과 일치한다. 크림 종이·브라운 둥근 손글씨와 펜선·연필 사선·주황 붓질을 유지했고, 문서와 돋보기만으로 확인 작업을 표현했다."
+      }
+    },
+    {
       "date": "2026-11-27",
       "imageSha256": "408fdc39d431dfa88db6fb5bc65fe70e2887d351bc89164dbfd19cc4e6c4de9f",
       "contentSha256": "ccee02ac87740b64a0ae88377f8c6e67e90dd76ac400e509072911f04639f052",
