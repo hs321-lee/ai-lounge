@@ -9517,6 +9517,92 @@
           "url": "https://trendar.org/trending/topic/developer-tools"
         }
       ]
+    },
+    {
+      "id": "daily-2026-12-27",
+      "type": "daily",
+      "date": "2026-12-27",
+      "published": true,
+      "editionMode": "genie",
+      "coverageDate": "2026-12-26",
+      "title": "Git MCP 오류 메시지에서 자격 증명을 가립니다",
+      "summary": "Git 도구가 실패했을 때 모델에 어떤 정보가 전달될까요? 설치한 패키지 버전과 실제 오류 출력을 함께 확인할 때입니다.",
+      "author": "AI 라운지",
+      "tags": [
+        "MCP",
+        "에이전트 평가",
+        "도구 설계"
+      ],
+      "sections": [
+        {
+          "label": "MCP · 보안 업데이트",
+          "heading": "Git 주소 속 자격 증명, 오류에서도 가립니다",
+          "summary": "MCP 참조 서버 v2.10.0에서 Git 오류 메시지에 원격 주소의 자격 증명이 노출되는 문제를 고쳤습니다. Git 패키지의 수정 버전은 2026.12.25입니다.",
+          "relevance": "묶음 릴리스 번호와 실제 설치한 mcp-server-git 버전이 달라서 패키지 이름까지 확인해야 합니다.",
+          "body": "12월 26일 08시 44분 한국 시간에 공개된 릴리스입니다. 기존에는 원격 주소를 조회할 때 값이 가려져도 다른 도구에서 발생한 Git 오류에는 민감한 문자열이 남을 수 있었습니다. 일부 메시지는 보호를 위해 뒷부분이 생략됩니다.",
+          "action": "사용 중인 패키지 목록과 공식 릴리스를 대조하세요. 검토 자료에는 실제 자격 증명이나 원본 로그를 넣지 마세요.",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+          "date": "2026-12-26",
+          "sourceName": "Model Context Protocol · 참조 서버 v2.10.0"
+        },
+        {
+          "label": "MCP · 파일 읽기",
+          "heading": "Filesystem에서 텍스트 파일 전체 읽기는 4 MiB까지",
+          "summary": "같은 릴리스의 Filesystem 2.6.0은 텍스트 파일을 통째로 읽는 동작에 4 MiB 상한을 두고, 디렉터리 트리를 간결한 JSON으로 받는 옵션을 추가했습니다.",
+          "relevance": "긴 빌드 로그를 한 번에 넘기는 자동화는 입력 크기에 따라 중단될 수 있습니다.",
+          "body": "--compact-tree는 폴더 트리를 표현하는 방식입니다. 파일 본문의 용량 제한을 바꾸는 옵션은 아닙니다.",
+          "action": "큰 파일에 대한 처리 경로와 크기 초과 안내를 별도로 확인하세요.",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+          "date": "2026-12-26",
+          "sourceName": "Model Context Protocol · 참조 서버 v2.10.0"
+        },
+        {
+          "label": "Anthropic 해설 · 평가",
+          "heading": "에이전트가 완료했다고 답한 뒤 무엇을 볼까",
+          "summary": "Anthropic은 에이전트가 남긴 실행 기록과 실제 환경에서 만들어진 결과를 구분합니다.",
+          "relevance": "오류가 사라졌다는 말만으로는 보호 동작과 정상 처리를 모두 확인하기 어렵습니다.",
+          "body": "1월에 공개된 평가 방법을 이번 릴리스에 적용해 봅니다. 가상의 입력에 대해 민감한 예시 문자열이 출력에 남는지, 파일 크기 제한을 어겼을 때 성공으로 오인하는지를 서로 다른 기준으로 기록할 수 있습니다.",
+          "action": "예상 결과를 먼저 적고 증거가 없는 행은 미확인으로 남기세요.",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "date": "2026-01-09",
+          "sourceName": "Anthropic Engineering · Demystifying evals for AI agents"
+        }
+      ],
+      "recipe": {
+        "heading": "성공을 입증할 결과 찾기",
+        "description": "릴리스 공지를 재현 가능한 점검표로 바꿔 보세요.",
+        "steps": [
+          "공개 릴리스와 가상 입력 준비",
+          "기대 결과와 증거 분리",
+          "경계값에서 오판 여부 확인"
+        ],
+        "prompt": "공개 릴리스 설명과 가상의 실행 결과를 비교해 줘. Git 오류에서 예시 문자열이 가려지는지, 텍스트 전체 읽기에서 4 MiB와 그보다 1바이트 큰 입력을 어떻게 처리하는지 표로 정리해 줘. 각 행에 기대 결과, 관찰한 증거, 반례, 판정을 적고 증거가 없으면 미확인으로 남겨 줘.",
+        "limitation": "평가 설계 예시입니다. 실제 서버 검증은 수행하지 않았습니다. 비밀값을 입력하지 마세요."
+      },
+      "sources": [
+        {
+          "title": "Model Context Protocol · 참조 서버 v2.10.0",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0"
+        },
+        {
+          "title": "Anthropic Engineering · Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-27.webp",
+        "date": "2026-12-27",
+        "alt": "AI 생성 삽화 · 자물쇠를 단 Git 오류 기록과 자로 재는 파일 더미. Git 수정 버전 2026.12.25와 파일 전체 읽기 상한 4 MiB.",
+        "width": 900,
+        "height": 1350
+      },
+      "monthlyCandidates": [
+        {
+          "title": "에이전트의 말과 실제 결과를 나눠 평가하기",
+          "reason": "서로 다른 도구 두 개의 업데이트를 검증 가능한 기준으로 바꾸는 예시",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        }
+      ]
     }
   ]
 }
