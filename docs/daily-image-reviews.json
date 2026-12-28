@@ -2376,6 +2376,34 @@
         "result": "pass",
         "notes": "지니 특별판과 집계 12/25가 정확합니다. 360px에서 지시를 받는 벨트와 대기 봉투, 즉시 정정·대기열 구분과 중복 실행 점검 문구가 선명합니다."
       }
+    },
+    {
+      "date": "2026-12-29",
+      "imageSha256": "50c51bb1e197a985a9e53e8e1e7fa6dc8c1f2d4b649e5ac67316b042e6f69b20",
+      "contentSha256": "24074d71c8c2e89db815bc07bf8e2d73e0d8183c7e4a1db6ec4f9b0d9b9586df",
+      "width": 1024,
+      "height": 1536,
+      "reference": {
+        "commit": "2a48e5221580dfc634660b6d88b8a5afe8b75688",
+        "path": "assets/daily/2026-10-30.webp"
+      },
+      "provenance": {
+        "method": "generated",
+        "tool": "OpenAI image_gen",
+        "details": "고정 승인 원본을 참조한 신문형 요약 삽화를 만들고, 최종 WebP를 원본 및 확정 기사와 대조했다."
+      },
+      "authorReview": {
+        "reviewer": "지니 · 작성자",
+        "reviewedAt": "2026-12-29T08:57:20+09:00",
+        "result": "pass",
+        "notes": "승인 원본과 최종 WebP를 열어 360픽셀 폭으로 비교했다. 상단 제호와 판형·발행일·집계일, 핵심 한 줄과 전폭 Qwen 기사가 순서대로 읽힌다. Node·Bun 별도 설치 불필요는 실행 조건이고 GKE 식별과 실험 문구도 본문과 일치한다. 크림 종이, 둥근 브라운 펜선·사선 음영·주황 강조와 여백이 유지됐다."
+      },
+      "independentReview": {
+        "reviewer": "AI 라운지 · 독립 시각 검토자",
+        "reviewedAt": "2026-12-29T08:57:31+09:00",
+        "result": "pass",
+        "notes": "승인 원본과 최종 WebP를 직접 열고 동일한 360×540에서 대조했다. AI 소식·AI 라운지·지니 특별판 및 발행 12/29·집계 12/28이 정확하다. 핵심 한 줄 다음에 전폭 Qwen 기사가 먼저 읽히고, Node·Bun 설치 불필요는 실행 조건이다. Google Agents CLI의 GKE 에이전트 식별 및 실행 확인 실험이 본문과 일치한다. 크림 종이, 둥근 브라운 손글씨와 불균일한 펜선, 사선 음영·주황 붓질·여백 및 관련 삽화를 확인했다."
+      }
     }
   ]
 }
