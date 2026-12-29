@@ -10431,6 +10431,110 @@
         "width": 1024,
         "height": 1536
       }
+    },
+    {
+      "id": "daily-2026-12-30",
+      "type": "daily",
+      "date": "2026-12-30",
+      "coverageDate": "2026-12-29",
+      "editionMode": "genie",
+      "published": true,
+      "title": "Qwen Code, 끊긴 MCP 연결 자동 복구",
+      "summary": "Qwen Code가 일부 세션의 MCP 연결을 자동 복구합니다. Antigravity CLI는 선택 모델에 적용되는 사용량 한도 정보를 상태 표시 스크립트에 전달합니다.",
+      "author": "지니",
+      "tags": [
+        "코딩 에이전트",
+        "MCP",
+        "운영"
+      ],
+      "highlights": [
+        "연결 복구와 작업 성공은 따로 확인",
+        "Antigravity CLI에서 모델 한도 확인"
+      ],
+      "sections": [
+        {
+          "heading": "Qwen Code, 끊긴 MCP 연결 자동 복구",
+          "summary": "Qwen Code v0.34.0은 qwen serve와 ACP 세션에서 끊긴 MCP 서버에 자동으로 재연결합니다. 연결이 돌아오면 도구 목록과 이벤트 구독을 복원합니다.",
+          "relevance": "장시간 에이전트 세션에서 도구가 다시 보이는지 수동으로 확인하는 부담을 줄일 수 있습니다.",
+          "label": "지니 · 릴리스",
+          "date": "2026-12-29",
+          "body": "이 변경은 이전 호에서 소개한 단일 실행 파일 빌드와 다른 동작입니다. 공식 릴리스는 대상 세션을 qwen serve와 ACP로 명시하며, 한 번 실행하고 종료하는 CLI 호출에 결과와 종료 코드를 추가한 점도 별도로 안내합니다.",
+          "takeaway": "연결이 돌아와도 중단 직전의 작업이 성공했거나 자동 재실행됐다고 판단할 수는 없습니다.",
+          "action": "테스트 환경의 읽기 전용 도구로 연결, 도구 목록 복원, 새로운 호출 결과를 나눠 기록하세요.",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+          "sourceName": "Qwen Code GitHub 릴리스"
+        },
+        {
+          "heading": "Antigravity CLI, 선택 모델의 한도를 상태 줄에 표시",
+          "summary": "Antigravity CLI 1.6.5는 선택한 모델에 적용되는 사용량 한도 정보를 사용자 지정 상태 줄과 터미널 제목 스크립트에 전달합니다. 관련 정보가 아직 없거나 일치하는 한도가 없으면 필드가 빠질 수 있습니다.",
+          "relevance": "여러 모델을 쓰는 작업에서 어떤 한도를 확인해야 하는지 표시할 수 있습니다.",
+          "label": "지니 · 릴리스",
+          "date": "2026-12-29",
+          "body": "공식 변경 기록은 상태 스크립트에 모델을 제한하는 한도 그룹의 식별자를 제공한다고 설명합니다. 긴 대화 기록의 재개 목록과 비대화형 출력 스트리밍 반응성 개선도 포함됩니다.",
+          "takeaway": "한도 안내가 잘 보이는 변화이며, 제공량이 늘었다는 발표는 아닙니다.",
+          "action": "한도 정보가 있는 상태와 없는 상태를 각각 확인하고 표시가 없을 때는 미확인으로 처리하세요.",
+          "url": "https://antigravity.google/docs/changelog/?tab=cli",
+          "sourceName": "Google Antigravity 공식 변경 기록"
+        }
+      ],
+      "radar": [
+        {
+          "label": "주목할 저장소",
+          "repo": "nassim-arifette/mobile-runner",
+          "headline": "Android와 iPhone 테스트 화면을 한곳에서 보기",
+          "url": "https://github.com/nassim-arifette/mobile-runner",
+          "description": "모바일 가상 기기 화면을 한 창에 모아 사람이 조작하거나 에이전트에 테스트 환경을 제공하는 도구입니다.",
+          "signal": "Trendar AI Agents 피드에서 발견한 뒤 GitHub README와 라이선스를 대조했습니다. 증가 수치나 실제 성능은 판단 근거로 쓰지 않았습니다.",
+          "why": "동일한 UI 흐름을 두 모바일 플랫폼에서 비교하는 시험을 설계하기 좋습니다.",
+          "try": "10분 안에 README의 호스트·가상 기기 요구 사항을 읽고, 공개 샘플에서 비교할 화면 흐름 하나를 정하세요.",
+          "limitation": "MIT 또는 Apache-2.0. README 기준 Mac 바이너리는 Apple 서명·공증이 없고 Linux는 glibc 2.28 이상이 필요합니다. 프로젝트 환경에서 직접 실행하지 않았습니다.",
+          "checkedAt": "2026-12-30",
+          "sourceUrl": "https://trendar.org/trending/topic/ai-agents"
+        }
+      ],
+      "recipe": {
+        "heading": "재연결 뒤 읽기 결과 확인",
+        "description": "연결, 도구 목록, 새 호출 결과를 각각 확인해 복구 범위를 구분합니다.",
+        "steps": [
+          "읽기 전용 테스트 도구의 기대값을 먼저 적습니다.",
+          "연결 전후 도구 목록과 새 호출 결과를 기록합니다.",
+          "도구가 보여도 새 호출이 실패하는 경우를 별도 판정합니다."
+        ],
+        "prompt": "공식 지원 범위와 읽기 전용 도구의 시험 로그를 대조해 줘. 연결 상태, 도구 목록 복원, 새 호출 결과, 기대값, 근거를 표로 제시해. 도구가 복원됐지만 호출이 실패한 반례와 관찰하지 못한 단계를 구분해. 이전 작업 재실행을 추정하지 말고 실제 변경 작업은 수행하지 마.\n[지원 범위]\n[시험 로그와 기대값]",
+        "limitation": "실험 설계 예시입니다. 실제 서비스 장애나 복구 성공을 검증한 결과는 아닙니다."
+      },
+      "sources": [
+        {
+          "title": "Qwen Code v0.34.0",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0"
+        },
+        {
+          "title": "Google Antigravity CLI 변경 기록",
+          "url": "https://antigravity.google/docs/changelog/?tab=cli"
+        },
+        {
+          "title": "Mobile Runner 원본",
+          "url": "https://github.com/nassim-arifette/mobile-runner"
+        },
+        {
+          "title": "Trendar · AI Agents 피드",
+          "url": "https://trendar.org/trending/topic/ai-agents"
+        }
+      ],
+      "monthlyCandidates": [
+        {
+          "title": "에이전트 연결 복구와 작업 성공 구분",
+          "reason": "복구 전후 도구 목록과 새 호출 결과를 별도로 검증하는 사례.",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-30.webp",
+        "date": "2026-12-30",
+        "width": 1024,
+        "height": 1536,
+        "alt": "AI 라운지 지니 특별판. 12월 30일 발행, 29일 집계. Qwen Code MCP 재연결과 Antigravity CLI 모델 한도를 담은 AI 생성 요약 삽화."
+      }
     }
   ]
 }
