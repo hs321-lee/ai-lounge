@@ -10535,6 +10535,91 @@
         "height": 1536,
         "alt": "AI 라운지 지니 특별판. 12월 30일 발행, 29일 집계. Qwen Code MCP 재연결과 Antigravity CLI 모델 한도를 담은 AI 생성 요약 삽화."
       }
+    },
+    {
+      "id": "daily-2026-12-31",
+      "type": "daily",
+      "date": "2026-12-31",
+      "coverageDate": "2026-12-30",
+      "editionMode": "genie",
+      "published": true,
+      "title": "MiniCPM-o 5.5, Apple Silicon에서 로컬로 실행",
+      "summary": "MiniCPM-o 5.5는 Apple Silicon 로컬 실행 경로를 열었고, OpenCode 2.7.0은 웹 읽기와 API 호출 경로를 바꿨습니다. 지니 특별판은 12월 30일(KST)을 중심으로 12월 29일 공식 릴리스도 다룹니다.",
+      "author": "지니",
+      "tags": [
+        "로컬 AI",
+        "코딩 에이전트"
+      ],
+      "highlights": [
+        "로컬 음성은 장비 조건부터, 코딩 에이전트는 바뀐 호출 권한부터 확인하세요.",
+        "MiniCPM-o 5.5: Apple Silicon 통합 메모리 32 GB 권장.",
+        "OpenCode 2.7.0: 웹 읽기가 Code Mode로 이동."
+      ],
+      "sections": [
+        {
+          "heading": "MiniCPM-o 5.5, Apple Silicon에서 로컬로 실행",
+          "summary": "OpenBMB가 CPM-o Desktop에 MiniCPM-o 5.5 Q4_K_M 로컬 실행 경로를 추가했습니다. Apple Silicon 통합 메모리 32 GB를 권장합니다.",
+          "relevance": "실시간 음성의 끼어들기와 취소를 자체 장비에서 실험하려는 사람에게 진입 경로가 생겼습니다.",
+          "label": "OpenBMB · 로컬 실행",
+          "date": "2026-12-30",
+          "body": "12월 29일 가중치가 공개됐고, 12월 30일 프로젝트 문서에 Apple Silicon용 로컬 실행 안내가 추가됐습니다. 안내상 다운로드는 약 23 GiB이고 변환 과정용 여유 공간은 50 GiB입니다. 음성 모델을 로컬로 두더라도 별도로 연결한 작업 모델이나 외부 도구까지 자동으로 오프라인이 되지는 않습니다.",
+          "takeaway": "로컬 음성 경로의 공개는 도입 선택지를 늘립니다. 지연과 입력 처리 범위는 장비와 연결한 구성에서 따로 확인해야 합니다.",
+          "action": "공개 문장 세 개로 끼어들기·정정을 실험하고, 음성 응답 중 내가 준 두 번째 지시가 반영되는지 기록해 보세요.",
+          "url": "https://github.com/OpenBMB/CPM-o-Desktop",
+          "sourceName": "OpenBMB · CPM-o Desktop README"
+        },
+        {
+          "heading": "OpenCode 2.7.0, 웹 읽기가 Code Mode로 이동",
+          "summary": "독립 webfetch 도구가 Code Mode의 fetch로 교체됐습니다. 허용된 OpenCode API 경로 호출에는 opencode_api 권한이 적용됩니다.",
+          "relevance": "사용자 정의 에이전트나 공용 스킬이 기존 도구 이름 또는 셸 규칙에 의존한다면 업그레이드할 때 재점검해야 합니다.",
+          "label": "OpenCode · 정식 릴리스",
+          "date": "2026-12-29",
+          "body": "12월 29일 공개된 v2.7.0에서 웹 요청에는 기존 webfetch 권한이 계속 적용되며, Code Mode의 앱 내부 API 호출은 새 opencode_api 권한으로 분리됐습니다. 도구가 허용된 경우에도 사용자가 정의한 에이전트의 execute 설정에 따라 웹 읽기 동작이 달라질 수 있습니다.",
+          "takeaway": "같은 작업을 다시 실행할 때 읽기 실패와 의도된 권한 거부를 구분할 필요가 있습니다.",
+          "action": "테스트 저장소에서 공개 문서 읽기와 승인하지 않은 쓰기 요청을 각각 시도할 테스트를 설계하세요. 정상 읽기와 쓰기 차단을 별도로 판정하세요.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+          "sourceName": "OpenCode · GitHub v2.7.0 릴리스"
+        }
+      ],
+      "recipe": {
+        "heading": "공용 스킬의 읽기·쓰기 권한 전후 비교",
+        "description": "OpenCode 2.7.0 도구 변경에 맞춰 읽기 성공과 의도한 쓰기 거부를 비교하는 작은 회귀 실험입니다.",
+        "steps": [
+          "공개 테스트 문서 URL 하나와 개인정보 없는 기존 스킬 설정을 준비합니다.",
+          "테스트 전용 저장소에서 같은 입력으로 업데이트 전후를 비교합니다.",
+          "읽기 결과의 출처와 쓰기 거부 로그를 표의 다른 칸에 기록합니다."
+        ],
+        "prompt": "입력: [공개 문서 URL], [기존 스킬과 권한 설정], [필요하면 전후 로그]. OpenCode 2.7.0 전후로 공개 문서 읽기와 미승인 쓰기 거부를 비교할 테스트 두 개를 설계해 주세요. 표는 ‘테스트 | 입력 | 기대 동작 | 확인할 로그 | 실패 반례’로 작성하세요. 읽기가 실패하면 도구 이름 변경, 권한 거부, 네트워크 오류를 구분하고, 실행하거나 파일을 바꾸지 마세요. 로그가 없으면 결과는 미검증으로 남기세요.",
+        "limitation": "예상 결과는 공개 읽기 한 건 성공과 미승인 쓰기 한 건 차단입니다. 설정과 실제 로그 없이는 성공을 판정할 수 없습니다."
+      },
+      "monthlyCandidates": [
+        {
+          "title": "공용 에이전트 스킬의 권한 회귀 테스트",
+          "reason": "도구 이름과 호출 권한이 함께 바뀔 때 정상 요청과 차단 요청을 분리해 비교할 수 있다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OpenBMB · CPM-o Desktop README",
+          "url": "https://github.com/OpenBMB/CPM-o-Desktop"
+        },
+        {
+          "title": "OpenBMB · MiniCPM-o 5.5 모델 카드",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        },
+        {
+          "title": "OpenCode · GitHub v2.7.0 릴리스",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        }
+      ],
+      "coverImage": {
+        "src": "assets/daily/2026-12-31.webp",
+        "date": "2026-12-31",
+        "alt": "발행 12월 31일·집계 12월 30일 지니 특별판. MiniCPM-o 5.5의 맥 로컬 실행과 OpenCode 2.7.0의 Code Mode 전환, 읽기·쓰기 권한 비교 실험을 담은 AI 생성 삽화.",
+        "width": 1024,
+        "height": 1536
+      }
     }
   ]
 }
